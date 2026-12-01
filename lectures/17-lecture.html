@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -67,6 +101,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -114,8 +177,89 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#review-lecture-01-06" id="toc-review-lecture-01-06" class="nav-link active" data-scroll-target="#review-lecture-01-06"><span class="header-section-number">0.1</span> Review: Lecture 01-06</a></li>
+  <li><a href="#review-outline" id="toc-review-outline" class="nav-link" data-scroll-target="#review-outline"><span class="header-section-number">1</span> Review &amp; Outline</a>
+  <ul class="collapse">
+  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review"><span class="header-section-number">1.1</span> Review</a></li>
+  <li><a href="#outline" id="toc-outline" class="nav-link" data-scroll-target="#outline"><span class="header-section-number">1.2</span> Outline</a></li>
+  </ul></li>
+  <li><a href="#influential-points" id="toc-influential-points" class="nav-link" data-scroll-target="#influential-points"><span class="header-section-number">2</span> Influential Points</a>
+  <ul class="collapse">
+  <li><a href="#influential-points-1" id="toc-influential-points-1" class="nav-link" data-scroll-target="#influential-points-1"><span class="header-section-number">2.1</span> Influential Points</a></li>
+  <li><a href="#measures-of-influence" id="toc-measures-of-influence" class="nav-link" data-scroll-target="#measures-of-influence"><span class="header-section-number">2.2</span> Measures of Influence</a></li>
+  </ul></li>
+  <li><a href="#dffits" id="toc-dffits" class="nav-link" data-scroll-target="#dffits"><span class="header-section-number">3</span> DFFITS</a>
+  <ul class="collapse">
+  <li><a href="#dffit" id="toc-dffit" class="nav-link" data-scroll-target="#dffit"><span class="header-section-number">3.1</span> DFFIT</a></li>
+  <li><a href="#dffits-1" id="toc-dffits-1" class="nav-link" data-scroll-target="#dffits-1"><span class="header-section-number">3.2</span> DFFITS</a></li>
+  <li><a href="#dffits-2" id="toc-dffits-2" class="nav-link" data-scroll-target="#dffits-2"><span class="header-section-number">3.3</span> DFFITS</a></li>
+  <li><a href="#dffits-3" id="toc-dffits-3" class="nav-link" data-scroll-target="#dffits-3"><span class="header-section-number">3.4</span> DFFITS</a></li>
+  </ul></li>
+  <li><a href="#dfbetas" id="toc-dfbetas" class="nav-link" data-scroll-target="#dfbetas"><span class="header-section-number">4</span> DFBETAS</a>
+  <ul class="collapse">
+  <li><a href="#dfbetas-1" id="toc-dfbetas-1" class="nav-link" data-scroll-target="#dfbetas-1"><span class="header-section-number">4.1</span> DFBETAS</a></li>
+  <li><a href="#dfbetas-2" id="toc-dfbetas-2" class="nav-link" data-scroll-target="#dfbetas-2"><span class="header-section-number">4.2</span> DFBETAS</a></li>
+  </ul></li>
+  <li><a href="#cooks" id="toc-cooks" class="nav-link" data-scroll-target="#cooks"><span class="header-section-number">5</span> Cook’s</a>
+  <ul class="collapse">
+  <li><a href="#cooks-distance" id="toc-cooks-distance" class="nav-link" data-scroll-target="#cooks-distance"><span class="header-section-number">5.1</span> Cook’s Distance</a></li>
+  <li><a href="#understanding-cooks-distance" id="toc-understanding-cooks-distance" class="nav-link" data-scroll-target="#understanding-cooks-distance"><span class="header-section-number">5.2</span> Understanding Cook’s Distance</a></li>
+  <li><a href="#cooks-distance-and-fitted-values" id="toc-cooks-distance-and-fitted-values" class="nav-link" data-scroll-target="#cooks-distance-and-fitted-values"><span class="header-section-number">5.3</span> Cook’s Distance and Fitted Values</a></li>
+  <li><a href="#cooks-distance-and-residuals-leverage" id="toc-cooks-distance-and-residuals-leverage" class="nav-link" data-scroll-target="#cooks-distance-and-residuals-leverage"><span class="header-section-number">5.4</span> Cook’s Distance and (residuals, leverage)</a></li>
+  <li><a href="#cooks-distance-and-mahalanobis-distance" id="toc-cooks-distance-and-mahalanobis-distance" class="nav-link" data-scroll-target="#cooks-distance-and-mahalanobis-distance"><span class="header-section-number">5.5</span> Cook’s Distance and Mahalanobis Distance</a></li>
+  <li><a href="#cooks-distance-as-a-mahalanobis-distance" id="toc-cooks-distance-as-a-mahalanobis-distance" class="nav-link" data-scroll-target="#cooks-distance-as-a-mahalanobis-distance"><span class="header-section-number">5.6</span> Cook’s Distance as a Mahalanobis Distance</a></li>
+  <li><a href="#cooks-distance-and-influential-points" id="toc-cooks-distance-and-influential-points" class="nav-link" data-scroll-target="#cooks-distance-and-influential-points"><span class="header-section-number">5.7</span> Cook’s Distance and Influential Points</a></li>
+  </ul></li>
+  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example"><span class="header-section-number">6</span> Example</a>
+  <ul class="collapse">
+  <li><a href="#residuals-raw-residuals-vs-fitted" id="toc-residuals-raw-residuals-vs-fitted" class="nav-link" data-scroll-target="#residuals-raw-residuals-vs-fitted"><span class="header-section-number">6.1</span> Residuals: raw residuals vs fitted</a></li>
+  <li><a href="#studentized-residuals-vs-leverage" id="toc-studentized-residuals-vs-leverage" class="nav-link" data-scroll-target="#studentized-residuals-vs-leverage"><span class="header-section-number">6.2</span> Studentized Residuals vs Leverage</a></li>
+  <li><a href="#studentized-residuals" id="toc-studentized-residuals" class="nav-link" data-scroll-target="#studentized-residuals"><span class="header-section-number">6.3</span> Studentized Residuals</a></li>
+  <li><a href="#dffits-4" id="toc-dffits-4" class="nav-link" data-scroll-target="#dffits-4"><span class="header-section-number">6.4</span> DFFITS</a></li>
+  <li><a href="#dfbetas-3" id="toc-dfbetas-3" class="nav-link" data-scroll-target="#dfbetas-3"><span class="header-section-number">6.5</span> DFBETAS</a></li>
+  <li><a href="#cooks-distance-1" id="toc-cooks-distance-1" class="nav-link" data-scroll-target="#cooks-distance-1"><span class="header-section-number">6.6</span> Cook’s Distance</a></li>
+  <li><a href="#cooks-distance-2" id="toc-cooks-distance-2" class="nav-link" data-scroll-target="#cooks-distance-2"><span class="header-section-number">6.7</span> Cook’s Distance</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">7</span> Summary</a>
+  <ul class="collapse">
+  <li><a href="#summary-1" id="toc-summary-1" class="nav-link" data-scroll-target="#summary-1"><span class="header-section-number">7.1</span> Summary</a></li>
+  </ul></li>
+  <li><a href="#case-study" id="toc-case-study" class="nav-link" data-scroll-target="#case-study"><span class="header-section-number">8</span> Case Study</a>
+  <ul class="collapse">
+  <li><a href="#case-study-teacher-pay-data" id="toc-case-study-teacher-pay-data" class="nav-link" data-scroll-target="#case-study-teacher-pay-data"><span class="header-section-number">8.1</span> Case Study: Teacher Pay Data</a></li>
+  <li><a href="#teacher-pay-example-data" id="toc-teacher-pay-example-data" class="nav-link" data-scroll-target="#teacher-pay-example-data"><span class="header-section-number">8.2</span> Teacher Pay Example: Data</a></li>
+  <li><a href="#visualize-the-data" id="toc-visualize-the-data" class="nav-link" data-scroll-target="#visualize-the-data"><span class="header-section-number">8.3</span> Visualize the Data</a></li>
+  <li><a href="#a-model-with-interaction" id="toc-a-model-with-interaction" class="nav-link" data-scroll-target="#a-model-with-interaction"><span class="header-section-number">8.4</span> A Model with Interaction</a></li>
+  <li><a href="#visualize-the-data-1" id="toc-visualize-the-data-1" class="nav-link" data-scroll-target="#visualize-the-data-1"><span class="header-section-number">8.5</span> Visualize the Data</a></li>
+  <li><a href="#teacher-pay-example-full-model" id="toc-teacher-pay-example-full-model" class="nav-link" data-scroll-target="#teacher-pay-example-full-model"><span class="header-section-number">8.6</span> Teacher Pay Example: Full Model</a></li>
+  <li><a href="#studentized-residuals-vs-leverage-1" id="toc-studentized-residuals-vs-leverage-1" class="nav-link" data-scroll-target="#studentized-residuals-vs-leverage-1"><span class="header-section-number">8.7</span> Studentized Residuals vs Leverage</a></li>
+  <li><a href="#leverage-and-residual-summary" id="toc-leverage-and-residual-summary" class="nav-link" data-scroll-target="#leverage-and-residual-summary"><span class="header-section-number">8.8</span> Leverage and Residual Summary</a></li>
+  <li><a href="#dffits-5" id="toc-dffits-5" class="nav-link" data-scroll-target="#dffits-5"><span class="header-section-number">8.9</span> DFFITS</a></li>
+  <li><a href="#influential-points-and-fitted-values" id="toc-influential-points-and-fitted-values" class="nav-link" data-scroll-target="#influential-points-and-fitted-values"><span class="header-section-number">8.10</span> Influential Points and Fitted Values</a></li>
+  <li><a href="#cooks-distance-3" id="toc-cooks-distance-3" class="nav-link" data-scroll-target="#cooks-distance-3"><span class="header-section-number">8.11</span> Cook’s Distance</a></li>
+  <li><a href="#three-analysis" id="toc-three-analysis" class="nav-link" data-scroll-target="#three-analysis"><span class="header-section-number">8.12</span> Three Analysis</a></li>
+  <li><a href="#the-model-with-all-states" id="toc-the-model-with-all-states" class="nav-link" data-scroll-target="#the-model-with-all-states"><span class="header-section-number">8.13</span> The Model with All States</a></li>
+  <li><a href="#visualize-the-model-with-all-states" id="toc-visualize-the-model-with-all-states" class="nav-link" data-scroll-target="#visualize-the-model-with-all-states"><span class="header-section-number">8.14</span> Visualize the Model with All States</a></li>
+  <li><a href="#remove-dc-only" id="toc-remove-dc-only" class="nav-link" data-scroll-target="#remove-dc-only"><span class="header-section-number">8.15</span> Remove DC Only</a></li>
+  <li><a href="#visualize-the-model-without-dc" id="toc-visualize-the-model-without-dc" class="nav-link" data-scroll-target="#visualize-the-model-without-dc"><span class="header-section-number">8.16</span> Visualize the Model without DC</a></li>
+  <li><a href="#remove-ak-only" id="toc-remove-ak-only" class="nav-link" data-scroll-target="#remove-ak-only"><span class="header-section-number">8.17</span> Remove AK Only</a></li>
+  <li><a href="#visualize-the-model-without-ak" id="toc-visualize-the-model-without-ak" class="nav-link" data-scroll-target="#visualize-the-model-without-ak"><span class="header-section-number">8.18</span> Visualize the Model without AK</a></li>
+  <li><a href="#remove-dc-and-ak" id="toc-remove-dc-and-ak" class="nav-link" data-scroll-target="#remove-dc-and-ak"><span class="header-section-number">8.19</span> Remove DC and AK</a></li>
+  <li><a href="#visualize-the-model-without-dc-and-ak" id="toc-visualize-the-model-without-dc-and-ak" class="nav-link" data-scroll-target="#visualize-the-model-without-dc-and-ak"><span class="header-section-number">8.20</span> Visualize the Model without DC and AK</a></li>
+  <li><a href="#compare-to-the-model-with-all-states" id="toc-compare-to-the-model-with-all-states" class="nav-link" data-scroll-target="#compare-to-the-model-with-all-states"><span class="header-section-number">8.21</span> Compare to the Model with All States</a></li>
+  </ul></li>
+  <li><a href="#take-home-messages" id="toc-take-home-messages" class="nav-link" data-scroll-target="#take-home-messages"><span class="header-section-number">9</span> Take-home Messages</a>
+  <ul class="collapse">
+  <li><a href="#deal-with-outliers" id="toc-deal-with-outliers" class="nav-link" data-scroll-target="#deal-with-outliers"><span class="header-section-number">9.1</span> Deal With Outliers</a></li>
+  <li><a href="#deal-with-outliers-1" id="toc-deal-with-outliers-1" class="nav-link" data-scroll-target="#deal-with-outliers-1"><span class="header-section-number">9.2</span> Deal with Outliers</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -139,8 +283,906 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="review-lecture-01-06" class="level2" data-number="0.1">
+<h2 data-number="0.1" class="anchored" data-anchor-id="review-lecture-01-06"><span class="header-section-number">0.1</span> Review: Lecture 01-06</h2>
+<ul>
+<li>Lectures 01-06: SLR: least squares estimate, inference (CI, prediction, t-test, F-test), diagnostics, transformations, ANOVA, lack of fit test.</li>
+<li>Lectures 07-11: Multiple Linear Regression (MLR).</li>
+<li>Lecture 11: multicollinearity</li>
+<li>Lecture 12: categorical predictors</li>
+<li>Lecture 13: Interactions</li>
+<li>Lectures 14-15: Model Selection</li>
+<li>Lecture 16: Outliers</li>
+<li>Today: Influential Points</li>
+</ul>
+</section>
+<section id="review-outline" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Review &amp; Outline</h1>
+<section id="review" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="review"><span class="header-section-number">1.1</span> Review</h2>
+<ul>
+<li>Extreme observations</li>
+<li>Outliers in predictors
+<ul>
+<li>Leverage and the hat matrix <span class="math inline">\(H\)</span></li>
+<li>Detecting leverage points</li>
+</ul></li>
+<li>Outliers in response
+<ul>
+<li>residuals</li>
+<li>standardized residuals</li>
+<li>studentized residuals</li>
+</ul></li>
+</ul>
+</section>
+<section id="outline" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="outline"><span class="header-section-number">1.2</span> Outline</h2>
+<ul>
+<li>Measures of influence
+<ul>
+<li>DFFITS</li>
+<li>DFBETAS</li>
+<li>Cook’s Distance</li>
+</ul></li>
+<li>Example</li>
+<li>A case study</li>
+</ul>
+</section>
+</section>
+<section id="influential-points" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Influential Points</h1>
+<section id="influential-points-1" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="influential-points-1"><span class="header-section-number">2.1</span> Influential Points</h2>
+<ul>
+<li><p>Outliers vs Influential Points</p>
+<ul>
+<li>An outlier is an observation that deviates significantly from the trend of the other data points.</li>
+<li>An <strong><em>influential point</em></strong> is an observation that significantly affects the fit of a regression model. If an influential point is removed, the regression results (coefficients, R-squared, etc.) would change substantially.</li>
+</ul></li>
+<li><p>Is an outlier always an influential point? No.</p></li>
+<li><p>After identifying outliers and leverage points, we need to assess their influence on the regression model.</p></li>
+</ul>
+</section>
+<section id="measures-of-influence" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="measures-of-influence"><span class="header-section-number">2.2</span> Measures of Influence</h2>
+<ul>
+<li>Common measures of influence:
+<ul>
+<li>DFFITS</li>
+<li>DFBETAS</li>
+<li>Cook’s Distance</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="dffits" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> DFFITS</h1>
+<section id="dffit" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="dffit"><span class="header-section-number">3.1</span> DFFIT</h2>
+<ul>
+<li><p>DFFITS measures the influence of an observation on its own fitted value.</p></li>
+<li><p>For observation <span class="math inline">\(i\)</span>, DFFIT is defined as the difference between the fitted value with and without observation <span class="math inline">\(i\)</span>:</p></li>
+</ul>
+<p><span class="math display">\[ \text{DFFIT}_i = \hat{y}_i - \hat{y}_{i(i)} = (y_i -\hat{y}_i) - (y_i - \hat{y}_{i(i)}) = e_i - e_{i(i)}  \]</span> where</p>
+<ul>
+<li><p><span class="math inline">\(\hat{y}_i\)</span> is the fitted value using all data</p></li>
+<li><p><span class="math inline">\(\hat{y}_{i(i)}\)</span> is the fitted value with observation <span class="math inline">\(i\)</span> removed</p></li>
+</ul>
+</section>
+<section id="dffits-1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="dffits-1"><span class="header-section-number">3.2</span> DFFITS</h2>
+<ul>
+<li>It is standardized version, denoted by DFFITS, is defined as: <span class="math display">\[\text{DFFITS}_i = \frac{\hat{y}_i - \hat{y}_{i(i)}}{SE_{(i)} (\hat{y}_i)}= \frac{\hat{y}_i - \hat{y}_{i(i)}}{\sqrt{MSE_{(i)} h_{ii}}}.\]</span> where
+<ul>
+<li><span class="math inline">\(SE_{(i)}\)</span> is the standard error of <span class="math inline">\(\hat{y}_i\)</span>.</li>
+<li><span class="math inline">\(MSE_{(i)}= \hat{\sigma}^2_{(i)}\)</span> is the mean squared error with observation <span class="math inline">\(i\)</span> removed</li>
+<li>Recall that <span class="math inline">\(var(\mathbf{\hat{y}}) = \sigma^2 H\)</span>, so <span class="math inline">\(var(\hat{y}_i) = \sigma^2 h_{ii}\)</span>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="dffits-2" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="dffits-2"><span class="header-section-number">3.3</span> DFFITS</h2>
+<ul>
+<li><p>It can be shown that <span class="math display">\[\text{DFFITS}_i =t_i \sqrt \frac{h_{ii}}{1-h_{ii}}\]</span> where <span class="math inline">\(t_i\)</span> is the studentized residual for observation <span class="math inline">\(i\)</span> and <span class="math inline">\(h_{ii}\)</span> is the leverage of observation <span class="math inline">\(i\)</span>.</p></li>
+<li><p>DFFITS equals the studentized residual multiplied by a function of the leverage.</p></li>
+</ul>
+</section>
+<section id="dffits-3" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="dffits-3"><span class="header-section-number">3.4</span> DFFITS</h2>
+<ul>
+<li>A large absolute value of DFFITS indicates that the observation has a significant influence on its own fitted value.</li>
+<li>A common rule of thumb for large influence
+<ul>
+<li>small <span class="math inline">\(n\)</span> (e.g.&nbsp;&lt; 30): <span class="math inline">\(|\text{DFFITS}_i| &gt; 1\)</span></li>
+<li>large <span class="math inline">\(n\)</span>: <span class="math inline">\(|\text{DFFITS}_i| &gt; 2\sqrt{\frac{\tilde p}{n}}\)</span>, where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="dfbetas" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> DFBETAS</h1>
+<section id="dfbetas-1" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="dfbetas-1"><span class="header-section-number">4.1</span> DFBETAS</h2>
+<ul>
+<li>DFBETAS measures the influence of an observation on each regression coefficient.</li>
+<li>For coefficient <span class="math inline">\(\beta_j\)</span>, DFBETAS for observation <span class="math inline">\(i\)</span> is defined as: <span class="math display">\[\text{DFBETAS}_{ij} = \frac{\hat{\beta}_j - \hat{\beta}_{j(i)}}{SE_{(i)}(\hat{\beta}_j)} = \frac{\hat{\beta}_j - \hat{\beta}_{j(i)}}{\sqrt{MSE_{(i)}(X^TX)^{-1}_{jj}}}\]</span> where
+<ul>
+<li><span class="math inline">\(\hat{\beta}_j\)</span> is the estimated coefficient using all data,<br>
+</li>
+<li><span class="math inline">\(\hat{\beta}_{j(i)}\)</span> is the estimated coefficient with observation <span class="math inline">\(i\)</span> removed</li>
+<li><span class="math inline">\(SE_{(i)}(\hat{\beta}_j)\)</span> is the standard error of <span class="math inline">\(\hat{\beta}_j\)</span></li>
+<li><span class="math inline">\((X^TX)^{-1}_{jj}\)</span> is the <span class="math inline">\((j+1)\)</span>th diagonal element of <span class="math inline">\((X^TX)^{-1}\)</span>.</li>
+<li>Recall that <span class="math inline">\(var(\hat{\boldsymbol\beta}) = \sigma^2 (X^\top X)^{-1}\)</span>, so <span class="math inline">\(var(\hat{\beta}_j) = \sigma^2 (X^\top X)^{-1}_{jj}\)</span>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="dfbetas-2" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="dfbetas-2"><span class="header-section-number">4.2</span> DFBETAS</h2>
+<ul>
+<li>A large absolute value of DFBETAS indicates that the observation has a significant influence on the corresponding coefficient.</li>
+<li>Rule for influential observation:
+<ul>
+<li><span class="math inline">\(|\text{DFBETAS}_{ij}| &gt; 1\)</span> for small to medium-sized datasets (n &lt; 30).</li>
+<li><span class="math inline">\(|\text{DFBETAS}_{ij}| &gt; \frac{2}{\sqrt{n}}\)</span> for larger datasets (n <span class="math inline">\(\ge\)</span> 30).</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="cooks" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Cook’s</h1>
+<section id="cooks-distance" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="cooks-distance"><span class="header-section-number">5.1</span> Cook’s Distance</h2>
+<ul>
+<li>One problem in using DFBETAS is that it provides a separate measure for each coefficient.</li>
+<li>Cook’s Distance provides a single measure of influence for each observation by combining the effects on all coefficients.</li>
+<li>Cook’s Distance for observation <span class="math inline">\(i\)</span> is defined as:</li>
+</ul>
+<p><span class="math display">\[D_i =
+\frac{
+\bigl(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)}\bigr)^\top
+X^\top X
+\bigl(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)}\bigr)
+}{
+\tilde p\,\hat{\sigma}^2
+},\]</span></p>
+<p>where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+</section>
+<section id="understanding-cooks-distance" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="understanding-cooks-distance"><span class="header-section-number">5.2</span> Understanding Cook’s Distance</h2>
+<ul>
+<li>Next, we show three ways to understand Cook’s Distance.</li>
+<li><ol type="1">
+<li>Cook’s Distance and Fitted Values <span class="math display">\[D_i =
+\frac{
+\sum_{j=1}^n
+\bigl(\hat{y}_j - \hat{y}_{j(i)}\bigr)^2
+}{ \tilde p \, \hat{\sigma}^2
+}.\]</span></li>
+</ol></li>
+<li><ol start="2" type="1">
+<li>Cook’s Distance and (residuals, leverage) <span class="math display">\[D_i= \frac{e_i^2}{\tilde p MSE}\frac{h_{ii}}{(1-h_{ii})^2} \]</span></li>
+</ol></li>
+<li><ol start="3" type="1">
+<li>Cook’s Distance and Mahalanobis Distance <span class="math display">\[\boxed{
+\tilde p D_i= d_M^2\!\left(
+\hat{\boldsymbol\beta},\,
+\hat{\boldsymbol\beta}_{(i)}
+\right),
+}\]</span></li>
+</ol></li>
+</ul>
+<p>where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+</section>
+<section id="cooks-distance-and-fitted-values" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="cooks-distance-and-fitted-values"><span class="header-section-number">5.3</span> Cook’s Distance and Fitted Values</h2>
+<ul>
+<li><p>Note that <span class="math display">\[X
+\bigl(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)}\bigr) = \hat{\mathbf{y}} - \hat{\mathbf{y}}_{(i)}
+\]</span></p></li>
+<li><p>Thus, Cook???s distance measures the scaled sum of squared changes in the fitted values when observation <span class="math inline">\(i\)</span> is deleted. <span class="math display">\[D_i =
+\frac{
+\sum_{j=1}^n
+\bigl(\hat{y}_j - \hat{y}_{j(i)}\bigr)^2
+}{ \tilde p \, \hat{\sigma}^2
+},\]</span></p></li>
+</ul>
+<p>where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+</section>
+<section id="cooks-distance-and-residuals-leverage" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="cooks-distance-and-residuals-leverage"><span class="header-section-number">5.4</span> Cook’s Distance and (residuals, leverage)</h2>
+<ul>
+<li>Cook’s Distance as a function of residual and leverage: <span class="math display">\[D_i= \frac{e_i^2}{\tilde p MSE}\frac{h_{ii}}{(1-h_{ii})^2} \]</span></li>
+<li>Thus, <span class="math inline">\(D_i\)</span> depends on both the standardized residual and the leverage of observation <span class="math inline">\(i\)</span>.</li>
+<li>A large value of <span class="math inline">\(D_i\)</span> can be due to a large residual, high leverage, or both.</li>
+<li>Note: If we replace <span class="math inline">\(MSE\)</span> in Cook’s D with <span class="math inline">\(MSE_{(i)}\)</span>, we have <span class="math inline">\(D_i= \frac{t_i^2 h_{ii}}{\tilde p (1-h_{ii})}= \frac{DIFFITS^2}{\tilde p}\)</span>, where <span class="math inline">\(t_i\)</span> is the studentized residual and <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</li>
+</ul>
+</section>
+<section id="cooks-distance-and-mahalanobis-distance" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="cooks-distance-and-mahalanobis-distance"><span class="header-section-number">5.5</span> Cook’s Distance and Mahalanobis Distance</h2>
+<ul>
+<li><p>Recall that the covariance matrix of <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> is <span class="math display">\[
+\mathrm{Var}(\hat{\boldsymbol\beta})
+=
+\hat\sigma^2 (X^\top X)^{-1}.
+\]</span></p></li>
+<li><p>Hence, <span class="math display">\[\big[\widehat{\mathrm{Var}}(\hat{\boldsymbol{\beta}})\big]^{-1}
+=\frac{1}{\hat{\sigma}^2}\, X^\top X.\]</span></p></li>
+<li><p>So Cook’s Distance can also be expressed as:</p></li>
+</ul>
+<p><span class="math display">\[D_i
+=
+\frac{1}{\tilde p}
+\bigl(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)}\bigr)^\top
+\bigl[\widehat{\mathrm{Var}}(\hat{\boldsymbol{\beta}})\bigr]^{-1}
+\bigl(\hat{\boldsymbol{\beta}} - \hat{\boldsymbol{\beta}}_{(i)}\bigr),\]</span> where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+</section>
+<section id="cooks-distance-as-a-mahalanobis-distance" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="cooks-distance-as-a-mahalanobis-distance"><span class="header-section-number">5.6</span> Cook’s Distance as a Mahalanobis Distance</h2>
+<p>Substituting this into the definition of <span class="math inline">\(D_i\)</span> gives [ p D_i = (-<em>{(i)})^ ^{-1} (-</em>{(i)}). ]</p>
+<p>Therefore, <span class="math display">\[\boxed{
+\tilde p D_i= d_M^2\!\left(
+\hat{\boldsymbol\beta},\,
+\hat{\boldsymbol\beta}_{(i)}
+\right),
+}\]</span></p>
+<p>where <span class="math inline">\(d_M(\cdot,\cdot)\)</span> denotes the Mahalanobis distance in parameter space and <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+<ul>
+<li>For observation <span class="math inline">\(i\)</span>, Cook’s Distance is proportional to the squared Mahalanobis/statistical distance between <span class="math inline">\(\hat{\boldsymbol\beta}\)</span> and <span class="math inline">\(\hat{\boldsymbol\beta}_{(i)}\)</span>.</li>
+</ul>
+</section>
+<section id="cooks-distance-and-influential-points" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="cooks-distance-and-influential-points"><span class="header-section-number">5.7</span> Cook’s Distance and Influential Points</h2>
+<ul>
+<li>A large value of Cook’s Distance indicates that the observation has a significant influence on the overall regression model.</li>
+<li>A common rule of thumb
+<ul>
+<li>Large influence if <span class="math inline">\(D_i &gt; F_{0.1, \tilde p, n-\tilde p}\)</span> (upper 10% tail).</li>
+<li>Some influence if <span class="math inline">\(D_i &gt; F_{0.5, \tilde p, n-\tilde p}\)</span>.</li>
+</ul></li>
+<li>Other often used cutoffs:
+<ul>
+<li><span class="math inline">\(D_i &gt; 0.5\)</span> maybe influential.</li>
+<li><span class="math inline">\(D_i &gt; 1\)</span> (note when <span class="math inline">\(n\)</span> is large, <span class="math inline">\(F_{0.5, \tilde p, n-\tilde p} \approx 1\)</span>)</li>
+</ul></li>
+</ul>
+<p>where <span class="math inline">\(\tilde p\)</span> is the number of regression coefficients in the model.</p>
+</section>
+</section>
+<section id="example" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Example</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>bodyfat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-2"><a href="#cb1-2"></a>  <span class="at">fat  =</span> <span class="fu">c</span>(<span class="fl">18.6</span>,<span class="fl">13.4</span>,<span class="fl">13.9</span>,<span class="fl">15.4</span>,<span class="fl">14.2</span>,<span class="fl">16.1</span>,<span class="fl">14.8</span>,<span class="fl">17.5</span>,<span class="fl">14.9</span>,<span class="fl">18.2</span>,</span>
+<span id="cb1-3"><a href="#cb1-3"></a>         <span class="fl">15.1</span>,<span class="fl">19.0</span>,<span class="fl">16.8</span>,<span class="fl">20.2</span>,<span class="fl">17.9</span>,<span class="fl">21.1</span>,<span class="fl">18.7</span>,<span class="fl">22.0</span>,<span class="fl">19.5</span>,<span class="fl">23.4</span>),</span>
+<span id="cb1-4"><a href="#cb1-4"></a>  <span class="at">triceps =</span> <span class="fu">c</span>(<span class="dv">19</span>,<span class="dv">20</span>,<span class="dv">18</span>,<span class="dv">21</span>,<span class="dv">19</span>,<span class="dv">22</span>,<span class="dv">20</span>,<span class="dv">23</span>,<span class="dv">21</span>,<span class="dv">24</span>,<span class="dv">22</span>,<span class="dv">25</span>,<span class="dv">23</span>,<span class="dv">26</span>,<span class="dv">24</span>,<span class="dv">27</span>,<span class="dv">25</span>,<span class="dv">28</span>,<span class="dv">26</span>,<span class="dv">29</span>),</span>
+<span id="cb1-5"><a href="#cb1-5"></a>  <span class="at">thigh =</span> <span class="fu">c</span>(<span class="dv">43</span>,<span class="dv">42</span>,<span class="dv">40</span>,<span class="dv">45</span>,<span class="dv">42</span>,<span class="dv">47</span>,<span class="dv">44</span>,<span class="dv">49</span>,<span class="dv">45</span>,<span class="dv">50</span>,<span class="dv">46</span>,<span class="dv">52</span>,<span class="dv">48</span>,<span class="dv">54</span>,<span class="dv">50</span>,<span class="dv">56</span>,<span class="dv">52</span>,<span class="dv">58</span>,<span class="dv">54</span>,<span class="dv">60</span>),</span>
+<span id="cb1-6"><a href="#cb1-6"></a>  <span class="at">midarm =</span> <span class="fu">c</span>(<span class="dv">24</span>,<span class="dv">26</span>,<span class="dv">23</span>,<span class="dv">27</span>,<span class="dv">25</span>,<span class="dv">29</span>,<span class="dv">26</span>,<span class="dv">30</span>,<span class="dv">27</span>,<span class="dv">31</span>,<span class="dv">28</span>,<span class="dv">32</span>,<span class="dv">30</span>,<span class="dv">33</span>,<span class="dv">31</span>,<span class="dv">34</span>,<span class="dv">32</span>,<span class="dv">35</span>,<span class="dv">33</span>,<span class="dv">36</span>))</span>
+<span id="cb1-7"><a href="#cb1-7"></a>lm_bodyfat <span class="ot">&lt;-</span> <span class="fu">lm</span>(fat <span class="sc">~</span> triceps <span class="sc">+</span> thigh <span class="sc">+</span> midarm, <span class="at">data =</span> bodyfat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<section id="residuals-raw-residuals-vs-fitted" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="residuals-raw-residuals-vs-fitted"><span class="header-section-number">6.1</span> Residuals: raw residuals vs fitted</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="co">#visualize residuals vs fitted values</span></span>
+<span id="cb2-2"><a href="#cb2-2"></a><span class="fu">plot</span>(lm_bodyfat, <span class="at">which=</span><span class="dv">1</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="studentized-residuals-vs-leverage" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="studentized-residuals-vs-leverage"><span class="header-section-number">6.2</span> Studentized Residuals vs Leverage</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co">#Studentized residuals vs Leverage</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a><span class="fu">plot</span>(<span class="fu">hatvalues</span>(lm_bodyfat), <span class="fu">rstudent</span>(lm_bodyfat), </span>
+<span id="cb3-3"><a href="#cb3-3"></a>     <span class="at">xlab =</span> <span class="st">"Leverage"</span>, <span class="at">ylab =</span> <span class="st">"Studentized Residuals"</span>, <span class="at">pch =</span> <span class="dv">19</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>This plot shows both leverage (outliers in <span class="math inline">\(X\)</span>) and studentized residuals (outliers in <span class="math inline">\(y\)</span>).</li>
+</ul>
+</section>
+<section id="studentized-residuals" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="studentized-residuals"><span class="header-section-number">6.3</span> Studentized Residuals</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>stud_res <span class="ot">&lt;-</span> <span class="fu">rstudent</span>(lm_bodyfat)</span>
+<span id="cb4-2"><a href="#cb4-2"></a><span class="fu">plot</span>(stud_res, <span class="at">type =</span> <span class="st">"p"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb4-3"><a href="#cb4-3"></a>     <span class="at">xlab =</span> <span class="st">"Observation Index"</span>, <span class="at">ylab =</span> <span class="st">"Studentized Residual"</span>)</span>
+<span id="cb4-4"><a href="#cb4-4"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">2</span>,<span class="dv">0</span>,<span class="dv">2</span>), <span class="at">lty =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">2</span>), <span class="at">col=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>,<span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>This figure is not as informative as the residuals vs leverage plot.</li>
+</ul>
+</section>
+<section id="dffits-4" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="dffits-4"><span class="header-section-number">6.4</span> DFFITS</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a><span class="co">#DFFITS</span></span>
+<span id="cb5-2"><a href="#cb5-2"></a>dffits_values <span class="ot">&lt;-</span> <span class="fu">dffits</span>(lm_bodyfat)</span>
+<span id="cb5-3"><a href="#cb5-3"></a><span class="fu">round</span>(dffits_values,<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      1       2       3       4       5       6       7       8       9      10 
+ 6.4008  0.4947 -0.2823 -0.1587 -0.4029 -0.1911 -0.9238 -0.0413 -0.3966  0.4293 
+     11      12      13      14      15      16      17      18      19      20 
+-0.5075  0.1598  0.4724  0.1475  0.2667 -0.0275  0.0316 -0.3527 -0.1810 -0.3379 </code></pre>
+</div>
+</div>
+</section>
+<section id="dfbetas-3" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="dfbetas-3"><span class="header-section-number">6.5</span> DFBETAS</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="co">#DFBETA</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a>dfbeta_values <span class="ot">&lt;-</span> <span class="fu">dfbeta</span>(lm_bodyfat)</span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="co">#DFBETAS. "S" stands for standardized</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a>dfbetas_values <span class="ot">&lt;-</span> <span class="fu">dfbetas</span>(lm_bodyfat)</span>
+<span id="cb7-5"><a href="#cb7-5"></a><span class="fu">round</span>(<span class="fu">head</span>(dfbetas_values),<span class="dv">4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  (Intercept) triceps   thigh  midarm
+1     -0.6544 -0.8529  3.5241 -2.2396
+2      0.4386  0.3315 -0.4258 -0.1566
+3     -0.1625 -0.1149  0.0365  0.1733
+4     -0.0887 -0.0543  0.0449  0.0547
+5      0.1142  0.2562 -0.2113 -0.1969
+6      0.1049  0.1534 -0.0847 -0.1701</code></pre>
+</div>
+</div>
+</section>
+<section id="cooks-distance-1" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="cooks-distance-1"><span class="header-section-number">6.6</span> Cook’s Distance</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="co">#Cook's distance</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="fu">plot</span>(lm_bodyfat, <span class="at">which=</span><span class="dv">4</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co">#extract Cook's distance values</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="cooks-distance-2" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="cooks-distance-2"><span class="header-section-number">6.7</span> Cook’s Distance</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a>cook_d <span class="ot">&lt;-</span> <span class="fu">cooks.distance</span>(lm_bodyfat)</span>
+<span id="cb11-2"><a href="#cb11-2"></a><span class="fu">round</span>(cook_d,<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    1     2     3     4     5     6     7     8     9    10    11    12    13 
+2.825 0.064 0.021 0.007 0.042 0.010 0.182 0.000 0.038 0.044 0.066 0.007 0.055 
+   14    15    16    17    18    19    20 
+0.006 0.018 0.000 0.000 0.032 0.009 0.030 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="fu">qf</span>(<span class="fl">0.9</span>, <span class="dv">4</span>, <span class="dv">20-4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.332745</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a><span class="fu">qf</span>(<span class="fl">0.5</span>, <span class="dv">4</span>, <span class="dv">20-4</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.875787</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="summary" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Summary</h1>
+<section id="summary-1" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="summary-1"><span class="header-section-number">7.1</span> Summary</h2>
+<ul>
+<li><p><strong>Outlier in the response</strong>: studentized residual</p></li>
+<li><p><strong>Outlier in the predictor</strong>: high leverage</p></li>
+<li><p><strong>Influential point</strong>:</p>
+<ul>
+<li>DFFITS</li>
+<li>DFBETAS</li>
+<li>Cook???s Distance</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="case-study" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Case Study</h1>
+<section id="case-study-teacher-pay-data" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="case-study-teacher-pay-data"><span class="header-section-number">8.1</span> Case Study: Teacher Pay Data</h2>
+<ul>
+<li><p>In this example, we analyze the dataset <code>teacher_pay.csv</code>.</p></li>
+<li><p>PAY: Average teacher salary, the response variable</p></li>
+<li><p>STATE: State abbreviation</p></li>
+<li><p>SPEND: Per-student education expenditure</p></li>
+<li><p>AREA: Geographic region (factor)</p></li>
+</ul>
+</section>
+<section id="teacher-pay-example-data" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="teacher-pay-example-data"><span class="header-section-number">8.2</span> Teacher Pay Example: Data</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a><span class="fu">dim</span>(teacher_pay)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 51  4</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="fu">head</span>(teacher_pay)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  STATE   PAY SPEND  AREA
+1    ME 19583  3346 NE/NC
+2    NH 20263  3114 NE/NC
+3    VT 20325  3554 NE/NC
+4    MA 26800  4642 NE/NC
+5    RI 29470  4669 NE/NC
+6    CT 26610  4888 NE/NC</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="fu">table</span>(teacher_pay<span class="sc">$</span>AREA)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+NE/NC South  West 
+   21    17    13 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a>lm_pay_full <span class="ot">&lt;-</span> <span class="fu">lm</span>(PAY <span class="sc">~</span> AREA <span class="sc">*</span> SPEND, <span class="at">data =</span> teacher_pay)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="visualize-the-data" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="visualize-the-data"><span class="header-section-number">8.3</span> Visualize the Data</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="a-model-with-interaction" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="a-model-with-interaction"><span class="header-section-number">8.4</span> A Model with Interaction</h2>
+<ul>
+<li>In this case study, we begin by fitting the <strong>full regression model with the AREA ?? SPEND interaction</strong> and examine its diagnostic measures.</li>
+</ul>
+</section>
+<section id="visualize-the-data-1" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="visualize-the-data-1"><span class="header-section-number">8.5</span> Visualize the Data</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="teacher-pay-example-full-model" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="teacher-pay-example-full-model"><span class="header-section-number">8.6</span> Teacher Pay Example: Full Model</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1"></a><span class="fu">summary</span>(lm_pay_full)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = PAY ~ AREA * SPEND, data = teacher_pay)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3758.6 -1351.8  -237.5  1480.0  6162.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     10674.7726  2536.7880   4.208 0.000121 ***
+AREASouth       -1089.5255  3575.2479  -0.305 0.761968    
+AREAWest         3950.5552  3090.2289   1.278 0.207662    
+SPEND               3.5249     0.6378   5.527 1.57e-06 ***
+AREASouth:SPEND     0.5396     0.9851   0.548 0.586597    
+AREAWest:SPEND     -0.5821     0.7640  -0.762 0.450062    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2273 on 45 degrees of freedom
+Multiple R-squared:  0.7338,    Adjusted R-squared:  0.7042 
+F-statistic: 24.81 on 5 and 45 DF,  p-value: 6.54e-12</code></pre>
+</div>
+</div>
+</section>
+<section id="studentized-residuals-vs-leverage-1" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="studentized-residuals-vs-leverage-1"><span class="header-section-number">8.7</span> Studentized Residuals vs Leverage</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="leverage-and-residual-summary" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="leverage-and-residual-summary"><span class="header-section-number">8.8</span> Leverage and Residual Summary</h2>
+<ul>
+<li>NY, NJ, DC, AK have large leverage.</li>
+<li>Let <span class="math inline">\(\tilde p\)</span> be the number of regression coefficients in the model (including intercept), here <span class="math inline">\(\tilde p = 6\)</span>.</li>
+<li>NY and NJ &gt; <span class="math inline">\(2\frac{\tilde p}{n}\)</span></li>
+<li>DC &gt; <span class="math inline">\(3\frac{\tilde p}{n}\)</span></li>
+<li>AK &gt; <span class="math inline">\(4\frac{\tilde p}{n}\)</span></li>
+<li>In addition, DC and AK have large studentized residuals (outliers in response).</li>
+</ul>
+</section>
+<section id="dffits-5" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="dffits-5"><span class="header-section-number">8.9</span> DFFITS</h2>
+<ul>
+<li>Compute DFFITS. States with DFFITS &gt; 1.</li>
+</ul>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>   STATE   PAY SPEND  AREA
+24    DC 33990  5020 South
+50    AK 41480  8349  West</code></pre>
+</div>
+</div>
+<ul>
+<li>DC and AK have large DFFITS values, indicating they are influential points.</li>
+</ul>
+</section>
+<section id="influential-points-and-fitted-values" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="influential-points-and-fitted-values"><span class="header-section-number">8.10</span> Influential Points and Fitted Values</h2>
+<ul>
+<li>Removing DC in the model increases its fitted value by about $4000.</li>
+<li>Removing AK in the model decreases its fitted value by about $2000.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a>y <span class="ot">&lt;-</span> teacher_pay<span class="sc">$</span>PAY</span>
+<span id="cb27-2"><a href="#cb27-2"></a>yhat <span class="ot">&lt;-</span> <span class="fu">fitted</span>(lm_pay_full)</span>
+<span id="cb27-3"><a href="#cb27-3"></a>res.PRESS <span class="ot">&lt;-</span> <span class="fu">rstudent</span>(lm_pay_full) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">hatvalues</span>(lm_pay_full))</span>
+<span id="cb27-4"><a href="#cb27-4"></a>yhat.i <span class="ot">&lt;-</span> y <span class="sc">-</span> res.PRESS</span>
+<span id="cb27-5"><a href="#cb27-5"></a><span class="fu">cbind</span>(yhat, yhat.i)[idx_dffits, ]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       yhat   yhat.i
+24 29988.89 33986.11
+50 39194.77 41471.73</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a>yhat.i[idx_dffits]<span class="sc">-</span> yhat[idx_dffits]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      24       50 
+3997.215 2276.961 </code></pre>
+</div>
+</div>
+</section>
+<section id="cooks-distance-3" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="cooks-distance-3"><span class="header-section-number">8.11</span> Cook’s Distance</h2>
+<ul>
+<li>Cook’s distance for DC is small (0.545), and for AK is large (1.998).</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1"></a>cook_d <span class="ot">&lt;-</span> <span class="fu">cooks.distance</span>(lm_pay_full)</span>
+<span id="cb31-2"><a href="#cb31-2"></a><span class="fu">names</span>(cook_d) <span class="ot">&lt;-</span> teacher_pay<span class="sc">$</span>STATE</span>
+<span id="cb31-3"><a href="#cb31-3"></a><span class="fu">round</span>(cook_d,<span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   ME    NH    VT    MA    RI    CT    NY    NJ    PA    OH    IN    IL    MI 
+0.022 0.007 0.017 0.000 0.020 0.009 0.000 0.138 0.000 0.004 0.022 0.027 0.066 
+   WI    MN    IA    MO    ND    SD    NB    KA    DE    MD    DC    VA    WV 
+0.002 0.012 0.005 0.000 0.002 0.044 0.005 0.006 0.135 0.000 0.545 0.002 0.001 
+   NC    SC    GA    FL    KY    TE    AL    MS    AR    LA    OK    TX    MT 
+0.000 0.000 0.000 0.019 0.000 0.018 0.018 0.002 0.003 0.007 0.001 0.006 0.041 
+   ID    WY    CO    NM    AZ    UT    NV    WA    OR    CA    AK    HA 
+0.007 0.082 0.001 0.013 0.014 0.007 0.025 0.001 0.003 0.046 1.998 0.000 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1"></a><span class="fu">qf</span>(<span class="fl">0.9</span>,<span class="dv">6</span>,<span class="dv">51-6</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.909351</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1"></a><span class="fu">qf</span>(<span class="fl">0.5</span>,<span class="dv">6</span>,<span class="dv">51-6</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.904839</code></pre>
+</div>
+</div>
+</section>
+<section id="three-analysis" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="three-analysis"><span class="header-section-number">8.12</span> Three Analysis</h2>
+<ul>
+<li>Remove DC only, refit the model, and compare the results with the full model.</li>
+<li>Remove AK only, refit the model, and compare the results with the full model.</li>
+<li>Remove DC and AK, refit the model, and compare the results with the full model.</li>
+</ul>
+</section>
+<section id="the-model-with-all-states" class="level2" data-number="8.13">
+<h2 data-number="8.13" class="anchored" data-anchor-id="the-model-with-all-states"><span class="header-section-number">8.13</span> The Model with All States</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1"></a><span class="fu">summary</span>(lm_pay_full)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = PAY ~ AREA * SPEND, data = teacher_pay)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3758.6 -1351.8  -237.5  1480.0  6162.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     10674.7726  2536.7880   4.208 0.000121 ***
+AREASouth       -1089.5255  3575.2479  -0.305 0.761968    
+AREAWest         3950.5552  3090.2289   1.278 0.207662    
+SPEND               3.5249     0.6378   5.527 1.57e-06 ***
+AREASouth:SPEND     0.5396     0.9851   0.548 0.586597    
+AREAWest:SPEND     -0.5821     0.7640  -0.762 0.450062    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2273 on 45 degrees of freedom
+Multiple R-squared:  0.7338,    Adjusted R-squared:  0.7042 
+F-statistic: 24.81 on 5 and 45 DF,  p-value: 6.54e-12</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-the-model-with-all-states" class="level2" data-number="8.14">
+<h2 data-number="8.14" class="anchored" data-anchor-id="visualize-the-model-with-all-states"><span class="header-section-number">8.14</span> Visualize the Model with All States</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="remove-dc-only" class="level2" data-number="8.15">
+<h2 data-number="8.15" class="anchored" data-anchor-id="remove-dc-only"><span class="header-section-number">8.15</span> Remove DC Only</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1"></a>lm_pay_noDC <span class="ot">&lt;-</span> <span class="fu">lm</span>(PAY <span class="sc">~</span> AREA <span class="sc">*</span> SPEND, <span class="at">data =</span> teacher_pay, <span class="at">subset =</span> STATE <span class="sc">!=</span> <span class="st">"DC"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2"></a><span class="fu">summary</span>(lm_pay_noDC)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = PAY ~ AREA * SPEND, data = teacher_pay, subset = STATE != 
+    "DC")
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3758.6 -1368.4   -74.2  1364.2  6162.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     10674.7726  2416.0153   4.418 6.40e-05 ***
+AREASouth        2622.0912  3748.2377   0.700    0.488    
+AREAWest         3950.5552  2943.1076   1.342    0.186    
+SPEND               3.5249     0.6074   5.803 6.57e-07 ***
+AREASouth:SPEND    -0.7120     1.0767  -0.661    0.512    
+AREAWest:SPEND     -0.5821     0.7276  -0.800    0.428    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2165 on 44 degrees of freedom
+Multiple R-squared:  0.7352,    Adjusted R-squared:  0.7051 
+F-statistic: 24.43 on 5 and 44 DF,  p-value: 1.096e-11</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-the-model-without-dc" class="level2" data-number="8.16">
+<h2 data-number="8.16" class="anchored" data-anchor-id="visualize-the-model-without-dc"><span class="header-section-number">8.16</span> Visualize the Model without DC</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-23-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="remove-ak-only" class="level2" data-number="8.17">
+<h2 data-number="8.17" class="anchored" data-anchor-id="remove-ak-only"><span class="header-section-number">8.17</span> Remove AK Only</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1"></a>lm_pay_noAK <span class="ot">&lt;-</span> <span class="fu">lm</span>(PAY <span class="sc">~</span> AREA <span class="sc">*</span> SPEND, <span class="at">data =</span> teacher_pay, <span class="at">subset =</span> STATE <span class="sc">!=</span> <span class="st">"AK"</span>)</span>
+<span id="cb41-2"><a href="#cb41-2"></a><span class="fu">summary</span>(lm_pay_noAK)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = PAY ~ AREA * SPEND, data = teacher_pay, subset = STATE != 
+    "AK")
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3320.5 -1370.1  -180.8   889.5  6162.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     10674.7726  2448.1063   4.360 7.70e-05 ***
+AREASouth       -1089.5255  3450.2634  -0.316   0.7537    
+AREAWest         8656.3279  3744.3801   2.312   0.0255 *  
+SPEND               3.5249     0.6155   5.727 8.49e-07 ***
+AREASouth:SPEND     0.5396     0.9507   0.568   0.5732    
+AREAWest:SPEND     -1.9613     0.9920  -1.977   0.0543 .  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2194 on 44 degrees of freedom
+Multiple R-squared:  0.6313,    Adjusted R-squared:  0.5895 
+F-statistic: 15.07 on 5 and 44 DF,  p-value: 1.284e-08</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-the-model-without-ak" class="level2" data-number="8.18">
+<h2 data-number="8.18" class="anchored" data-anchor-id="visualize-the-model-without-ak"><span class="header-section-number">8.18</span> Visualize the Model without AK</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="remove-dc-and-ak" class="level2" data-number="8.19">
+<h2 data-number="8.19" class="anchored" data-anchor-id="remove-dc-and-ak"><span class="header-section-number">8.19</span> Remove DC and AK</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1"></a>lm_pay_noDC_AK <span class="ot">&lt;-</span> <span class="fu">lm</span>(PAY <span class="sc">~</span> AREA <span class="sc">*</span> SPEND, <span class="at">data =</span> teacher_pay, <span class="at">subset =</span> <span class="sc">!</span>(STATE <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"DC"</span>, <span class="st">"AK"</span>)))</span>
+<span id="cb43-2"><a href="#cb43-2"></a><span class="fu">summary</span>(lm_pay_noDC_AK)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = PAY ~ AREA * SPEND, data = teacher_pay, subset = !(STATE %in% 
+    c("DC", "AK")))
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-3038.2 -1378.6   -24.3   890.8  6162.0 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)     10674.7726  2317.5136   4.606 3.64e-05 ***
+AREASouth        2622.0912  3595.4210   0.729   0.4698    
+AREAWest         8656.3279  3544.6385   2.442   0.0188 *  
+SPEND               3.5249     0.5827   6.050 3.10e-07 ***
+AREASouth:SPEND    -0.7120     1.0328  -0.689   0.4943    
+AREAWest:SPEND     -1.9613     0.9390  -2.089   0.0427 *  
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 2077 on 43 degrees of freedom
+Multiple R-squared:  0.6078,    Adjusted R-squared:  0.5622 
+F-statistic: 13.33 on 5 and 43 DF,  p-value: 7.361e-08</code></pre>
+</div>
+</div>
+</section>
+<section id="visualize-the-model-without-dc-and-ak" class="level2" data-number="8.20">
+<h2 data-number="8.20" class="anchored" data-anchor-id="visualize-the-model-without-dc-and-ak"><span class="header-section-number">8.20</span> Visualize the Model without DC and AK</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="compare-to-the-model-with-all-states" class="level2" data-number="8.21">
+<h2 data-number="8.21" class="anchored" data-anchor-id="compare-to-the-model-with-all-states"><span class="header-section-number">8.21</span> Compare to the Model with All States</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="17-lecture_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="take-home-messages" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Take-home Messages</h1>
+<section id="deal-with-outliers" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="deal-with-outliers"><span class="header-section-number">9.1</span> Deal With Outliers</h2>
+<ul>
+<li><p><strong>Be cautious when deleting outliers.</strong><br>
+</p></li>
+<li><p>Outliers can be scientifically meaningful and should always be reported.</p></li>
+<li><p>If an outlier reflects a special case (e.g., Alaska), add an indicator variable (0/1) instead of deleting it.</p></li>
+<li><p>Outliers may signal a missing important predictor.</p></li>
+<li><p>Some outliers arise purely by chance.</p></li>
+<li><p>Use diagnostic cutoffs as guidelines, not rules.</p></li>
+<li><p>Always interpret in context and avoid overusing diagnostics.</p></li>
+</ul>
+</section>
+<section id="deal-with-outliers-1" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="deal-with-outliers-1"><span class="header-section-number">9.2</span> Deal with Outliers</h2>
+<ul>
+<li><p>If outliers are due to data errors, correct them.</p></li>
+<li><p>If they reflect invalid or irrelevant conditions, they may be removed ??? but the reason must be documented.</p></li>
+<li><p>Outlying predictors often indicate skewness; a log transformation may reduce leverage.</p></li>
+<li><p>When removal or transformation is inappropriate, use robust regression.</p></li>
+</ul>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
