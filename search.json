@@ -4,7 +4,7 @@
     "href": "lectures/index.html",
     "title": "Lecture Notes",
     "section": "",
-    "text": "Simple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nSep 24\n1 — Introduction\nPDF\n\n\nSep 29\n2 — Inference\nPDF\n\n\nOct 1\n3 — Inference\nPDF\n\n\nOct 6\n4 — ANOVA and Diagnostics\nPDF\n\n\nOct 8\n5 — Diagnostics\nPDF\n\n\nOct 13\n6 — Lack of Fit Test and Data Transformation\nPDF\n\n\n\n\n\nMultiple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nOct 15\n7 — Introduction\nPDF\n\n\nOct 20\n8 — Inference\nPDF\n\n\nOct 22\n9 — Sums of Squares, ANOVA, F-tests\nPDF\n\n\nOct 27\n10 — Extra Sums of Squares, Partial F Tests\nPDF\n\n\nOct 29\n11 — Multicollinearity\nPDF\n\n\n\nNov 3: Midterm\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nNov 10\n12 — Categorical Variables\nPDF\n\n\nNov 12\n13 — Interactions\nPDF\n\n\nNov 17, 19\n14,15 — Model Selection\nPDF\n\n\nNov 24\n16 — Outliers\nPDF\n\n\nDec 1\n17 — Influential Points\nPDF\n\n\n\n\n\nAdditional Topics\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nDec 3\n18 — Weighted Least Squares\nPDF"
+    "text": "Simple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nSep 24\n1 — Introduction\nPDF\n\n\nSep 29\n2 — Inference\nPDF\n\n\nOct 1\n3 — Inference\nPDF\n\n\nOct 6\n4 — ANOVA and Diagnostics\nPDF\n\n\nOct 8\n5 — Diagnostics\nPDF\n\n\nOct 13\n6 — Lack of Fit Test and Data Transformation\nPDF\n\n\n\n\n\nMultiple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nOct 15\n7 — Introduction\nPDF\n\n\nOct 20\n8 — Inference\nPDF\n\n\nOct 22\n9 — Sums of Squares, ANOVA, F-tests\nPDF\n\n\nOct 27\n10 — Extra Sums of Squares, Partial F Tests\nPDF\n\n\nOct 29\n11 — Multicollinearity\nPDF\n\n\n\nNov 3: Midterm\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nNov 10\n12 — Categorical Variables\nPDF\n\n\nNov 12\n13 — Interactions\nPDF\n\n\nNov 17, 19\n14,15 — Model Selection\nPDF\n\n\nNov 24\n16 — Outliers\nPDF\n\n\nDec 1\n17 — Influential Points\nPDF\n\n\n\n\n\nAdditional Topics\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nDec 3\n18 — Weighted Least Squares\nPDF\n\n\n\n19 — Regularized Linear Regression\nPDF"
   },
   {
     "objectID": "lectures/18-lecture.html",
@@ -914,35 +914,35 @@
     "href": "lectures/11-lecture.html#orthogonal-predictors-1",
     "title": "Lec 11:",
     "section": "3.2 Orthogonal Predictors",
-    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0051  0.0051  0.0042 0.9502\nResiduals  6 7.2173  1.2029"
+    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0192 0.01924  0.0129 0.9134\nResiduals  6 8.9764 1.49607"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-2",
     "href": "lectures/11-lecture.html#orthogonal-predictors-2",
     "title": "Lec 11:",
     "section": "3.3 Orthogonal Predictors",
-    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0443 0.04426   0.037 0.8538\nResiduals  6 7.1781 1.19635"
+    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.2747 0.27474   0.189 0.6789\nResiduals  6 8.7209 1.45349"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-3",
     "href": "lectures/11-lecture.html#orthogonal-predictors-3",
     "title": "Lec 11:",
     "section": "3.4 Orthogonal Predictors",
-    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0051 0.00510  0.0036 0.9548\nX2         1 0.0443 0.04426  0.0309 0.8675\nResiduals  5 7.1730 1.43460"
+    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0192 0.01924  0.0111 0.9203\nX2         1 0.2747 0.27474  0.1579 0.7075\nResiduals  5 8.7017 1.74033"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-4",
     "href": "lectures/11-lecture.html#orthogonal-predictors-4",
     "title": "Lec 11:",
     "section": "3.5 Orthogonal Predictors",
-    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0443 0.04426  0.0309 0.8675\nX1         1 0.0051 0.00510  0.0036 0.9548\nResiduals  5 7.1730 1.43460"
+    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.2747 0.27474  0.1579 0.7075\nX1         1 0.0192 0.01924  0.0111 0.9203\nResiduals  5 8.7017 1.74033"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-5",
     "href": "lectures/11-lecture.html#orthogonal-predictors-5",
     "title": "Lec 11:",
     "section": "3.6 Orthogonal Predictors",
-    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept) -0.02984404   1.226214 -0.02433835 0.9813720\nX1          -0.05047954   0.775526 -0.06509070 0.9502163\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -0.9237953  4.2713449 -0.2162774 0.8359372\nX2           0.1487695  0.7734188  0.1923530 0.8538109\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept) -0.84807601   4.846819 -0.17497581 0.8679635\nX1          -0.05047954   0.846937 -0.05960247 0.9547811\nX2           0.14876945   0.846937  0.17565586 0.8674566\n\n\n\nAre the results expected? Questions?"
+    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept)  0.07503891  1.3675106  0.05487263 0.9580215\nX1          -0.09809009  0.8648897 -0.11341342 0.9134024\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n             Estimate Std. Error   t value  Pr(&gt;|t|)\n(Intercept) -2.110578  4.7080421 -0.448292 0.6696764\nX2           0.370633  0.8524922  0.434764 0.6789351\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -1.96344239  5.3383496 -0.3677995 0.7280789\nX1          -0.09809009  0.9328275 -0.1051535 0.9203421\nX2           0.37063296  0.9328275  0.3973221 0.7075241\n\n\n\nAre the results expected? Questions?"
   },
   {
     "objectID": "lectures/11-lecture.html#motivating-example-cdi-1",

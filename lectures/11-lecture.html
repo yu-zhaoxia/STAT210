@@ -437,8 +437,8 @@ Error in solve.default(XTX) :
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0051  0.0051  0.0042 0.9502
-Residuals  6 7.2173  1.2029               </code></pre>
+X1         1 0.0192 0.01924  0.0129 0.9134
+Residuals  6 8.9764 1.49607               </code></pre>
 </div>
 </div>
 </section>
@@ -457,8 +457,8 @@ Residuals  6 7.2173  1.2029               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.0443 0.04426   0.037 0.8538
-Residuals  6 7.1781 1.19635               </code></pre>
+X2         1 0.2747 0.27474   0.189 0.6789
+Residuals  6 8.7209 1.45349               </code></pre>
 </div>
 </div>
 </section>
@@ -477,9 +477,9 @@ Residuals  6 7.1781 1.19635               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0051 0.00510  0.0036 0.9548
-X2         1 0.0443 0.04426  0.0309 0.8675
-Residuals  5 7.1730 1.43460               </code></pre>
+X1         1 0.0192 0.01924  0.0111 0.9203
+X2         1 0.2747 0.27474  0.1579 0.7075
+Residuals  5 8.7017 1.74033               </code></pre>
 </div>
 </div>
 </section>
@@ -498,9 +498,9 @@ Residuals  5 7.1730 1.43460               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.0443 0.04426  0.0309 0.8675
-X1         1 0.0051 0.00510  0.0036 0.9548
-Residuals  5 7.1730 1.43460               </code></pre>
+X2         1 0.2747 0.27474  0.1579 0.7075
+X1         1 0.0192 0.01924  0.0111 0.9203
+Residuals  5 8.7017 1.74033               </code></pre>
 </div>
 </div>
 </section>
@@ -516,27 +516,27 @@ Residuals  5 7.1730 1.43460               </code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Estimate Std. Error     t value  Pr(&gt;|t|)
-(Intercept) -0.02984404   1.226214 -0.02433835 0.9813720
-X1          -0.05047954   0.775526 -0.06509070 0.9502163</code></pre>
+(Intercept)  0.07503891  1.3675106  0.05487263 0.9580215
+X1          -0.09809009  0.8648897 -0.11341342 0.9134024</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> X2))<span class="sc">$</span>coefficients</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Estimate Std. Error    t value  Pr(&gt;|t|)
-(Intercept) -0.9237953  4.2713449 -0.2162774 0.8359372
-X2           0.1487695  0.7734188  0.1923530 0.8538109</code></pre>
+<pre><code>             Estimate Std. Error   t value  Pr(&gt;|t|)
+(Intercept) -2.110578  4.7080421 -0.448292 0.6696764
+X2           0.370633  0.8524922  0.434764 0.6789351</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> X1 <span class="sc">+</span> X2))<span class="sc">$</span>coefficients</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>               Estimate Std. Error     t value  Pr(&gt;|t|)
-(Intercept) -0.84807601   4.846819 -0.17497581 0.8679635
-X1          -0.05047954   0.846937 -0.05960247 0.9547811
-X2           0.14876945   0.846937  0.17565586 0.8674566</code></pre>
+<pre><code>               Estimate Std. Error    t value  Pr(&gt;|t|)
+(Intercept) -1.96344239  5.3383496 -0.3677995 0.7280789
+X1          -0.09809009  0.9328275 -0.1051535 0.9203421
+X2           0.37063296  0.9328275  0.3973221 0.7075241</code></pre>
 </div>
 </div>
 <ul>
