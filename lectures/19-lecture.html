@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Lec 19: Regularization and Shrinkage – STAT210 — Statistical Methods I: Linear Models</title>
+<title>Lec 19: Regularization Linear Regression – STAT210 — Statistical Methods I: Linear Models</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -67,6 +101,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -114,15 +177,89 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#acknowledgment-of-ai-assistance" id="toc-acknowledgment-of-ai-assistance" class="nav-link" data-scroll-target="#acknowledgment-of-ai-assistance"><span class="header-section-number">1.1</span> Acknowledgment of AI Assistance</a></li>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link" data-scroll-target="#learning-objectives"><span class="header-section-number">1.2</span> Learning Objectives</a></li>
+  <li><a href="#review-ordinary-least-squares" id="toc-review-ordinary-least-squares" class="nav-link" data-scroll-target="#review-ordinary-least-squares"><span class="header-section-number">1.3</span> Review: Ordinary Least Squares</a></li>
+  <li><a href="#limitations-of-ols" id="toc-limitations-of-ols" class="nav-link" data-scroll-target="#limitations-of-ols"><span class="header-section-number">1.4</span> Limitations of OLS</a></li>
+  <li><a href="#is-unbiasedness-always-desirable" id="toc-is-unbiasedness-always-desirable" class="nav-link" data-scroll-target="#is-unbiasedness-always-desirable"><span class="header-section-number">1.5</span> Is Unbiasedness Always Desirable?</a></li>
+  </ul></li>
+  <li><a href="#regularization" id="toc-regularization" class="nav-link" data-scroll-target="#regularization"><span class="header-section-number">2</span> Regularization</a>
+  <ul class="collapse">
+  <li><a href="#two-common-regularization-methods" id="toc-two-common-regularization-methods" class="nav-link" data-scroll-target="#two-common-regularization-methods"><span class="header-section-number">2.1</span> Two Common Regularization Methods</a></li>
+  <li><a href="#the-role-of-the-regularization-parameter" id="toc-the-role-of-the-regularization-parameter" class="nav-link" data-scroll-target="#the-role-of-the-regularization-parameter"><span class="header-section-number">2.2</span> The Role of the Regularization Parameter</a></li>
+  <li><a href="#amount-of-regularization" id="toc-amount-of-regularization" class="nav-link" data-scroll-target="#amount-of-regularization"><span class="header-section-number">2.3</span> Amount of Regularization</a></li>
+  <li><a href="#ridge-versus-lasso" id="toc-ridge-versus-lasso" class="nav-link" data-scroll-target="#ridge-versus-lasso"><span class="header-section-number">2.4</span> Ridge versus Lasso</a></li>
+  </ul></li>
+  <li><a href="#example-one-predictor" id="toc-example-one-predictor" class="nav-link" data-scroll-target="#example-one-predictor"><span class="header-section-number">3</span> Example: One Predictor</a>
+  <ul class="collapse">
+  <li><a href="#model-and-notation" id="toc-model-and-notation" class="nav-link" data-scroll-target="#model-and-notation"><span class="header-section-number">3.1</span> Model and Notation</a></li>
+  <li><a href="#objective-functions" id="toc-objective-functions" class="nav-link" data-scroll-target="#objective-functions"><span class="header-section-number">3.2</span> Objective Functions</a></li>
+  <li><a href="#minimizers" id="toc-minimizers" class="nav-link" data-scroll-target="#minimizers"><span class="header-section-number">3.3</span> Minimizers</a></li>
+  <li><a href="#ridge-versus-lasso-1" id="toc-ridge-versus-lasso-1" class="nav-link" data-scroll-target="#ridge-versus-lasso-1"><span class="header-section-number">3.4</span> Ridge versus Lasso</a></li>
+  <li><a href="#a-numerical-example" id="toc-a-numerical-example" class="nav-link" data-scroll-target="#a-numerical-example"><span class="header-section-number">3.5</span> A Numerical Example</a></li>
+  <li><a href="#section" id="toc-section" class="nav-link" data-scroll-target="#section"><span class="header-section-number">3.6</span> </a></li>
+  <li><a href="#summary-statistics" id="toc-summary-statistics" class="nav-link" data-scroll-target="#summary-statistics"><span class="header-section-number">3.7</span> Summary Statistics</a></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1"><span class="header-section-number">3.8</span> </a></li>
+  <li><a href="#objective-functions-and-minimizers" id="toc-objective-functions-and-minimizers" class="nav-link" data-scroll-target="#objective-functions-and-minimizers"><span class="header-section-number">3.9</span> Objective Functions and Minimizers</a></li>
+  <li><a href="#r-functions-for-the-three-methods" id="toc-r-functions-for-the-three-methods" class="nav-link" data-scroll-target="#r-functions-for-the-three-methods"><span class="header-section-number">3.10</span> R Functions for the Three Methods</a></li>
+  <li><a href="#compare-the-estimates" id="toc-compare-the-estimates" class="nav-link" data-scroll-target="#compare-the-estimates"><span class="header-section-number">3.11</span> Compare the Estimates</a></li>
+  <li><a href="#objective-functions-for-different-penalties" id="toc-objective-functions-for-different-penalties" class="nav-link" data-scroll-target="#objective-functions-for-different-penalties"><span class="header-section-number">3.12</span> Objective Functions for Different Penalties</a></li>
+  <li><a href="#visualize-the-fitted-regression-lines" id="toc-visualize-the-fitted-regression-lines" class="nav-link" data-scroll-target="#visualize-the-fitted-regression-lines"><span class="header-section-number">3.13</span> Visualize the Fitted Regression Lines</a></li>
+  <li><a href="#coefficient-trajectories" id="toc-coefficient-trajectories" class="nav-link" data-scroll-target="#coefficient-trajectories"><span class="header-section-number">3.14</span> Coefficient Trajectories</a></li>
+  <li><a href="#why-can-regularization-be-useful-with-one-predictor" id="toc-why-can-regularization-be-useful-with-one-predictor" class="nav-link" data-scroll-target="#why-can-regularization-be-useful-with-one-predictor"><span class="header-section-number">3.15</span> Why Can Regularization Be Useful with One Predictor?</a></li>
+  <li><a href="#mse-of-the-ols-estimator" id="toc-mse-of-the-ols-estimator" class="nav-link" data-scroll-target="#mse-of-the-ols-estimator"><span class="header-section-number">3.16</span> MSE of the OLS Estimator</a></li>
+  <li><a href="#bias-and-variance-of-the-ridge-estimator" id="toc-bias-and-variance-of-the-ridge-estimator" class="nav-link" data-scroll-target="#bias-and-variance-of-the-ridge-estimator"><span class="header-section-number">3.17</span> Bias and Variance of the Ridge Estimator</a></li>
+  <li><a href="#mse-of-the-ridge-estimator" id="toc-mse-of-the-ridge-estimator" class="nav-link" data-scroll-target="#mse-of-the-ridge-estimator"><span class="header-section-number">3.18</span> MSE of the Ridge Estimator</a></li>
+  <li><a href="#theoretical-mse-numerical-example" id="toc-theoretical-mse-numerical-example" class="nav-link" data-scroll-target="#theoretical-mse-numerical-example"><span class="header-section-number">3.19</span> Theoretical MSE: Numerical Example</a></li>
+  <li><a href="#visualize-the-bias-variance-trade-off" id="toc-visualize-the-bias-variance-trade-off" class="nav-link" data-scroll-target="#visualize-the-bias-variance-trade-off"><span class="header-section-number">3.20</span> Visualize the Bias-Variance Trade-off</a></li>
+  <li><a href="#how-do-we-select-the-penalty-in-practice" id="toc-how-do-we-select-the-penalty-in-practice" class="nav-link" data-scroll-target="#how-do-we-select-the-penalty-in-practice"><span class="header-section-number">3.21</span> How Do We Select the Penalty in Practice?</a></li>
+  <li><a href="#loocv-r-function" id="toc-loocv-r-function" class="nav-link" data-scroll-target="#loocv-r-function"><span class="header-section-number">3.22</span> LOOCV: R Function</a></li>
+  <li><a href="#loocv-compare-ridge-and-lasso" id="toc-loocv-compare-ridge-and-lasso" class="nav-link" data-scroll-target="#loocv-compare-ridge-and-lasso"><span class="header-section-number">3.23</span> LOOCV: Compare Ridge and Lasso</a></li>
+  <li><a href="#visualize-the-cross-validation-errors" id="toc-visualize-the-cross-validation-errors" class="nav-link" data-scroll-target="#visualize-the-cross-validation-errors"><span class="header-section-number">3.24</span> Visualize the Cross-Validation Errors</a></li>
+  <li><a href="#summary-regularization-with-one-predictor" id="toc-summary-regularization-with-one-predictor" class="nav-link" data-scroll-target="#summary-regularization-with-one-predictor"><span class="header-section-number">3.25</span> Summary: Regularization with One Predictor</a></li>
+  </ul></li>
+  <li><a href="#example-two-predictors" id="toc-example-two-predictors" class="nav-link" data-scroll-target="#example-two-predictors"><span class="header-section-number">4</span> Example: Two Predictors</a>
+  <ul class="collapse">
+  <li><a href="#introduction-1" id="toc-introduction-1" class="nav-link" data-scroll-target="#introduction-1"><span class="header-section-number">4.1</span> Introduction</a></li>
+  <li><a href="#model-and-objective-functions" id="toc-model-and-objective-functions" class="nav-link" data-scroll-target="#model-and-objective-functions"><span class="header-section-number">4.2</span> Model and Objective Functions</a></li>
+  <li><a href="#minimizers-1" id="toc-minimizers-1" class="nav-link" data-scroll-target="#minimizers-1"><span class="header-section-number">4.3</span> Minimizers</a></li>
+  <li><a href="#numerical-example-simulation-settings" id="toc-numerical-example-simulation-settings" class="nav-link" data-scroll-target="#numerical-example-simulation-settings"><span class="header-section-number">4.4</span> Numerical Example: Simulation Settings</a></li>
+  <li><a href="#constructing-the-predictors" id="toc-constructing-the-predictors" class="nav-link" data-scroll-target="#constructing-the-predictors"><span class="header-section-number">4.5</span> Constructing the Predictors</a></li>
+  <li><a href="#r-code-generate-the-predictors" id="toc-r-code-generate-the-predictors" class="nav-link" data-scroll-target="#r-code-generate-the-predictors"><span class="header-section-number">4.6</span> R Code: Generate the Predictors</a></li>
+  <li><a href="#visualize-the-predictors" id="toc-visualize-the-predictors" class="nav-link" data-scroll-target="#visualize-the-predictors"><span class="header-section-number">4.7</span> Visualize the Predictors</a></li>
+  <li><a href="#generate-a-deterministic-response" id="toc-generate-a-deterministic-response" class="nav-link" data-scroll-target="#generate-a-deterministic-response"><span class="header-section-number">4.8</span> Generate a Deterministic Response</a></li>
+  <li><a href="#an-example-dataset" id="toc-an-example-dataset" class="nav-link" data-scroll-target="#an-example-dataset"><span class="header-section-number">4.9</span> An Example Dataset</a></li>
+  <li><a href="#compare-ols-estimates" id="toc-compare-ols-estimates" class="nav-link" data-scroll-target="#compare-ols-estimates"><span class="header-section-number">4.10</span> Compare OLS Estimates</a></li>
+  <li><a href="#why-does-multicollinearity-cause-instability" id="toc-why-does-multicollinearity-cause-instability" class="nav-link" data-scroll-target="#why-does-multicollinearity-cause-instability"><span class="header-section-number">4.11</span> Why Does Multicollinearity Cause Instability?</a></li>
+  <li><a href="#visualize-the-effect-of-correlation-on-variance" id="toc-visualize-the-effect-of-correlation-on-variance" class="nav-link" data-scroll-target="#visualize-the-effect-of-correlation-on-variance"><span class="header-section-number">4.12</span> Visualize the Effect of Correlation on Variance</a></li>
+  <li><a href="#r-functions-ols-and-ridge-regression" id="toc-r-functions-ols-and-ridge-regression" class="nav-link" data-scroll-target="#r-functions-ols-and-ridge-regression"><span class="header-section-number">4.13</span> R Functions: OLS and Ridge Regression</a></li>
+  <li><a href="#lasso-regression-coordinate-descent" id="toc-lasso-regression-coordinate-descent" class="nav-link" data-scroll-target="#lasso-regression-coordinate-descent"><span class="header-section-number">4.14</span> Lasso Regression: Coordinate Descent</a></li>
+  <li><a href="#r-function-lasso-regression" id="toc-r-function-lasso-regression" class="nav-link" data-scroll-target="#r-function-lasso-regression"><span class="header-section-number">4.15</span> R Function: Lasso Regression</a></li>
+  <li><a href="#compare-the-three-methods" id="toc-compare-the-three-methods" class="nav-link" data-scroll-target="#compare-the-three-methods"><span class="header-section-number">4.16</span> Compare the Three Methods</a></li>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2"><span class="header-section-number">4.17</span> </a></li>
+  <li><a href="#visualize-the-estimated-coefficients" id="toc-visualize-the-estimated-coefficients" class="nav-link" data-scroll-target="#visualize-the-estimated-coefficients"><span class="header-section-number">4.18</span> Visualize the Estimated Coefficients</a></li>
+  <li><a href="#coefficient-trajectories-1" id="toc-coefficient-trajectories-1" class="nav-link" data-scroll-target="#coefficient-trajectories-1"><span class="header-section-number">4.19</span> Coefficient Trajectories</a></li>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3"><span class="header-section-number">4.20</span> </a></li>
+  <li><a href="#coefficient-trajectories-ridge-regression" id="toc-coefficient-trajectories-ridge-regression" class="nav-link" data-scroll-target="#coefficient-trajectories-ridge-regression"><span class="header-section-number">4.21</span> Coefficient Trajectories: Ridge Regression</a></li>
+  <li><a href="#coefficient-trajectories-lasso-regression" id="toc-coefficient-trajectories-lasso-regression" class="nav-link" data-scroll-target="#coefficient-trajectories-lasso-regression"><span class="header-section-number">4.22</span> Coefficient Trajectories: Lasso Regression</a></li>
+  </ul></li>
+  <li><a href="#summary-when-to-use" id="toc-summary-when-to-use" class="nav-link" data-scroll-target="#summary-when-to-use"><span class="header-section-number">5</span> Summary: When to use</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Lec 19: Regularization and Shrinkage</h1>
+<h1 class="title">Lec 19: Regularization Linear Regression</h1>
 </div>
 
 
@@ -139,8 +276,1473 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<section id="acknowledgment-of-ai-assistance" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="acknowledgment-of-ai-assistance"><span class="header-section-number">1.1</span> Acknowledgment of AI Assistance</h2>
+<p>Most of the materials in these slides, including numerical examples, and R code, were developed with the assistance of generative AI (ChatGPT + Copilot). The instructor guided the development of the materials and reviewed and revised the AI-generated content. Errors may remain, and students are encouraged to think critically and report any inaccuracies.</p>
+</section>
+<section id="learning-objectives" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">1.2</span> Learning Objectives</h2>
+<ul>
+<li>Understand the motivation for regularization in linear regression.</li>
+<li>Introduce two widely used regularization methods:
+<ul>
+<li>Ridge regression (<span class="math inline">\(L_2\)</span> regularization)</li>
+<li>Lasso regression (<span class="math inline">\(L_1\)</span> regularization)</li>
+</ul></li>
+<li>Understand how regularization introduces bias but reduces variance.</li>
+<li>Understand the connection between regularization and variable selection.</li>
+<li>Learn how to choose the regularization parameter.</li>
+</ul>
+<p>We will start with simple linear regression and then extend the ideas to multiple linear regression.</p>
+</section>
+<section id="review-ordinary-least-squares" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="review-ordinary-least-squares"><span class="header-section-number">1.3</span> Review: Ordinary Least Squares</h2>
+<p>Consider the multiple linear regression model <span class="math display">\[
+Y_i=\beta_0+\sum_{j=1}^p x_{ij}\beta_j+\epsilon_i,
+\qquad i=1,\ldots,n.
+\]</span></p>
+<p>The ordinary least squares (OLS) estimators minimizes the RSS: <span class="math display">\[
+\min_{\beta_0,\boldsymbol{\beta}}
+\sum_{i=1}^n
+(y_i-\beta_0-\sum_{j=1}^p x_{ij}\beta_j)^2.
+\]</span></p>
+<p>Under the classical linear regression assumptions:</p>
+<ul>
+<li>The OLS estimators are unbiased; have the smallest variance among all linear unbiased estimators (Gauss–Markov theorem).</li>
+<li>OLS provides the best fit to the observed data in terms of RSS.</li>
+</ul>
+<p><strong>Does this mean that OLS is always the best choice?</strong></p>
+</section>
+<section id="limitations-of-ols" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="limitations-of-ols"><span class="header-section-number">1.4</span> Limitations of OLS</h2>
+<p>Although OLS has many desirable properties, it has several limitations.</p>
+<ul>
+<li><strong>High variance:</strong> The estimated coefficients may be highly variable, especially when the sample size is small.</li>
+<li><strong>Multicollinearity:</strong> When predictors are highly correlated, the estimated coefficients can be unstable.</li>
+<li><strong>High dimensionality:</strong> When <span class="math inline">\(p\geq n\)</span>, the OLS solution is not unique.</li>
+<li><strong>Overfitting:</strong> A model with many predictors may fit the observed data well but perform poorly on new data.</li>
+<li><strong>Variable selection:</strong> OLS does not automatically remove irrelevant predictors.</li>
+</ul>
+<p>Can we modify the estimation procedure to address some of these limitations?</p>
+</section>
+<section id="is-unbiasedness-always-desirable" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="is-unbiasedness-always-desirable"><span class="header-section-number">1.5</span> Is Unbiasedness Always Desirable?</h2>
+<p>Recall that the mean squared error (MSE) of an estimator <span class="math inline">\(\hat{\theta}\)</span> is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{MSE}(\hat{\theta})
+&amp;=E[(\hat{\theta}-\theta)^2]\\
+&amp;=\operatorname{Var}(\hat{\theta})
++\operatorname{Bias}^2(\hat{\theta}).
+\end{aligned}
+\]</span></p>
+<ul>
+<li>An unbiased estimator is not necessarily the estimator with the smallest MSE.</li>
+<li>A biased estimator may have a substantially smaller variance.</li>
+<li>Introducing a small amount of bias may lead to a large reduction in variance.</li>
+</ul>
+<p>This is known as the <strong>bias–variance trade-off</strong>.</p>
+<p>Regularization provides a systematic way to achieve this trade-off.</p>
+</section>
+</section>
+<section id="regularization" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Regularization</h1>
+<p>Instead of minimizing RSS alone, we minimize a penalized objective function:</p>
+<p><span class="math display">\[
+\boxed{
+\text{Objective function}
+=\text{RSS}+\lambda\,\text{Penalty}
+}
+\]</span></p>
+<p>The two terms serve different purposes:</p>
+<ul>
+<li><strong>RSS:</strong> Encourages a good fit to the observed data.</li>
+<li><strong>Penalty:</strong> Discourages large regression coefficients.</li>
+<li><strong><span class="math inline">\(\lambda\)</span>:</strong> Controls the trade-off between the two objectives.</li>
+</ul>
+<p>Regularization typically shrinks the estimated regression coefficients toward zero.</p>
+<p>For this reason, regularized regression methods are also known as <strong>shrinkage methods</strong>.</p>
+<section id="two-common-regularization-methods" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="two-common-regularization-methods"><span class="header-section-number">2.1</span> Two Common Regularization Methods</h2>
+<ul>
+<li><p>Both methods penalize large regression coefficients, but they use different penalty functions.</p></li>
+<li><p>Ridge regression (<span class="math inline">\(L_2\)</span> regularization) <span class="math display">\[
+\min_{\beta_0,\boldsymbol{\beta}}
+\left\{
+\text{RSS}+\lambda\sum_{j=1}^p\beta_j^2
+\right\}.
+\]</span></p></li>
+<li><p>Lasso regression (<span class="math inline">\(L_1\)</span> regularization)</p></li>
+</ul>
+<p><span class="math display">\[
+\min_{\beta_0,\boldsymbol{\beta}}
+\left\{
+\text{RSS}+\lambda\sum_{j=1}^p|\beta_j|
+\right\}.
+\]</span></p>
+<p>Note that the intercept <span class="math inline">\(\beta_0\)</span> is typically not penalized.</p>
+</section>
+<section id="the-role-of-the-regularization-parameter" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-role-of-the-regularization-parameter"><span class="header-section-number">2.2</span> The Role of the Regularization Parameter</h2>
+<p>The regularization parameter <span class="math inline">\(\lambda\geq 0\)</span> controls the amount of penalization.</p>
+<ul>
+<li>When <span class="math inline">\(\lambda=0\)</span>, both methods reduce to OLS.</li>
+<li>When <span class="math inline">\(\lambda\)</span> is small, the estimated coefficients are generally close to the OLS estimates.</li>
+<li>As <span class="math inline">\(\lambda\)</span> increases, the overall amount of shrinkage increases.</li>
+<li>As <span class="math inline">\(\lambda\to\infty\)</span>, all slope coefficients approach zero.</li>
+</ul>
+<p>In the last case, both methods approach the intercept-only model:</p>
+<p><span class="math display">\[
+\hat{y}_i=\bar{y}.
+\]</span></p>
+</section>
+<section id="amount-of-regularization" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="amount-of-regularization"><span class="header-section-number">2.3</span> Amount of Regularization</h2>
+<p>A natural question is: <strong>How much regularization should we use?</strong></p>
+<ul>
+<li><p>Too little regularization may not be useful.</p></li>
+<li><p>Too much regularization may introduce excessive bias.</p></li>
+</ul>
+</section>
+<section id="ridge-versus-lasso" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="ridge-versus-lasso"><span class="header-section-number">2.4</span> Ridge versus Lasso</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">Ridge</th>
+<th style="text-align: left;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Penalty</td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{j=1}^p\beta_j^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sum_{j=1}^p|\beta_j|\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coefficient shrinkage</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Produce exact zero coefficients</td>
+<td style="text-align: left;">Generally no</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Automatic variable selection</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Closed-form solution</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Generally no</td>
+</tr>
+</tbody>
+</table>
+<p>Ridge regression is particularly useful when predictors are highly correlated.</p>
+<p>Lasso regression is particularly attractive when we believe that only a subset of the predictors is important.</p>
+</section>
+</section>
+<section id="example-one-predictor" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Example: One Predictor</h1>
+<p>Consider the simple linear regression model</p>
+<p><span class="math display">\[
+Y_i=\beta_0+\beta_1x_i+\epsilon_i.
+\]</span></p>
+<p>With only one predictor:</p>
+<ul>
+<li>There is no multicollinearity.</li>
+<li>The objective functions are easy to visualize.</li>
+<li>Both ridge and lasso have closed-form solutions.</li>
+<li>The bias–variance trade-off can be studied analytically.</li>
+</ul>
+<p>Can regularization still improve estimation or prediction in this simple setting? Yes.</p>
+<section id="model-and-notation" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="model-and-notation"><span class="header-section-number">3.1</span> Model and Notation</h2>
+<p>Consider the simple linear regression model</p>
+<p><span class="math display">\[
+Y_i=\beta_0+\beta_1x_i+\epsilon_i,
+\qquad i=1,\ldots,n,
+\]</span></p>
+<p>where <span class="math inline">\(\epsilon_i\overset{iid}{\sim}N(0,\sigma^2)\)</span>.</p>
+<p>Define</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_{xx}&amp;=\sum_{i=1}^n(x_i-\bar{x})^2,\\
+S_{xy}&amp;=\sum_{i=1}^n(x_i-\bar{x})(y_i-\bar{y}),\\
+S_{yy}&amp;=\sum_{i=1}^n(y_i-\bar{y})^2.
+\end{aligned}
+\]</span></p>
+<p>We will compare three estimation methods:</p>
+<ul>
+<li>Ordinary least squares (OLS)</li>
+<li>Ridge regression (<span class="math inline">\(L_2\)</span> penalty)</li>
+<li>Lasso regression (<span class="math inline">\(L_1\)</span> penalty)</li>
+</ul>
+<p>The intercept <span class="math inline">\(\beta_0\)</span> is not penalized.</p>
+</section>
+<section id="objective-functions" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="objective-functions"><span class="header-section-number">3.2</span> Objective Functions</h2>
+<p><span class="math display">\[\text{All models: }
+\beta_0=\bar{y}-\beta_1\bar{x}.
+\]</span></p>
+<p><span class="math display">\[\text{OLS: }
+\min_{\beta_0,\beta_1}
+\left\{
+\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)^2
+\right\}.
+\]</span></p>
+<p><span class="math display">\[\text{Ridge: }
+\min_{\beta_0,\beta_1}
+\left\{
+\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)^2
++\lambda\beta_1^2
+\right\}.
+\]</span></p>
+<p><span class="math display">\[\text{Lasso: }
+\min_{\beta_0,\beta_1}
+\left\{
+\sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)^2
++\lambda|\beta_1|
+\right\}.
+\]</span></p>
+</section>
+<section id="minimizers" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="minimizers"><span class="header-section-number">3.3</span> Minimizers</h2>
+<p><span class="math display">\[\boxed{
+\hat{\beta}_{1,\text{OLS}}=\frac{S_{xy}}{S_{xx}}
+}
+\]</span></p>
+<p><span class="math display">\[\boxed{
+\begin{aligned}
+\hat{\beta}_{1,\text{ridge}}
+&amp;=\frac{S_{xy}}{S_{xx}+\lambda}
+=\frac{S_{xx}}{S_{xx}+\lambda}
+\hat{\beta}_{1,\text{OLS}}.
+\end{aligned}
+}
+\]</span></p>
+<p><span class="math display">\[\boxed{
+\begin{aligned}
+\hat{\beta}_{1,\text{lasso}}
+&amp;=\frac{\operatorname{sign}(S_{xy})}{S_{xx}}
+\left(|S_{xy}|-\frac{\lambda}{2}\right)_+\\
+=&amp;\operatorname{sign}(\hat{\beta}_{1,\text{OLS}})
+\left(|\hat{\beta}_{1,\text{OLS}}|
+-\frac{\lambda}{2S_{xx}}\right)_+.
+\end{aligned}
+}
+\]</span></p>
+<p>Here, <span class="math inline">\((a)_+=\max(a,0)\)</span>.</p>
+<p>For all three methods, <span class="math inline">\(\hat{\beta}_0=\bar{y}-\hat{\beta}_1\bar{x}.\)</span></p>
+</section>
+<section id="ridge-versus-lasso-1" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="ridge-versus-lasso-1"><span class="header-section-number">3.4</span> Ridge versus Lasso</h2>
+<p>The two methods shrink the OLS estimator in different ways.</p>
+<ul>
+<li>Ridge uses <strong>multiplicative shrinkage</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\hat{\beta}_{1,\text{ridge}}
+=\frac{S_{xx}}{S_{xx}+\lambda}
+\hat{\beta}_{1,\text{OLS}}.
+\]</span></p>
+<ul>
+<li>Lasso uses <strong>soft thresholding</strong>:</li>
+</ul>
+<p><span class="math display">\[
+\hat{\beta}_{1,\text{lasso}}
+=
+\begin{cases}
+\hat{\beta}_{1,\text{OLS}}-\frac{\lambda}{2S_{xx}},
+&amp;\hat{\beta}_{1,\text{OLS}}&gt;\frac{\lambda}{2S_{xx}},\\[4pt]
+0,
+&amp;|\hat{\beta}_{1,\text{OLS}}|\leq
+\frac{\lambda}{2S_{xx}},\\[4pt]
+\hat{\beta}_{1,\text{OLS}}+\frac{\lambda}{2S_{xx}},
+&amp;\hat{\beta}_{1,\text{OLS}}&lt;-\frac{\lambda}{2S_{xx}}.
+\end{cases}
+\]</span></p>
+</section>
+<section id="a-numerical-example" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="a-numerical-example"><span class="header-section-number">3.5</span> A Numerical Example</h2>
+<p>Consider a small dataset with five observations.</p>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb1-2"><a href="#cb1-2"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">9</span>)</span>
+<span id="cb1-3"><a href="#cb1-3"></a></span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="fu">data.frame</span>(x, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  x y
+1 1 3
+2 2 3
+3 3 8
+4 4 7
+5 5 9</code></pre>
+</div>
+</div>
+</section>
+<section id="section" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="section"><span class="header-section-number">3.6</span> </h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="summary-statistics" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="summary-statistics"><span class="header-section-number">3.7</span> Summary Statistics</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a>xbar <span class="ot">&lt;-</span> <span class="fu">mean</span>(x)</span>
+<span id="cb3-2"><a href="#cb3-2"></a>ybar <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb3-3"><a href="#cb3-3"></a></span>
+<span id="cb3-4"><a href="#cb3-4"></a>Sxx <span class="ot">&lt;-</span> <span class="fu">sum</span>((x <span class="sc">-</span> xbar)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-5"><a href="#cb3-5"></a>Sxy <span class="ot">&lt;-</span> <span class="fu">sum</span>((x <span class="sc">-</span> xbar) <span class="sc">*</span> (y <span class="sc">-</span> ybar))</span>
+<span id="cb3-6"><a href="#cb3-6"></a>Syy <span class="ot">&lt;-</span> <span class="fu">sum</span>((y <span class="sc">-</span> ybar)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb3-7"><a href="#cb3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8"></a><span class="fu">c</span>(<span class="at">xbar =</span> xbar, <span class="at">ybar =</span> ybar,</span>
+<span id="cb3-9"><a href="#cb3-9"></a>  <span class="at">Sxx =</span> Sxx, <span class="at">Sxy =</span> Sxy, <span class="at">Syy =</span> Syy)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>xbar ybar  Sxx  Sxy  Syy 
+   3    6   10   16   32 </code></pre>
+</div>
+</div>
+</section>
+<section id="section-1" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="section-1"><span class="header-section-number">3.8</span> </h2>
+<p>We obtain</p>
+<p><span class="math display">\[
+\bar{x}=3,\quad \bar{y}=6,
+\quad S_{xx}=10,\quad S_{xy}=16,\quad S_{yy}=32.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\text{RSS}(\beta_1)
+&amp;=32-32\beta_1+10\beta_1^2\\
+&amp;=6.4+10(\beta_1-1.6)^2.
+\end{aligned}
+\]</span></p>
+</section>
+<section id="objective-functions-and-minimizers" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="objective-functions-and-minimizers"><span class="header-section-number">3.9</span> Objective Functions and Minimizers</h2>
+<p><span class="math display">\[
+\begin{aligned}
+Q_{\text{OLS}}(\beta_1)
+&amp;=32-32\beta_1+10\beta_1^2,\\
+Q_{\text{ridge}}(\beta_1)
+&amp;=32-32\beta_1+10\beta_1^2+\lambda\beta_1^2,\\
+Q_{\text{lasso}}(\beta_1)
+&amp;=32-32\beta_1+10\beta_1^2+\lambda|\beta_1|.\\
+\hat{\beta}_{1,\text{OLS}}&amp;=1.6,\\
+\hat{\beta}_{1,\text{ridge}}&amp;=\frac{16}{10+\lambda},\\
+\hat{\beta}_{1,\text{lasso}}
+&amp;=\max\left(1.6-\frac{\lambda}{20},0\right).
+\end{aligned}
+\]</span></p>
+<p>The lasso estimate becomes exactly zero when <span class="math inline">\(\lambda\geq 32\)</span>.</p>
+</section>
+<section id="r-functions-for-the-three-methods" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="r-functions-for-the-three-methods"><span class="header-section-number">3.10</span> R Functions for the Three Methods</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>b.ols <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb5-2"><a href="#cb5-2"></a>  Sxy <span class="sc">/</span> Sxx</span>
+<span id="cb5-3"><a href="#cb5-3"></a>}</span>
+<span id="cb5-4"><a href="#cb5-4"></a></span>
+<span id="cb5-5"><a href="#cb5-5"></a>b.ridge <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda) {</span>
+<span id="cb5-6"><a href="#cb5-6"></a>  Sxy <span class="sc">/</span> (Sxx <span class="sc">+</span> lambda)</span>
+<span id="cb5-7"><a href="#cb5-7"></a>}</span>
+<span id="cb5-8"><a href="#cb5-8"></a></span>
+<span id="cb5-9"><a href="#cb5-9"></a>b.lasso <span class="ot">&lt;-</span> <span class="cf">function</span>(lambda) {</span>
+<span id="cb5-10"><a href="#cb5-10"></a>  <span class="fu">sign</span>(Sxy) <span class="sc">*</span> <span class="fu">pmax</span>(<span class="fu">abs</span>(Sxy) <span class="sc">-</span> lambda <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">0</span>) <span class="sc">/</span> Sxx</span>
+<span id="cb5-11"><a href="#cb5-11"></a>}</span>
+<span id="cb5-12"><a href="#cb5-12"></a></span>
+<span id="cb5-13"><a href="#cb5-13"></a>Q.ols <span class="ot">&lt;-</span> <span class="cf">function</span>(b) {</span>
+<span id="cb5-14"><a href="#cb5-14"></a>  Syy <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> Sxy <span class="sc">*</span> b <span class="sc">+</span> Sxx <span class="sc">*</span> b<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb5-15"><a href="#cb5-15"></a>}</span>
+<span id="cb5-16"><a href="#cb5-16"></a></span>
+<span id="cb5-17"><a href="#cb5-17"></a>Q.ridge <span class="ot">&lt;-</span> <span class="cf">function</span>(b, lambda) {</span>
+<span id="cb5-18"><a href="#cb5-18"></a>  <span class="fu">Q.ols</span>(b) <span class="sc">+</span> lambda <span class="sc">*</span> b<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb5-19"><a href="#cb5-19"></a>}</span>
+<span id="cb5-20"><a href="#cb5-20"></a></span>
+<span id="cb5-21"><a href="#cb5-21"></a>Q.lasso <span class="ot">&lt;-</span> <span class="cf">function</span>(b, lambda) {</span>
+<span id="cb5-22"><a href="#cb5-22"></a>  <span class="fu">Q.ols</span>(b) <span class="sc">+</span> lambda <span class="sc">*</span> <span class="fu">abs</span>(b)</span>
+<span id="cb5-23"><a href="#cb5-23"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="compare-the-estimates" class="level2" data-number="3.11">
+<h2 data-number="3.11" class="anchored" data-anchor-id="compare-the-estimates"><span class="header-section-number">3.11</span> Compare the Estimates</h2>
+<ul>
+<li>The ridge estimate gradually approaches zero.</li>
+<li>The lasso estimate decreases linearly until it reaches zero.</li>
+</ul>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a>lambda <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">32</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">100</span>)</span>
+<span id="cb6-2"><a href="#cb6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3"></a>results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-4"><a href="#cb6-4"></a>  <span class="at">lambda =</span> lambda,</span>
+<span id="cb6-5"><a href="#cb6-5"></a>  <span class="at">OLS =</span> <span class="fu">b.ols</span>(),</span>
+<span id="cb6-6"><a href="#cb6-6"></a>  <span class="at">Ridge =</span> <span class="fu">b.ridge</span>(lambda),</span>
+<span id="cb6-7"><a href="#cb6-7"></a>  <span class="at">Lasso =</span> <span class="fu">b.lasso</span>(lambda)</span>
+<span id="cb6-8"><a href="#cb6-8"></a>)</span>
+<span id="cb6-9"><a href="#cb6-9"></a></span>
+<span id="cb6-10"><a href="#cb6-10"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">round</span>(results, <span class="dv">3</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">lambda</th>
+<th style="text-align: right;">OLS</th>
+<th style="text-align: right;">Ridge</th>
+<th style="text-align: right;">Lasso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">1.600</td>
+<td style="text-align: right;">1.60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">1.455</td>
+<td style="text-align: right;">1.55</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">1.067</td>
+<td style="text-align: right;">1.35</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">1.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.533</td>
+<td style="text-align: right;">0.60</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.400</td>
+<td style="text-align: right;">0.10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.381</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.320</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.267</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.145</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="objective-functions-for-different-penalties" class="level2" data-number="3.12">
+<h2 data-number="3.12" class="anchored" data-anchor-id="objective-functions-for-different-penalties"><span class="header-section-number">3.12</span> Objective Functions for Different Penalties</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="visualize-the-fitted-regression-lines" class="level2" data-number="3.13">
+<h2 data-number="3.13" class="anchored" data-anchor-id="visualize-the-fitted-regression-lines"><span class="header-section-number">3.13</span> Visualize the Fitted Regression Lines</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>All three fitted lines pass through <span class="math inline">\((\bar{x},\bar{y})\)</span>.</li>
+<li>As <span class="math inline">\(\lambda\)</span> increases, the fitted lines become flatter.</li>
+<li>Eventually, the lasso fitted line becomes horizontal.</li>
+</ul>
+</section>
+<section id="coefficient-trajectories" class="level2" data-number="3.14">
+<h2 data-number="3.14" class="anchored" data-anchor-id="coefficient-trajectories"><span class="header-section-number">3.14</span> Coefficient Trajectories</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="why-can-regularization-be-useful-with-one-predictor" class="level2" data-number="3.15">
+<h2 data-number="3.15" class="anchored" data-anchor-id="why-can-regularization-be-useful-with-one-predictor"><span class="header-section-number">3.15</span> Why Can Regularization Be Useful with One Predictor?</h2>
+<p>There is no multicollinearity when there is only one predictor.</p>
+<p>However, the OLS estimator can still have a large variance, particularly when</p>
+<ul>
+<li>The sample size is small.</li>
+<li>The error variance is large.</li>
+<li>The variability in the predictor is small.</li>
+</ul>
+<p>Regularization can reduce the variance of the estimator at the cost of introducing bias.</p>
+<p>Recall that: <span class="math inline">\(\operatorname{MSE}(\hat{\beta}_1)
+=\operatorname{Var}(\hat{\beta}_1)
++\operatorname{Bias}^2(\hat{\beta}_1).\)</span></p>
+<p>Can the reduction in variance outweigh the increase in squared bias?</p>
+</section>
+<section id="mse-of-the-ols-estimator" class="level2" data-number="3.16">
+<h2 data-number="3.16" class="anchored" data-anchor-id="mse-of-the-ols-estimator"><span class="header-section-number">3.16</span> MSE of the OLS Estimator</h2>
+<p>Under the classical simple linear regression assumptions,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(\hat{\beta}_{1,\text{OLS}})&amp;=\beta_1,\\
+\operatorname{Var}(\hat{\beta}_{1,\text{OLS}})
+&amp;=\frac{\sigma^2}{S_{xx}}.
+\end{aligned}
+\]</span></p>
+<p>Since the OLS estimator is unbiased,</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{MSE}(\hat{\beta}_{1,\text{OLS}})
+=\frac{\sigma^2}{S_{xx}}.
+}
+\]</span></p>
+</section>
+<section id="bias-and-variance-of-the-ridge-estimator" class="level2" data-number="3.17">
+<h2 data-number="3.17" class="anchored" data-anchor-id="bias-and-variance-of-the-ridge-estimator"><span class="header-section-number">3.17</span> Bias and Variance of the Ridge Estimator</h2>
+<p>Recall that <span class="math inline">\(\hat{\beta}_{1,\text{ridge}}
+=\frac{S_{xx}}{S_{xx}+\lambda}
+\hat{\beta}_{1,\text{OLS}}.\)</span></p>
+<p>Therefore, <span class="math inline">\(E(\hat{\beta}_{1,\text{ridge}})
+=\frac{S_{xx}}{S_{xx}+\lambda}\beta_1.\)</span></p>
+<p>The bias is <span class="math display">\[
+\boxed{
+\operatorname{Bias}(\hat{\beta}_{1,\text{ridge}})
+=-\frac{\lambda}{S_{xx}+\lambda}\beta_1.
+}
+\]</span></p>
+<p>The variance is <span class="math display">\[
+\boxed{
+\operatorname{Var}(\hat{\beta}_{1,\text{ridge}})
+=\frac{\sigma^2S_{xx}}{(S_{xx}+\lambda)^2}.
+}
+\]</span></p>
+<p>As <span class="math inline">\(\lambda\)</span> increases, the variance decreases, while the squared bias increases (if <span class="math inline">\(\beta_1\neq 0\)</span>).</p>
+</section>
+<section id="mse-of-the-ridge-estimator" class="level2" data-number="3.18">
+<h2 data-number="3.18" class="anchored" data-anchor-id="mse-of-the-ridge-estimator"><span class="header-section-number">3.18</span> MSE of the Ridge Estimator</h2>
+<p>Combining the squared bias and variance, we obtain</p>
+<p><span class="math display">\[
+\boxed{
+\operatorname{MSE}(\hat{\beta}_{1,\text{ridge}})
+=\frac{\lambda^2\beta_1^2+\sigma^2S_{xx}}
+{(S_{xx}+\lambda)^2}.
+}
+\]</span></p>
+<p>Taking the derivative with respect to <span class="math inline">\(\lambda\)</span>,</p>
+<p><span class="math display">\[
+\frac{d}{d\lambda}\operatorname{MSE}
+=\frac{2S_{xx}(\lambda\beta_1^2-\sigma^2)}
+{(S_{xx}+\lambda)^3}.
+\]</span></p>
+<p>A small positive penalty can always reduce the MSE of the OLS slope estimator when <span class="math inline">\(\sigma^2&gt;0\)</span>.</p>
+<p>For <span class="math inline">\(\beta_1\neq 0\)</span>, the optimal penalty is <span class="math inline">\(\lambda_{\text{opt}}=\frac{\sigma^2}{\beta_1^2}.\)</span></p>
+</section>
+<section id="theoretical-mse-numerical-example" class="level2" data-number="3.19">
+<h2 data-number="3.19" class="anchored" data-anchor-id="theoretical-mse-numerical-example"><span class="header-section-number">3.19</span> Theoretical MSE: Numerical Example</h2>
+<p>Suppose the true model is <span class="math inline">\(Y_i=3+x_i+\epsilon_i,
+\qquad \epsilon_i\overset{iid}{\sim}N(0,4).\)</span></p>
+<p>Using the same predictor values,<span class="math inline">\(x=(1,2,3,4,5)^\top,\)</span> we have <span class="math inline">\(S_{xx}=10\)</span>, <span class="math inline">\(\beta_1=1\)</span>, and <span class="math inline">\(\sigma^2=4\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+\operatorname{MSE}(\hat{\beta}_{1,\text{OLS}})
+=\frac{4}{10}=0.4.\\
+\operatorname{MSE}(\hat{\beta}_{1,\text{ridge}})
+=\frac{\lambda^2+40}{(10+\lambda)^2}.
+\end{aligned}
+\]</span></p>
+<p>The optimal penalty is <span class="math inline">\(\lambda_{\text{opt}}=4\)</span>, at which</p>
+<p><span class="math display">\[
+\operatorname{MSE}(\hat{\beta}_{1,\text{ridge}})
+=\frac{56}{196}\approx 0.286.
+\]</span></p>
+<p>This represents a reduction of approximately 28.6% in coefficient estimation MSE.</p>
+</section>
+<section id="visualize-the-bias-variance-trade-off" class="level2" data-number="3.20">
+<h2 data-number="3.20" class="anchored" data-anchor-id="visualize-the-bias-variance-trade-off"><span class="header-section-number">3.20</span> Visualize the Bias-Variance Trade-off</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Too little regularization: relatively large variance.</li>
+<li>Too much regularization: relatively large squared bias.</li>
+<li>An appropriate amount of regularization can achieve a smaller MSE.</li>
+</ul>
+</section>
+<section id="how-do-we-select-the-penalty-in-practice" class="level2" data-number="3.21">
+<h2 data-number="3.21" class="anchored" data-anchor-id="how-do-we-select-the-penalty-in-practice"><span class="header-section-number">3.21</span> How Do We Select the Penalty in Practice?</h2>
+<p>In the previous example, the optimal penalty is</p>
+<p><span class="math display">\[
+\lambda_{\text{opt}}=\frac{\sigma^2}{\beta_1^2}.
+\]</span></p>
+<p>However, both <span class="math inline">\(\sigma^2\)</span> and <span class="math inline">\(\beta_1\)</span> are generally unknown.</p>
+<p>Leave-one-out cross-validation (LOOCV),</p>
+<p><span class="math display">\[
+\operatorname{CV}(\lambda)
+=\frac{1}{n}\sum_{i=1}^n
+\left[y_i-\hat{y}_{(-i)}(x_i;\lambda)\right]^2,
+\]</span></p>
+<p>where <span class="math inline">\(\hat{y}_{(-i)}(x_i;\lambda)\)</span> is the predicted response for observation <span class="math inline">\(i\)</span> from a model fitted without observation <span class="math inline">\(i\)</span>.</p>
+</section>
+<section id="loocv-r-function" class="level2" data-number="3.22">
+<h2 data-number="3.22" class="anchored" data-anchor-id="loocv-r-function"><span class="header-section-number">3.22</span> LOOCV: R Function</h2>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>loocv <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, <span class="at">lambda =</span> <span class="dv">0</span>,</span>
+<span id="cb7-2"><a href="#cb7-2"></a>                  <span class="at">method =</span> <span class="st">"ridge"</span>) {</span>
+<span id="cb7-3"><a href="#cb7-3"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(y)</span>
+<span id="cb7-4"><a href="#cb7-4"></a>  errors <span class="ot">&lt;-</span> <span class="fu">numeric</span>(n)</span>
+<span id="cb7-5"><a href="#cb7-5"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(n)) {</span>
+<span id="cb7-6"><a href="#cb7-6"></a>    <span class="co"># Training data</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a>    xt <span class="ot">&lt;-</span> x[<span class="sc">-</span>i]</span>
+<span id="cb7-8"><a href="#cb7-8"></a>    yt <span class="ot">&lt;-</span> y[<span class="sc">-</span>i]</span>
+<span id="cb7-9"><a href="#cb7-9"></a>    <span class="co"># Summary statistics from training data</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>    xb <span class="ot">&lt;-</span> <span class="fu">mean</span>(xt)</span>
+<span id="cb7-11"><a href="#cb7-11"></a>    yb <span class="ot">&lt;-</span> <span class="fu">mean</span>(yt)</span>
+<span id="cb7-12"><a href="#cb7-12"></a>    Sxx <span class="ot">&lt;-</span> <span class="fu">sum</span>((xt <span class="sc">-</span> xb)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb7-13"><a href="#cb7-13"></a>    Sxy <span class="ot">&lt;-</span> <span class="fu">sum</span>((xt <span class="sc">-</span> xb) <span class="sc">*</span> (yt <span class="sc">-</span> yb))</span>
+<span id="cb7-14"><a href="#cb7-14"></a>    <span class="co"># Estimate the slope</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a>    <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"ridge"</span>) {</span>
+<span id="cb7-16"><a href="#cb7-16"></a>      b1 <span class="ot">&lt;-</span> Sxy <span class="sc">/</span> (Sxx <span class="sc">+</span> lambda)</span>
+<span id="cb7-17"><a href="#cb7-17"></a>    } <span class="cf">else</span> <span class="cf">if</span> (method <span class="sc">==</span> <span class="st">"lasso"</span>) {</span>
+<span id="cb7-18"><a href="#cb7-18"></a>      b1 <span class="ot">&lt;-</span> <span class="fu">sign</span>(Sxy) <span class="sc">*</span></span>
+<span id="cb7-19"><a href="#cb7-19"></a>        <span class="fu">max</span>(<span class="fu">abs</span>(Sxy) <span class="sc">-</span> lambda <span class="sc">/</span> <span class="dv">2</span>, <span class="dv">0</span>) <span class="sc">/</span> Sxx}</span>
+<span id="cb7-20"><a href="#cb7-20"></a></span>
+<span id="cb7-21"><a href="#cb7-21"></a>    <span class="co"># Estimate the intercept</span></span>
+<span id="cb7-22"><a href="#cb7-22"></a>    b0 <span class="ot">&lt;-</span> yb <span class="sc">-</span> b1 <span class="sc">*</span> xb</span>
+<span id="cb7-23"><a href="#cb7-23"></a></span>
+<span id="cb7-24"><a href="#cb7-24"></a>    <span class="co"># Prediction for the left-out observation</span></span>
+<span id="cb7-25"><a href="#cb7-25"></a>    yhat <span class="ot">&lt;-</span> b0 <span class="sc">+</span> b1 <span class="sc">*</span> x[i]</span>
+<span id="cb7-26"><a href="#cb7-26"></a>    errors[i] <span class="ot">&lt;-</span> (y[i] <span class="sc">-</span> yhat)<span class="sc">^</span><span class="dv">2</span>}</span>
+<span id="cb7-27"><a href="#cb7-27"></a>  <span class="fu">mean</span>(errors)</span>
+<span id="cb7-28"><a href="#cb7-28"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="loocv-compare-ridge-and-lasso" class="level2" data-number="3.23">
+<h2 data-number="3.23" class="anchored" data-anchor-id="loocv-compare-ridge-and-lasso"><span class="header-section-number">3.23</span> LOOCV: Compare Ridge and Lasso</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Lambda</th>
+<th style="text-align: right;">CV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">OLS</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">2.297</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">2.243</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">1.25</td>
+<td style="text-align: right;">2.255</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="visualize-the-cross-validation-errors" class="level2" data-number="3.24">
+<h2 data-number="3.24" class="anchored" data-anchor-id="visualize-the-cross-validation-errors"><span class="header-section-number">3.24</span> Visualize the Cross-Validation Errors</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="summary-regularization-with-one-predictor" class="level2" data-number="3.25">
+<h2 data-number="3.25" class="anchored" data-anchor-id="summary-regularization-with-one-predictor"><span class="header-section-number">3.25</span> Summary: Regularization with One Predictor</h2>
+<ul>
+<li>Both ridge and lasso shrink the OLS estimator toward zero.</li>
+<li>Ridge uses multiplicative shrinkage.</li>
+<li>Lasso uses soft thresholding and can produce an exactly zero coefficient.</li>
+<li>Regularization introduces bias but can reduce variance.</li>
+<li>Regularization can improve estimation and prediction even in the absence of multicollinearity.</li>
+<li>The appropriate amount of regularization depends on the underlying signal and noise.</li>
+</ul>
+<p>The one-predictor example provides the foundation for understanding regularization with multiple predictors.</p>
+<p><strong>Next question:</strong> What happens when we have multiple predictors, particularly when they are highly correlated?</p>
+</section>
+</section>
+<section id="example-two-predictors" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Example: Two Predictors</h1>
+<section id="introduction-1" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="introduction-1"><span class="header-section-number">4.1</span> Introduction</h2>
+<ul>
+<li><p>In the previous example, we demonstrated that regularization can be beneficial even when there is only one predictor.</p></li>
+<li><p>In the following example, we focus on a simple setting with two predictors. By gradually increasing the correlation between the predictors, we investigate how worsening multicollinearity affects the OLS estimates and how regularization can help.</p></li>
+</ul>
+</section>
+<section id="model-and-objective-functions" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="model-and-objective-functions"><span class="header-section-number">4.2</span> Model and Objective Functions</h2>
+<p>Consider the multiple linear regression model</p>
+<p><span class="math display">\[
+Y_i=\beta_0+\beta_1x_{i1}+\beta_2x_{i2}+\epsilon_i,
+\qquad i=1,\ldots,n.
+\]</span></p>
+<p>The three objective functions are</p>
+<p><span class="math display">\[
+\begin{aligned}
+Q_{\text{OLS}}
+&amp;=\text{RSS},\\
+Q_{\text{ridge}}
+&amp;=\text{RSS}+\lambda(\beta_1^2+\beta_2^2),\\
+Q_{\text{lasso}}
+&amp;=\text{RSS}+\lambda(|\beta_1|+|\beta_2|),
+\end{aligned}
+\]</span></p>
+<p>where <span class="math inline">\(\text{RSS} = \sum_{i=1}^n
+(y_i-\beta_0-\beta_1x_{i1}-\beta_2x_{i2})^2.\)</span></p>
+</section>
+<section id="minimizers-1" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="minimizers-1"><span class="header-section-number">4.3</span> Minimizers</h2>
+<p>Let <span class="math inline">\(\mathbf X_c\)</span> and <span class="math inline">\(\mathbf y_c\)</span> denote the centered design matrix and response vector.</p>
+<p>The OLS estimator is</p>
+<p><span class="math display">\[
+\boxed{
+\hat{\boldsymbol\beta}_{\text{OLS}}
+=(\mathbf X_c^\top\mathbf X_c)^{-1}
+\mathbf X_c^\top\mathbf y_c.
+}
+\]</span></p>
+<p>The ridge estimator is</p>
+<p><span class="math display">\[
+\boxed{
+\hat{\boldsymbol\beta}_{\text{ridge}}
+=(\mathbf X_c^\top\mathbf X_c+\lambda\mathbf I_2)^{-1}
+\mathbf X_c^\top\mathbf y_c.
+}
+\]</span></p>
+<p>Unlike the one-predictor case, the lasso estimator generally does not have a closed-form solution when the predictors are correlated.</p>
+</section>
+<section id="numerical-example-simulation-settings" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="numerical-example-simulation-settings"><span class="header-section-number">4.4</span> Numerical Example: Simulation Settings</h2>
+<p>Suppose the true model is</p>
+<p><span class="math display">\[
+Y_i=3+x_{i1}+x_{i2}+\epsilon_i,
+\qquad
+\epsilon_i\overset{iid}{\sim}N(0,4).
+\]</span></p>
+<p>We consider the following settings:</p>
+<ul>
+<li>Sample size: <span class="math inline">\(n=10\)</span>.</li>
+<li>True intercept: <span class="math inline">\(\beta_0=3\)</span>.</li>
+<li>True slopes: <span class="math inline">\(\beta_1=\beta_2=1\)</span>.</li>
+<li>Error variance: <span class="math inline">\(\sigma^2=4\)</span>.</li>
+<li>Correlation between predictors: <span class="math inline">\(\rho\in\{0,0.5,0.9,0.99\}.\)</span></li>
+</ul>
+<p>We vary the correlation between the predictors to examine the effect of multicollinearity and how regularization can help.</p>
+</section>
+<section id="constructing-the-predictors" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="constructing-the-predictors"><span class="header-section-number">4.5</span> Constructing the Predictors</h2>
+<p>{ Let <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span> be two centered, orthogonal vectors satisfying</p>
+<p><span class="math display">\[
+\mathbf u^\top\mathbf u
+=\mathbf v^\top\mathbf v=n,
+\qquad
+\mathbf u^\top\mathbf v=0.
+\]</span></p>
+<p>Define</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbf x_1&amp;=\mathbf u, \quad
+\mathbf x_2=\rho\mathbf u+\sqrt{1-\rho^2}\mathbf v.
+\end{aligned}
+\]</span></p>
+<p>Then</p>
+<p><span class="math display">\[
+\mathbf X^\top\mathbf X
+=n
+\begin{pmatrix}
+1&amp;\rho\\
+\rho&amp;1
+\end{pmatrix}.
+\]</span></p>
+<p>The sample correlation between the two predictors is exactly <span class="math inline">\(\rho\)</span>. }</p>
+</section>
+<section id="r-code-generate-the-predictors" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="r-code-generate-the-predictors"><span class="header-section-number">4.6</span> R Code: Generate the Predictors</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a></span>
+<span id="cb9-3"><a href="#cb9-3"></a>u <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5</span><span class="sc">:-</span><span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb9-4"><a href="#cb9-4"></a>v <span class="ot">&lt;-</span> u<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="fu">mean</span>(u<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb9-5"><a href="#cb9-5"></a></span>
+<span id="cb9-6"><a href="#cb9-6"></a><span class="co"># Normalize to have sum of squares n</span></span>
+<span id="cb9-7"><a href="#cb9-7"></a>u <span class="ot">&lt;-</span> u <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(u<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb9-8"><a href="#cb9-8"></a>v <span class="ot">&lt;-</span> v <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(v<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb9-9"><a href="#cb9-9"></a></span>
+<span id="cb9-10"><a href="#cb9-10"></a>generate_X <span class="ot">&lt;-</span> <span class="cf">function</span>(rho) {</span>
+<span id="cb9-11"><a href="#cb9-11"></a></span>
+<span id="cb9-12"><a href="#cb9-12"></a>  x1 <span class="ot">&lt;-</span> u</span>
+<span id="cb9-13"><a href="#cb9-13"></a>  x2 <span class="ot">&lt;-</span> rho <span class="sc">*</span> u <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> v</span>
+<span id="cb9-14"><a href="#cb9-14"></a></span>
+<span id="cb9-15"><a href="#cb9-15"></a>  <span class="fu">cbind</span>(<span class="at">x1 =</span> x1, <span class="at">x2 =</span> x2)</span>
+<span id="cb9-16"><a href="#cb9-16"></a>}</span>
+<span id="cb9-17"><a href="#cb9-17"></a></span>
+<span id="cb9-18"><a href="#cb9-18"></a>rhos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="visualize-the-predictors" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="visualize-the-predictors"><span class="header-section-number">4.7</span> Visualize the Predictors</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>As <span class="math inline">\(\rho\)</span> approaches 1, the two predictors become increasingly similar.</p>
+</section>
+<section id="generate-a-deterministic-response" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="generate-a-deterministic-response"><span class="header-section-number">4.8</span> Generate a Deterministic Response</h2>
+<p>For illustration, we construct a fixed error vector rather than randomly generating the errors.</p>
+<p>We first construct another centered vector <span class="math inline">\(\mathbf w\)</span> that is orthogonal to both <span class="math inline">\(\mathbf u\)</span> and <span class="math inline">\(\mathbf v\)</span>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># Construct a third orthogonal vector</span></span>
+<span id="cb10-2"><a href="#cb10-2"></a>w <span class="ot">&lt;-</span> <span class="fu">residuals</span>(<span class="fu">lm</span>(<span class="fu">I</span>(u<span class="sc">^</span><span class="dv">3</span>) <span class="sc">~</span> u <span class="sc">+</span> v))</span>
+<span id="cb10-3"><a href="#cb10-3"></a>w <span class="ot">&lt;-</span> w <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(w<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb10-4"><a href="#cb10-4"></a></span>
+<span id="cb10-5"><a href="#cb10-5"></a><span class="co"># Fixed error vector with mean zero</span></span>
+<span id="cb10-6"><a href="#cb10-6"></a><span class="co"># and mean squared magnitude equal to 4</span></span>
+<span id="cb10-7"><a href="#cb10-7"></a>epsilon <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="dv">2</span>) <span class="sc">*</span> (v <span class="sc">+</span> w)</span>
+<span id="cb10-8"><a href="#cb10-8"></a>generate_data <span class="ot">&lt;-</span> <span class="cf">function</span>(rho) {</span>
+<span id="cb10-9"><a href="#cb10-9"></a>  X <span class="ot">&lt;-</span> <span class="fu">generate_X</span>(rho)</span>
+<span id="cb10-10"><a href="#cb10-10"></a>  y <span class="ot">&lt;-</span> <span class="dv">3</span> <span class="sc">+</span> X[, <span class="dv">1</span>] <span class="sc">+</span> X[, <span class="dv">2</span>] <span class="sc">+</span> epsilon</span>
+<span id="cb10-11"><a href="#cb10-11"></a>  <span class="fu">data.frame</span>(<span class="at">x1 =</span> X[, <span class="dv">1</span>],</span>
+<span id="cb10-12"><a href="#cb10-12"></a>             <span class="at">x2 =</span> X[, <span class="dv">2</span>],</span>
+<span id="cb10-13"><a href="#cb10-13"></a>             <span class="at">y =</span> y)}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<p>We use the same error vector across all four correlation settings. This deterministic example is designed to illustrate the effect of multicollinearity. The theoretical MSE calculations later assume independent random errors.</p>
+</section>
+<section id="an-example-dataset" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="an-example-dataset"><span class="header-section-number">4.9</span> An Example Dataset</h2>
+<p>Consider the case where <span class="math inline">\(\rho=0.9\)</span>.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(<span class="fl">0.9</span>)</span>
+<span id="cb11-2"><a href="#cb11-2"></a></span>
+<span id="cb11-3"><a href="#cb11-3"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(dat, <span class="at">digits =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">x1</th>
+<th style="text-align: right;">x2</th>
+<th style="text-align: right;">y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">-1.508</td>
+<td style="text-align: right;">-0.651</td>
+<td style="text-align: right;">1.082</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-1.206</td>
+<td style="text-align: right;">-0.833</td>
+<td style="text-align: right;">2.188</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-0.905</td>
+<td style="text-align: right;">-0.915</td>
+<td style="text-align: right;">2.356</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">-0.603</td>
+<td style="text-align: right;">-0.896</td>
+<td style="text-align: right;">1.927</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">-0.302</td>
+<td style="text-align: right;">-0.775</td>
+<td style="text-align: right;">1.244</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.302</td>
+<td style="text-align: right;">-0.233</td>
+<td style="text-align: right;">0.478</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.603</td>
+<td style="text-align: right;">0.190</td>
+<td style="text-align: right;">1.078</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.905</td>
+<td style="text-align: right;">0.713</td>
+<td style="text-align: right;">2.789</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1.206</td>
+<td style="text-align: right;">1.337</td>
+<td style="text-align: right;">5.951</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1.508</td>
+<td style="text-align: right;">2.062</td>
+<td style="text-align: right;">10.908</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="fu">cor</span>(dat[, <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    x1  x2
+x1 1.0 0.9
+x2 0.9 1.0</code></pre>
+</div>
+</div>
+</section>
+<section id="compare-ols-estimates" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="compare-ols-estimates"><span class="header-section-number">4.10</span> Compare OLS Estimates</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a>B.ols <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">sapply</span>(rhos, <span class="cf">function</span>(rho) {</span>
+<span id="cb14-2"><a href="#cb14-2"></a>  dat <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(rho)</span>
+<span id="cb14-3"><a href="#cb14-3"></a>  <span class="fu">coef</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x1 <span class="sc">+</span> x2, <span class="at">data =</span> dat))}))</span>
+<span id="cb14-4"><a href="#cb14-4"></a></span>
+<span id="cb14-5"><a href="#cb14-5"></a>results <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-6"><a href="#cb14-6"></a>  <span class="at">rho =</span> rhos, B.ols)</span>
+<span id="cb14-7"><a href="#cb14-7"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">X.Intercept.</th>
+<th style="text-align: right;">x1</th>
+<th style="text-align: right;">x2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.414</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.184</td>
+<td style="text-align: right;">2.633</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-1.920</td>
+<td style="text-align: right;">4.244</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-8.925</td>
+<td style="text-align: right;">11.025</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Recall that the true regression coefficients are</p>
+<p><span class="math display">\[
+\beta_0=3,\qquad \beta_1=\beta_2=1.
+\]</span></p>
+<ul>
+<li>How do the estimated coefficients change as <span class="math inline">\(\rho\)</span> increases?</li>
+<li>Why can the estimated coefficients become very large even though the true coefficients are small?</li>
+<li>Why can an estimated coefficient have the opposite sign from its true value?</li>
+</ul>
+</section>
+<section id="why-does-multicollinearity-cause-instability" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="why-does-multicollinearity-cause-instability"><span class="header-section-number">4.11</span> Why Does Multicollinearity Cause Instability?</h2>
+<p>Under the classical linear regression assumptions,</p>
+<p><span class="math display">\[
+\operatorname{Var}(\hat{\boldsymbol\beta}_{\text{OLS}})
+=\sigma^2(\mathbf X^\top\mathbf X)^{-1}.
+\]</span></p>
+<p>For our example, <span class="math inline">\(\mathbf X^\top\mathbf X=n
+\begin{pmatrix}1&amp;\rho\\\rho&amp;1 \end{pmatrix}.\)</span></p>
+<p>Therefore, <span class="math inline">\(\operatorname{Var}(\hat{\boldsymbol\beta}_{\text{OLS}})
+=\frac{\sigma^2}{n(1-\rho^2)}
+\begin{pmatrix}
+1&amp;-\rho\\
+-\rho&amp;1
+\end{pmatrix}.\)</span></p>
+<p>In particular, <span class="math inline">\(\operatorname{Var}(\hat\beta_{j,\text{OLS}})
+=\frac{\sigma^2}{n(1-\rho^2)},
+\qquad j=1,2.\)</span></p>
+<p>As <span class="math inline">\(|\rho|\to 1\)</span>, the variance of each estimated coefficient approaches infinity.</p>
+</section>
+<section id="visualize-the-effect-of-correlation-on-variance" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="visualize-the-effect-of-correlation-on-variance"><span class="header-section-number">4.12</span> Visualize the Effect of Correlation on Variance</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-20-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Can regularization reduce this instability?</p>
+</section>
+<section id="r-functions-ols-and-ridge-regression" class="level2" data-number="4.13">
+<h2 data-number="4.13" class="anchored" data-anchor-id="r-functions-ols-and-ridge-regression"><span class="header-section-number">4.13</span> R Functions: OLS and Ridge Regression</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a>fit_ols <span class="ot">&lt;-</span> <span class="cf">function</span>(X, y) {</span>
+<span id="cb15-2"><a href="#cb15-2"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X)</span>
+<span id="cb15-3"><a href="#cb15-3"></a>  xbar <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(X)</span>
+<span id="cb15-4"><a href="#cb15-4"></a>  ybar <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb15-5"><a href="#cb15-5"></a>  Xc <span class="ot">&lt;-</span> <span class="fu">sweep</span>(X, <span class="dv">2</span>, xbar)</span>
+<span id="cb15-6"><a href="#cb15-6"></a>  yc <span class="ot">&lt;-</span> y <span class="sc">-</span> ybar</span>
+<span id="cb15-7"><a href="#cb15-7"></a>  b <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(<span class="fu">crossprod</span>(Xc),</span>
+<span id="cb15-8"><a href="#cb15-8"></a>                  <span class="fu">crossprod</span>(Xc, yc)))</span>
+<span id="cb15-9"><a href="#cb15-9"></a>  b0 <span class="ot">&lt;-</span> ybar <span class="sc">-</span> <span class="fu">sum</span>(xbar <span class="sc">*</span> b)</span>
+<span id="cb15-10"><a href="#cb15-10"></a>  <span class="fu">c</span>(<span class="at">beta0 =</span> b0, <span class="at">beta1 =</span> b[<span class="dv">1</span>], <span class="at">beta2 =</span> b[<span class="dv">2</span>])}</span>
+<span id="cb15-11"><a href="#cb15-11"></a></span>
+<span id="cb15-12"><a href="#cb15-12"></a>fit_ridge <span class="ot">&lt;-</span> <span class="cf">function</span>(X, y, lambda) {</span>
+<span id="cb15-13"><a href="#cb15-13"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X)</span>
+<span id="cb15-14"><a href="#cb15-14"></a>  xbar <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(X)</span>
+<span id="cb15-15"><a href="#cb15-15"></a>  ybar <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb15-16"><a href="#cb15-16"></a>  Xc <span class="ot">&lt;-</span> <span class="fu">sweep</span>(X, <span class="dv">2</span>, xbar)</span>
+<span id="cb15-17"><a href="#cb15-17"></a>  yc <span class="ot">&lt;-</span> y <span class="sc">-</span> ybar</span>
+<span id="cb15-18"><a href="#cb15-18"></a>  p <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X)</span>
+<span id="cb15-19"><a href="#cb15-19"></a>  b <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">solve</span>(</span>
+<span id="cb15-20"><a href="#cb15-20"></a>    <span class="fu">crossprod</span>(Xc) <span class="sc">+</span> lambda <span class="sc">*</span> <span class="fu">diag</span>(p),</span>
+<span id="cb15-21"><a href="#cb15-21"></a>    <span class="fu">crossprod</span>(Xc, yc)</span>
+<span id="cb15-22"><a href="#cb15-22"></a>  ))</span>
+<span id="cb15-23"><a href="#cb15-23"></a>  b0 <span class="ot">&lt;-</span> ybar <span class="sc">-</span> <span class="fu">sum</span>(xbar <span class="sc">*</span> b)</span>
+<span id="cb15-24"><a href="#cb15-24"></a>  <span class="fu">c</span>(<span class="at">beta0 =</span> b0, <span class="at">beta1 =</span> b[<span class="dv">1</span>], <span class="at">beta2 =</span> b[<span class="dv">2</span>])}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="lasso-regression-coordinate-descent" class="level2" data-number="4.14">
+<h2 data-number="4.14" class="anchored" data-anchor-id="lasso-regression-coordinate-descent"><span class="header-section-number">4.14</span> Lasso Regression: Coordinate Descent</h2>
+<p>Recall the soft-thresholding solution for the one-predictor example.</p>
+<p>Define <span class="math inline">\(S(z,t)=\operatorname{sign}(z)(|z|-t)_+.\)</span></p>
+<p>For two predictors, we can update one coefficient at a time while holding the other coefficient fixed.</p>
+<p>Using centered predictors and response,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\beta_1 &amp;\leftarrow
+\frac{
+S\left(\mathbf x_1^\top
+(\mathbf y-\mathbf x_2\beta_2),\lambda/2\right)
+}{
+\mathbf x_1^\top\mathbf x_1
+},\quad
+\beta_2 \leftarrow
+\frac{
+S\left(\mathbf x_2^\top
+(\mathbf y-\mathbf x_1\beta_1),\lambda/2\right)
+}{
+\mathbf x_2^\top\mathbf x_2
+}.
+\end{aligned}
+\]</span></p>
+<p>We repeat these updates until convergence.</p>
+<p>This algorithm is known as <strong>coordinate descent</strong>.</p>
+</section>
+<section id="r-function-lasso-regression" class="level2" data-number="4.15">
+<h2 data-number="4.15" class="anchored" data-anchor-id="r-function-lasso-regression"><span class="header-section-number">4.15</span> R Function: Lasso Regression</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>soft <span class="ot">&lt;-</span> <span class="cf">function</span>(z, t) {</span>
+<span id="cb16-2"><a href="#cb16-2"></a>  <span class="fu">sign</span>(z) <span class="sc">*</span> <span class="fu">pmax</span>(<span class="fu">abs</span>(z) <span class="sc">-</span> t, <span class="dv">0</span>)}</span>
+<span id="cb16-3"><a href="#cb16-3"></a>fit_lasso <span class="ot">&lt;-</span> <span class="cf">function</span>(X, y, lambda,</span>
+<span id="cb16-4"><a href="#cb16-4"></a>             <span class="at">tol =</span> <span class="fl">1e-10</span>, <span class="at">maxit =</span> <span class="dv">10000</span>) {</span>
+<span id="cb16-5"><a href="#cb16-5"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(X)</span>
+<span id="cb16-6"><a href="#cb16-6"></a>  xbar <span class="ot">&lt;-</span> <span class="fu">colMeans</span>(X)</span>
+<span id="cb16-7"><a href="#cb16-7"></a>  ybar <span class="ot">&lt;-</span> <span class="fu">mean</span>(y)</span>
+<span id="cb16-8"><a href="#cb16-8"></a>  Xc <span class="ot">&lt;-</span> <span class="fu">sweep</span>(X, <span class="dv">2</span>, xbar)</span>
+<span id="cb16-9"><a href="#cb16-9"></a>  yc <span class="ot">&lt;-</span> y <span class="sc">-</span> ybar</span>
+<span id="cb16-10"><a href="#cb16-10"></a>  p <span class="ot">&lt;-</span> <span class="fu">ncol</span>(X)</span>
+<span id="cb16-11"><a href="#cb16-11"></a>  S <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(Xc)</span>
+<span id="cb16-12"><a href="#cb16-12"></a>  z <span class="ot">&lt;-</span> <span class="fu">drop</span>(<span class="fu">crossprod</span>(Xc, yc))</span>
+<span id="cb16-13"><a href="#cb16-13"></a>  b <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, p)</span>
+<span id="cb16-14"><a href="#cb16-14"></a>  converged <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span id="cb16-15"><a href="#cb16-15"></a>  <span class="cf">for</span> (iter <span class="cf">in</span> <span class="fu">seq_len</span>(maxit)) {</span>
+<span id="cb16-16"><a href="#cb16-16"></a>    b.old <span class="ot">&lt;-</span> b</span>
+<span id="cb16-17"><a href="#cb16-17"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(p)) {</span>
+<span id="cb16-18"><a href="#cb16-18"></a>      rj <span class="ot">&lt;-</span> z[j] <span class="sc">-</span> <span class="fu">sum</span>(S[j, <span class="sc">-</span>j] <span class="sc">*</span> b[<span class="sc">-</span>j])</span>
+<span id="cb16-19"><a href="#cb16-19"></a>      b[j] <span class="ot">&lt;-</span> <span class="fu">soft</span>(rj, lambda <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> S[j, j]}</span>
+<span id="cb16-20"><a href="#cb16-20"></a>    <span class="cf">if</span> (<span class="fu">max</span>(<span class="fu">abs</span>(b <span class="sc">-</span> b.old)) <span class="sc">&lt;</span> tol) {</span>
+<span id="cb16-21"><a href="#cb16-21"></a>      converged <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb16-22"><a href="#cb16-22"></a>      <span class="cf">break</span>} }</span>
+<span id="cb16-23"><a href="#cb16-23"></a>  <span class="cf">if</span> (<span class="sc">!</span>converged) {</span>
+<span id="cb16-24"><a href="#cb16-24"></a>    <span class="fu">warning</span>(<span class="st">"Coordinate descent did not converge."</span>)}</span>
+<span id="cb16-25"><a href="#cb16-25"></a>  b0 <span class="ot">&lt;-</span> ybar <span class="sc">-</span> <span class="fu">sum</span>(xbar <span class="sc">*</span> b)</span>
+<span id="cb16-26"><a href="#cb16-26"></a>  <span class="fu">c</span>(<span class="at">beta0 =</span> b0, <span class="at">beta1 =</span> b[<span class="dv">1</span>], <span class="at">beta2 =</span> b[<span class="dv">2</span>])}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="compare-the-three-methods" class="level2" data-number="4.16">
+<h2 data-number="4.16" class="anchored" data-anchor-id="compare-the-three-methods"><span class="header-section-number">4.16</span> Compare the Three Methods</h2>
+<p>For illustration, we use <span class="math inline">\(\lambda=4\)</span> for both ridge and lasso regression.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb17-2"><a href="#cb17-2"></a>results <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(rhos, <span class="cf">function</span>(rho) {</span>
+<span id="cb17-3"><a href="#cb17-3"></a>  dat <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(rho)</span>
+<span id="cb17-4"><a href="#cb17-4"></a>  X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(dat[, <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)])</span>
+<span id="cb17-5"><a href="#cb17-5"></a>  y <span class="ot">&lt;-</span> dat<span class="sc">$</span>y</span>
+<span id="cb17-6"><a href="#cb17-6"></a>  B <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb17-7"><a href="#cb17-7"></a>    <span class="at">OLS   =</span> <span class="fu">fit_ols</span>(X, y),</span>
+<span id="cb17-8"><a href="#cb17-8"></a>    <span class="at">Ridge =</span> <span class="fu">fit_ridge</span>(X, y, lambda),</span>
+<span id="cb17-9"><a href="#cb17-9"></a>    <span class="at">Lasso =</span> <span class="fu">fit_lasso</span>(X, y, lambda))</span>
+<span id="cb17-10"><a href="#cb17-10"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb17-11"><a href="#cb17-11"></a>    <span class="at">rho =</span> rho,</span>
+<span id="cb17-12"><a href="#cb17-12"></a>    <span class="at">Method =</span> <span class="fu">rownames</span>(B),</span>
+<span id="cb17-13"><a href="#cb17-13"></a>    B,</span>
+<span id="cb17-14"><a href="#cb17-14"></a>    <span class="at">row.names =</span> <span class="cn">NULL</span>)</span>
+<span id="cb17-15"><a href="#cb17-15"></a>}))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="section-2" class="level2" data-number="4.17">
+<h2 data-number="4.17" class="anchored" data-anchor-id="section-2"><span class="header-section-number">4.17</span> </h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(results, <span class="at">digits =</span> <span class="dv">3</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">rho</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">beta0</th>
+<th style="text-align: right;">beta1.x1</th>
+<th style="text-align: right;">beta2.x2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">OLS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.000</td>
+<td style="text-align: right;">2.414</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.714</td>
+<td style="text-align: right;">1.724</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.800</td>
+<td style="text-align: right;">2.214</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: left;">OLS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.184</td>
+<td style="text-align: right;">2.633</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.431</td>
+<td style="text-align: right;">1.792</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.050</td>
+<td style="text-align: right;">2.500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.90</td>
+<td style="text-align: left;">OLS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-1.920</td>
+<td style="text-align: right;">4.244</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.90</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.344</td>
+<td style="text-align: right;">1.577</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.90</td>
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">2.316</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">OLS</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-8.925</td>
+<td style="text-align: right;">11.025</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Ridge</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.631</td>
+<td style="text-align: right;">1.118</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.99</td>
+<td style="text-align: left;">Lasso</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">1.989</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The same value of <span class="math inline">\(\lambda\)</span> is used here for illustration only. In practice, the penalty parameter should be selected separately for each method.</p>
+</section>
+<section id="visualize-the-estimated-coefficients" class="level2" data-number="4.18">
+<h2 data-number="4.18" class="anchored" data-anchor-id="visualize-the-estimated-coefficients"><span class="header-section-number">4.18</span> Visualize the Estimated Coefficients</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-25-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Ridge regression stabilizes the estimated coefficients when the predictors are highly correlated.</p>
+<p>Lasso may set one of the coefficients to zero, even though both predictors are important.</p>
+</section>
+<section id="coefficient-trajectories-1" class="level2" data-number="4.19">
+<h2 data-number="4.19" class="anchored" data-anchor-id="coefficient-trajectories-1"><span class="header-section-number">4.19</span> Coefficient Trajectories</h2>
+<p>We now investigate how the estimated coefficients change as <span class="math inline">\(\lambda\)</span> increases.</p>
+<p>For lasso regression, all slope coefficients are exactly zero when</p>
+<p><span class="math display">\[
+\lambda\geq\lambda_{\max},
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\lambda_{\max}
+=2\max_{j=1,2}|\mathbf x_{cj}^\top\mathbf y_c|.
+\]</span></p>
+<p>For ridge regression, the coefficients approach zero as <span class="math inline">\(\lambda\to\infty\)</span>.</p>
+</section>
+<section id="section-3" class="level2" data-number="4.20">
+<h2 data-number="4.20" class="anchored" data-anchor-id="section-3"><span class="header-section-number">4.20</span> </h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a>lambda.max <span class="ot">&lt;-</span> <span class="fu">sapply</span>(rhos, <span class="cf">function</span>(rho) {</span>
+<span id="cb19-2"><a href="#cb19-2"></a></span>
+<span id="cb19-3"><a href="#cb19-3"></a>  dat <span class="ot">&lt;-</span> <span class="fu">generate_data</span>(rho)</span>
+<span id="cb19-4"><a href="#cb19-4"></a></span>
+<span id="cb19-5"><a href="#cb19-5"></a>  Xc <span class="ot">&lt;-</span> <span class="fu">scale</span>(dat[, <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)],</span>
+<span id="cb19-6"><a href="#cb19-6"></a>              <span class="at">center =</span> <span class="cn">TRUE</span>, <span class="at">scale =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb19-7"><a href="#cb19-7"></a></span>
+<span id="cb19-8"><a href="#cb19-8"></a>  yc <span class="ot">&lt;-</span> dat<span class="sc">$</span>y <span class="sc">-</span> <span class="fu">mean</span>(dat<span class="sc">$</span>y)</span>
+<span id="cb19-9"><a href="#cb19-9"></a></span>
+<span id="cb19-10"><a href="#cb19-10"></a>  <span class="dv">2</span> <span class="sc">*</span> <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">crossprod</span>(Xc, yc)))</span>
+<span id="cb19-11"><a href="#cb19-11"></a>})</span>
+<span id="cb19-12"><a href="#cb19-12"></a></span>
+<span id="cb19-13"><a href="#cb19-13"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb19-14"><a href="#cb19-14"></a>  <span class="fu">data.frame</span>(<span class="at">rho =</span> rhos, lambda.max),</span>
+<span id="cb19-15"><a href="#cb19-15"></a>  <span class="at">digits =</span> <span class="dv">3</span></span>
+<span id="cb19-16"><a href="#cb19-16"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: right;">rho</th>
+<th style="text-align: right;">lambda.max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">48.284</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">54.495</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">50.329</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">43.790</td>
+</tr>
+</tbody>
+</table>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a>lambdas <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">length.out =</span> <span class="dv">501</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="coefficient-trajectories-ridge-regression" class="level2" data-number="4.21">
+<h2 data-number="4.21" class="anchored" data-anchor-id="coefficient-trajectories-ridge-regression"><span class="header-section-number">4.21</span> Coefficient Trajectories: Ridge Regression</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-27-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Unlike the one-predictor example, the individual coefficient trajectories are not necessarily monotonic.</p>
+<p>However, the overall <span class="math inline">\(L_2\)</span> norm of the estimated coefficient vector is nonincreasing as <span class="math inline">\(\lambda\)</span> increases.</p>
+</section>
+<section id="coefficient-trajectories-lasso-regression" class="level2" data-number="4.22">
+<h2 data-number="4.22" class="anchored" data-anchor-id="coefficient-trajectories-lasso-regression"><span class="header-section-number">4.22</span> Coefficient Trajectories: Lasso Regression</h2>
+<div class="cell" data-layout-align="center">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="19-lecture_files/figure-html/unnamed-chunk-28-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Lasso coefficient trajectories are piecewise linear.</li>
+<li>Some coefficients become exactly zero.</li>
+<li>All coefficients become zero when <span class="math inline">\(\lambda\geq\lambda_{\max}\)</span>.</li>
+<li>With correlated predictors, lasso may retain one predictor while excluding another.</li>
+</ul>
+</section>
+</section>
+<section id="summary-when-to-use" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Summary: When to use</h1>
+<p>Regularized regression is used for many purposes:</p>
+<ul>
+<li>Reducing estimation variance and improving prediction accuracy.</li>
+<li>Preventing overfitting, especially when the number of predictors is large relative to the sample size.</li>
+<li>Stabilizing coefficient estimates in the presence of multicollinearity.</li>
+<li>Performing variable selection and obtaining more parsimonious models (e.g., lasso).</li>
+<li>Fitting models when the number of predictors is large (high-dimensional data).</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

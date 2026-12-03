@@ -641,35 +641,35 @@
     "href": "lectures/11-lecture.html#orthogonal-predictors-1",
     "title": "Lec 11:",
     "section": "3.2 Orthogonal Predictors",
-    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.2855 0.28555  0.3433 0.5793\nResiduals  6 4.9903 0.83171"
+    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0217 0.02167  0.0164 0.9024\nResiduals  6 7.9457 1.32428"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-2",
     "href": "lectures/11-lecture.html#orthogonal-predictors-2",
     "title": "Lec 11:",
     "section": "3.3 Orthogonal Predictors",
-    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.2652 1.26522  1.8928  0.218\nResiduals  6 4.0106 0.66843"
+    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0143 0.01427  0.0108 0.9207\nResiduals  6 7.9531 1.32552"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-3",
     "href": "lectures/11-lecture.html#orthogonal-predictors-3",
     "title": "Lec 11:",
     "section": "3.4 Orthogonal Predictors",
-    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.2855 0.28555  0.3833 0.5630\nX2         1 1.2652 1.26522  1.6983 0.2493\nResiduals  5 3.7251 0.74501"
+    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0217 0.02167  0.0137 0.9115\nX2         1 0.0143 0.01427  0.0090 0.9281\nResiduals  5 7.9314 1.58628"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-4",
     "href": "lectures/11-lecture.html#orthogonal-predictors-4",
     "title": "Lec 11:",
     "section": "3.5 Orthogonal Predictors",
-    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.2652 1.26522  1.6983 0.2493\nX1         1 0.2855 0.28555  0.3833 0.5630\nResiduals  5 3.7251 0.74501"
+    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0143 0.01427  0.0090 0.9281\nX1         1 0.0217 0.02167  0.0137 0.9115\nResiduals  5 7.9314 1.58628"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-5",
     "href": "lectures/11-lecture.html#orthogonal-predictors-5",
     "title": "Lec 11:",
     "section": "3.6 Orthogonal Predictors",
-    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -0.2287926  1.0196285 -0.2243882 0.8299013\nX1           0.3778547  0.6448697  0.5859396 0.5792740\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n              Estimate Std. Error   t value  Pr(&gt;|t|)\n(Intercept)  4.7125194  3.1927459  1.476008 0.1903980\nX2          -0.7953691  0.5781153 -1.375797 0.2180334\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  4.1457374  3.4927879  1.1869422 0.2885647\nX1           0.3778547  0.6103326  0.6190963 0.5629674\nX2          -0.7953691  0.6103326 -1.3031732 0.2492967\n\n\n\nAre the results expected? Questions?"
+    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  0.1506652  1.2866052  0.1171029 0.9106001\nX1          -0.1040936  0.8137206 -0.1279231 0.9023897\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  0.45914740  4.4960106  0.1021233 0.9219863\nX2          -0.08447685  0.8140994 -0.1037672 0.9207356\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept)  0.61528786  5.0966074  0.12072499 0.9086102\nX1          -0.10409364  0.8905853 -0.11688228 0.9115031\nX2          -0.08447685  0.8905853 -0.09485543 0.9281138\n\n\n\nAre the results expected? Questions?"
   },
   {
     "objectID": "lectures/11-lecture.html#motivating-example-cdi-1",
@@ -4093,5 +4093,404 @@
     "title": "Lec 17:",
     "section": "9.2 Deal with Outliers",
     "text": "9.2 Deal with Outliers\n\nIf outliers are due to data errors, correct them.\nIf they reflect invalid or irrelevant conditions, they may be removed ??? but the reason must be documented.\nOutlying predictors often indicate skewness; a log transformation may reduce leverage.\nWhen removal or transformation is inappropriate, use robust regression."
+  },
+  {
+    "objectID": "lectures/19-lecture.html",
+    "href": "lectures/19-lecture.html",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Most of the materials in these slides, including numerical examples, and R code, were developed with the assistance of generative AI (ChatGPT + Copilot). The instructor guided the development of the materials and reviewed and revised the AI-generated content. Errors may remain, and students are encouraged to think critically and report any inaccuracies.\n\n\n\n\nUnderstand the motivation for regularization in linear regression.\nIntroduce two widely used regularization methods:\n\nRidge regression (\\(L_2\\) regularization)\nLasso regression (\\(L_1\\) regularization)\n\nUnderstand how regularization introduces bias but reduces variance.\nUnderstand the connection between regularization and variable selection.\nLearn how to choose the regularization parameter.\n\nWe will start with simple linear regression and then extend the ideas to multiple linear regression.\n\n\n\nConsider the multiple linear regression model \\[\nY_i=\\beta_0+\\sum_{j=1}^p x_{ij}\\beta_j+\\epsilon_i,\n\\qquad i=1,\\ldots,n.\n\\]\nThe ordinary least squares (OLS) estimators minimizes the RSS: \\[\n\\min_{\\beta_0,\\boldsymbol{\\beta}}\n\\sum_{i=1}^n\n(y_i-\\beta_0-\\sum_{j=1}^p x_{ij}\\beta_j)^2.\n\\]\nUnder the classical linear regression assumptions:\n\nThe OLS estimators are unbiased; have the smallest variance among all linear unbiased estimators (Gauss–Markov theorem).\nOLS provides the best fit to the observed data in terms of RSS.\n\nDoes this mean that OLS is always the best choice?\n\n\n\nAlthough OLS has many desirable properties, it has several limitations.\n\nHigh variance: The estimated coefficients may be highly variable, especially when the sample size is small.\nMulticollinearity: When predictors are highly correlated, the estimated coefficients can be unstable.\nHigh dimensionality: When \\(p\\geq n\\), the OLS solution is not unique.\nOverfitting: A model with many predictors may fit the observed data well but perform poorly on new data.\nVariable selection: OLS does not automatically remove irrelevant predictors.\n\nCan we modify the estimation procedure to address some of these limitations?\n\n\n\nRecall that the mean squared error (MSE) of an estimator \\(\\hat{\\theta}\\) is\n\\[\n\\begin{aligned}\n\\operatorname{MSE}(\\hat{\\theta})\n&=E[(\\hat{\\theta}-\\theta)^2]\\\\\n&=\\operatorname{Var}(\\hat{\\theta})\n+\\operatorname{Bias}^2(\\hat{\\theta}).\n\\end{aligned}\n\\]\n\nAn unbiased estimator is not necessarily the estimator with the smallest MSE.\nA biased estimator may have a substantially smaller variance.\nIntroducing a small amount of bias may lead to a large reduction in variance.\n\nThis is known as the bias–variance trade-off.\nRegularization provides a systematic way to achieve this trade-off."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#acknowledgment-of-ai-assistance",
+    "href": "lectures/19-lecture.html#acknowledgment-of-ai-assistance",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Most of the materials in these slides, including numerical examples, and R code, were developed with the assistance of generative AI (ChatGPT + Copilot). The instructor guided the development of the materials and reviewed and revised the AI-generated content. Errors may remain, and students are encouraged to think critically and report any inaccuracies."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#learning-objectives",
+    "href": "lectures/19-lecture.html#learning-objectives",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Understand the motivation for regularization in linear regression.\nIntroduce two widely used regularization methods:\n\nRidge regression (\\(L_2\\) regularization)\nLasso regression (\\(L_1\\) regularization)\n\nUnderstand how regularization introduces bias but reduces variance.\nUnderstand the connection between regularization and variable selection.\nLearn how to choose the regularization parameter.\n\nWe will start with simple linear regression and then extend the ideas to multiple linear regression."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#review-ordinary-least-squares",
+    "href": "lectures/19-lecture.html#review-ordinary-least-squares",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Consider the multiple linear regression model \\[\nY_i=\\beta_0+\\sum_{j=1}^p x_{ij}\\beta_j+\\epsilon_i,\n\\qquad i=1,\\ldots,n.\n\\]\nThe ordinary least squares (OLS) estimators minimizes the RSS: \\[\n\\min_{\\beta_0,\\boldsymbol{\\beta}}\n\\sum_{i=1}^n\n(y_i-\\beta_0-\\sum_{j=1}^p x_{ij}\\beta_j)^2.\n\\]\nUnder the classical linear regression assumptions:\n\nThe OLS estimators are unbiased; have the smallest variance among all linear unbiased estimators (Gauss–Markov theorem).\nOLS provides the best fit to the observed data in terms of RSS.\n\nDoes this mean that OLS is always the best choice?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#limitations-of-ols",
+    "href": "lectures/19-lecture.html#limitations-of-ols",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Although OLS has many desirable properties, it has several limitations.\n\nHigh variance: The estimated coefficients may be highly variable, especially when the sample size is small.\nMulticollinearity: When predictors are highly correlated, the estimated coefficients can be unstable.\nHigh dimensionality: When \\(p\\geq n\\), the OLS solution is not unique.\nOverfitting: A model with many predictors may fit the observed data well but perform poorly on new data.\nVariable selection: OLS does not automatically remove irrelevant predictors.\n\nCan we modify the estimation procedure to address some of these limitations?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#is-unbiasedness-always-desirable",
+    "href": "lectures/19-lecture.html#is-unbiasedness-always-desirable",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "",
+    "text": "Recall that the mean squared error (MSE) of an estimator \\(\\hat{\\theta}\\) is\n\\[\n\\begin{aligned}\n\\operatorname{MSE}(\\hat{\\theta})\n&=E[(\\hat{\\theta}-\\theta)^2]\\\\\n&=\\operatorname{Var}(\\hat{\\theta})\n+\\operatorname{Bias}^2(\\hat{\\theta}).\n\\end{aligned}\n\\]\n\nAn unbiased estimator is not necessarily the estimator with the smallest MSE.\nA biased estimator may have a substantially smaller variance.\nIntroducing a small amount of bias may lead to a large reduction in variance.\n\nThis is known as the bias–variance trade-off.\nRegularization provides a systematic way to achieve this trade-off."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#two-common-regularization-methods",
+    "href": "lectures/19-lecture.html#two-common-regularization-methods",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "2.1 Two Common Regularization Methods",
+    "text": "2.1 Two Common Regularization Methods\n\nBoth methods penalize large regression coefficients, but they use different penalty functions.\nRidge regression (\\(L_2\\) regularization) \\[\n\\min_{\\beta_0,\\boldsymbol{\\beta}}\n\\left\\{\n\\text{RSS}+\\lambda\\sum_{j=1}^p\\beta_j^2\n\\right\\}.\n\\]\nLasso regression (\\(L_1\\) regularization)\n\n\\[\n\\min_{\\beta_0,\\boldsymbol{\\beta}}\n\\left\\{\n\\text{RSS}+\\lambda\\sum_{j=1}^p|\\beta_j|\n\\right\\}.\n\\]\nNote that the intercept \\(\\beta_0\\) is typically not penalized."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#the-role-of-the-regularization-parameter",
+    "href": "lectures/19-lecture.html#the-role-of-the-regularization-parameter",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "2.2 The Role of the Regularization Parameter",
+    "text": "2.2 The Role of the Regularization Parameter\nThe regularization parameter \\(\\lambda\\geq 0\\) controls the amount of penalization.\n\nWhen \\(\\lambda=0\\), both methods reduce to OLS.\nWhen \\(\\lambda\\) is small, the estimated coefficients are generally close to the OLS estimates.\nAs \\(\\lambda\\) increases, the overall amount of shrinkage increases.\nAs \\(\\lambda\\to\\infty\\), all slope coefficients approach zero.\n\nIn the last case, both methods approach the intercept-only model:\n\\[\n\\hat{y}_i=\\bar{y}.\n\\]"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#amount-of-regularization",
+    "href": "lectures/19-lecture.html#amount-of-regularization",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "2.3 Amount of Regularization",
+    "text": "2.3 Amount of Regularization\nA natural question is: How much regularization should we use?\n\nToo little regularization may not be useful.\nToo much regularization may introduce excessive bias."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#ridge-versus-lasso",
+    "href": "lectures/19-lecture.html#ridge-versus-lasso",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "2.4 Ridge versus Lasso",
+    "text": "2.4 Ridge versus Lasso\n\n\n\nProperty\nRidge\nLasso\n\n\n\n\nPenalty\n\\(\\sum_{j=1}^p\\beta_j^2\\)\n\\(\\sum_{j=1}^p|\\beta_j|\\)\n\n\nCoefficient shrinkage\nYes\nYes\n\n\nProduce exact zero coefficients\nGenerally no\nYes\n\n\nAutomatic variable selection\nNo\nYes\n\n\nClosed-form solution\nYes\nGenerally no\n\n\n\nRidge regression is particularly useful when predictors are highly correlated.\nLasso regression is particularly attractive when we believe that only a subset of the predictors is important."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#model-and-notation",
+    "href": "lectures/19-lecture.html#model-and-notation",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.1 Model and Notation",
+    "text": "3.1 Model and Notation\nConsider the simple linear regression model\n\\[\nY_i=\\beta_0+\\beta_1x_i+\\epsilon_i,\n\\qquad i=1,\\ldots,n,\n\\]\nwhere \\(\\epsilon_i\\overset{iid}{\\sim}N(0,\\sigma^2)\\).\nDefine\n\\[\n\\begin{aligned}\nS_{xx}&=\\sum_{i=1}^n(x_i-\\bar{x})^2,\\\\\nS_{xy}&=\\sum_{i=1}^n(x_i-\\bar{x})(y_i-\\bar{y}),\\\\\nS_{yy}&=\\sum_{i=1}^n(y_i-\\bar{y})^2.\n\\end{aligned}\n\\]\nWe will compare three estimation methods:\n\nOrdinary least squares (OLS)\nRidge regression (\\(L_2\\) penalty)\nLasso regression (\\(L_1\\) penalty)\n\nThe intercept \\(\\beta_0\\) is not penalized."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#objective-functions",
+    "href": "lectures/19-lecture.html#objective-functions",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.2 Objective Functions",
+    "text": "3.2 Objective Functions\n\\[\\text{All models: }\n\\beta_0=\\bar{y}-\\beta_1\\bar{x}.\n\\]\n\\[\\text{OLS: }\n\\min_{\\beta_0,\\beta_1}\n\\left\\{\n\\sum_{i=1}^n(y_i-\\beta_0-\\beta_1x_i)^2\n\\right\\}.\n\\]\n\\[\\text{Ridge: }\n\\min_{\\beta_0,\\beta_1}\n\\left\\{\n\\sum_{i=1}^n(y_i-\\beta_0-\\beta_1x_i)^2\n+\\lambda\\beta_1^2\n\\right\\}.\n\\]\n\\[\\text{Lasso: }\n\\min_{\\beta_0,\\beta_1}\n\\left\\{\n\\sum_{i=1}^n(y_i-\\beta_0-\\beta_1x_i)^2\n+\\lambda|\\beta_1|\n\\right\\}.\n\\]"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#minimizers",
+    "href": "lectures/19-lecture.html#minimizers",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.3 Minimizers",
+    "text": "3.3 Minimizers\n\\[\\boxed{\n\\hat{\\beta}_{1,\\text{OLS}}=\\frac{S_{xy}}{S_{xx}}\n}\n\\]\n\\[\\boxed{\n\\begin{aligned}\n\\hat{\\beta}_{1,\\text{ridge}}\n&=\\frac{S_{xy}}{S_{xx}+\\lambda}\n=\\frac{S_{xx}}{S_{xx}+\\lambda}\n\\hat{\\beta}_{1,\\text{OLS}}.\n\\end{aligned}\n}\n\\]\n\\[\\boxed{\n\\begin{aligned}\n\\hat{\\beta}_{1,\\text{lasso}}\n&=\\frac{\\operatorname{sign}(S_{xy})}{S_{xx}}\n\\left(|S_{xy}|-\\frac{\\lambda}{2}\\right)_+\\\\\n=&\\operatorname{sign}(\\hat{\\beta}_{1,\\text{OLS}})\n\\left(|\\hat{\\beta}_{1,\\text{OLS}}|\n-\\frac{\\lambda}{2S_{xx}}\\right)_+.\n\\end{aligned}\n}\n\\]\nHere, \\((a)_+=\\max(a,0)\\).\nFor all three methods, \\(\\hat{\\beta}_0=\\bar{y}-\\hat{\\beta}_1\\bar{x}.\\)"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#ridge-versus-lasso-1",
+    "href": "lectures/19-lecture.html#ridge-versus-lasso-1",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.4 Ridge versus Lasso",
+    "text": "3.4 Ridge versus Lasso\nThe two methods shrink the OLS estimator in different ways.\n\nRidge uses multiplicative shrinkage:\n\n\\[\n\\hat{\\beta}_{1,\\text{ridge}}\n=\\frac{S_{xx}}{S_{xx}+\\lambda}\n\\hat{\\beta}_{1,\\text{OLS}}.\n\\]\n\nLasso uses soft thresholding:\n\n\\[\n\\hat{\\beta}_{1,\\text{lasso}}\n=\n\\begin{cases}\n\\hat{\\beta}_{1,\\text{OLS}}-\\frac{\\lambda}{2S_{xx}},\n&\\hat{\\beta}_{1,\\text{OLS}}&gt;\\frac{\\lambda}{2S_{xx}},\\\\[4pt]\n0,\n&|\\hat{\\beta}_{1,\\text{OLS}}|\\leq\n\\frac{\\lambda}{2S_{xx}},\\\\[4pt]\n\\hat{\\beta}_{1,\\text{OLS}}+\\frac{\\lambda}{2S_{xx}},\n&\\hat{\\beta}_{1,\\text{OLS}}&lt;-\\frac{\\lambda}{2S_{xx}}.\n\\end{cases}\n\\]"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#a-numerical-example",
+    "href": "lectures/19-lecture.html#a-numerical-example",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.5 A Numerical Example",
+    "text": "3.5 A Numerical Example\nConsider a small dataset with five observations.\n\n\nCode\nx &lt;- c(1, 2, 3, 4, 5)\ny &lt;- c(3, 3, 8, 7, 9)\n\ndata.frame(x, y)\n\n\n  x y\n1 1 3\n2 2 3\n3 3 8\n4 4 7\n5 5 9"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#section",
+    "href": "lectures/19-lecture.html#section",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.6 ",
+    "text": "3.6"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#summary-statistics",
+    "href": "lectures/19-lecture.html#summary-statistics",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.7 Summary Statistics",
+    "text": "3.7 Summary Statistics\n\n\nCode\nxbar &lt;- mean(x)\nybar &lt;- mean(y)\n\nSxx &lt;- sum((x - xbar)^2)\nSxy &lt;- sum((x - xbar) * (y - ybar))\nSyy &lt;- sum((y - ybar)^2)\n\nc(xbar = xbar, ybar = ybar,\n  Sxx = Sxx, Sxy = Sxy, Syy = Syy)\n\n\nxbar ybar  Sxx  Sxy  Syy \n   3    6   10   16   32"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#section-1",
+    "href": "lectures/19-lecture.html#section-1",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.8 ",
+    "text": "3.8 \nWe obtain\n\\[\n\\bar{x}=3,\\quad \\bar{y}=6,\n\\quad S_{xx}=10,\\quad S_{xy}=16,\\quad S_{yy}=32.\n\\]\nTherefore,\n\\[\n\\begin{aligned}\n\\text{RSS}(\\beta_1)\n&=32-32\\beta_1+10\\beta_1^2\\\\\n&=6.4+10(\\beta_1-1.6)^2.\n\\end{aligned}\n\\]"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#objective-functions-and-minimizers",
+    "href": "lectures/19-lecture.html#objective-functions-and-minimizers",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.9 Objective Functions and Minimizers",
+    "text": "3.9 Objective Functions and Minimizers\n\\[\n\\begin{aligned}\nQ_{\\text{OLS}}(\\beta_1)\n&=32-32\\beta_1+10\\beta_1^2,\\\\\nQ_{\\text{ridge}}(\\beta_1)\n&=32-32\\beta_1+10\\beta_1^2+\\lambda\\beta_1^2,\\\\\nQ_{\\text{lasso}}(\\beta_1)\n&=32-32\\beta_1+10\\beta_1^2+\\lambda|\\beta_1|.\\\\\n\\hat{\\beta}_{1,\\text{OLS}}&=1.6,\\\\\n\\hat{\\beta}_{1,\\text{ridge}}&=\\frac{16}{10+\\lambda},\\\\\n\\hat{\\beta}_{1,\\text{lasso}}\n&=\\max\\left(1.6-\\frac{\\lambda}{20},0\\right).\n\\end{aligned}\n\\]\nThe lasso estimate becomes exactly zero when \\(\\lambda\\geq 32\\)."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#r-functions-for-the-three-methods",
+    "href": "lectures/19-lecture.html#r-functions-for-the-three-methods",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.10 R Functions for the Three Methods",
+    "text": "3.10 R Functions for the Three Methods\n\n\nCode\nb.ols &lt;- function() {\n  Sxy / Sxx\n}\n\nb.ridge &lt;- function(lambda) {\n  Sxy / (Sxx + lambda)\n}\n\nb.lasso &lt;- function(lambda) {\n  sign(Sxy) * pmax(abs(Sxy) - lambda / 2, 0) / Sxx\n}\n\nQ.ols &lt;- function(b) {\n  Syy - 2 * Sxy * b + Sxx * b^2\n}\n\nQ.ridge &lt;- function(b, lambda) {\n  Q.ols(b) + lambda * b^2\n}\n\nQ.lasso &lt;- function(b, lambda) {\n  Q.ols(b) + lambda * abs(b)\n}"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#compare-the-estimates",
+    "href": "lectures/19-lecture.html#compare-the-estimates",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.11 Compare the Estimates",
+    "text": "3.11 Compare the Estimates\n\nThe ridge estimate gradually approaches zero.\nThe lasso estimate decreases linearly until it reaches zero.\n\n\n\nCode\nlambda &lt;- c(0, 1, 5, 10, 20, 30, 32, 40, 50, 100)\n\nresults &lt;- data.frame(\n  lambda = lambda,\n  OLS = b.ols(),\n  Ridge = b.ridge(lambda),\n  Lasso = b.lasso(lambda)\n)\n\nknitr::kable(round(results, 3))\n\n\n\n\n\nlambda\nOLS\nRidge\nLasso\n\n\n\n\n0\n1.6\n1.600\n1.60\n\n\n1\n1.6\n1.455\n1.55\n\n\n5\n1.6\n1.067\n1.35\n\n\n10\n1.6\n0.800\n1.10\n\n\n20\n1.6\n0.533\n0.60\n\n\n30\n1.6\n0.400\n0.10\n\n\n32\n1.6\n0.381\n0.00\n\n\n40\n1.6\n0.320\n0.00\n\n\n50\n1.6\n0.267\n0.00\n\n\n100\n1.6\n0.145\n0.00"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#objective-functions-for-different-penalties",
+    "href": "lectures/19-lecture.html#objective-functions-for-different-penalties",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.12 Objective Functions for Different Penalties",
+    "text": "3.12 Objective Functions for Different Penalties"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-fitted-regression-lines",
+    "href": "lectures/19-lecture.html#visualize-the-fitted-regression-lines",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.13 Visualize the Fitted Regression Lines",
+    "text": "3.13 Visualize the Fitted Regression Lines\n\n\n\n\n\n\n\n\n\n\nAll three fitted lines pass through \\((\\bar{x},\\bar{y})\\).\nAs \\(\\lambda\\) increases, the fitted lines become flatter.\nEventually, the lasso fitted line becomes horizontal."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#coefficient-trajectories",
+    "href": "lectures/19-lecture.html#coefficient-trajectories",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.14 Coefficient Trajectories",
+    "text": "3.14 Coefficient Trajectories"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#why-can-regularization-be-useful-with-one-predictor",
+    "href": "lectures/19-lecture.html#why-can-regularization-be-useful-with-one-predictor",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.15 Why Can Regularization Be Useful with One Predictor?",
+    "text": "3.15 Why Can Regularization Be Useful with One Predictor?\nThere is no multicollinearity when there is only one predictor.\nHowever, the OLS estimator can still have a large variance, particularly when\n\nThe sample size is small.\nThe error variance is large.\nThe variability in the predictor is small.\n\nRegularization can reduce the variance of the estimator at the cost of introducing bias.\nRecall that: \\(\\operatorname{MSE}(\\hat{\\beta}_1)\n=\\operatorname{Var}(\\hat{\\beta}_1)\n+\\operatorname{Bias}^2(\\hat{\\beta}_1).\\)\nCan the reduction in variance outweigh the increase in squared bias?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#mse-of-the-ols-estimator",
+    "href": "lectures/19-lecture.html#mse-of-the-ols-estimator",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.16 MSE of the OLS Estimator",
+    "text": "3.16 MSE of the OLS Estimator\nUnder the classical simple linear regression assumptions,\n\\[\n\\begin{aligned}\nE(\\hat{\\beta}_{1,\\text{OLS}})&=\\beta_1,\\\\\n\\operatorname{Var}(\\hat{\\beta}_{1,\\text{OLS}})\n&=\\frac{\\sigma^2}{S_{xx}}.\n\\end{aligned}\n\\]\nSince the OLS estimator is unbiased,\n\\[\n\\boxed{\n\\operatorname{MSE}(\\hat{\\beta}_{1,\\text{OLS}})\n=\\frac{\\sigma^2}{S_{xx}}.\n}\n\\]"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#bias-and-variance-of-the-ridge-estimator",
+    "href": "lectures/19-lecture.html#bias-and-variance-of-the-ridge-estimator",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.17 Bias and Variance of the Ridge Estimator",
+    "text": "3.17 Bias and Variance of the Ridge Estimator\nRecall that \\(\\hat{\\beta}_{1,\\text{ridge}}\n=\\frac{S_{xx}}{S_{xx}+\\lambda}\n\\hat{\\beta}_{1,\\text{OLS}}.\\)\nTherefore, \\(E(\\hat{\\beta}_{1,\\text{ridge}})\n=\\frac{S_{xx}}{S_{xx}+\\lambda}\\beta_1.\\)\nThe bias is \\[\n\\boxed{\n\\operatorname{Bias}(\\hat{\\beta}_{1,\\text{ridge}})\n=-\\frac{\\lambda}{S_{xx}+\\lambda}\\beta_1.\n}\n\\]\nThe variance is \\[\n\\boxed{\n\\operatorname{Var}(\\hat{\\beta}_{1,\\text{ridge}})\n=\\frac{\\sigma^2S_{xx}}{(S_{xx}+\\lambda)^2}.\n}\n\\]\nAs \\(\\lambda\\) increases, the variance decreases, while the squared bias increases (if \\(\\beta_1\\neq 0\\))."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#mse-of-the-ridge-estimator",
+    "href": "lectures/19-lecture.html#mse-of-the-ridge-estimator",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.18 MSE of the Ridge Estimator",
+    "text": "3.18 MSE of the Ridge Estimator\nCombining the squared bias and variance, we obtain\n\\[\n\\boxed{\n\\operatorname{MSE}(\\hat{\\beta}_{1,\\text{ridge}})\n=\\frac{\\lambda^2\\beta_1^2+\\sigma^2S_{xx}}\n{(S_{xx}+\\lambda)^2}.\n}\n\\]\nTaking the derivative with respect to \\(\\lambda\\),\n\\[\n\\frac{d}{d\\lambda}\\operatorname{MSE}\n=\\frac{2S_{xx}(\\lambda\\beta_1^2-\\sigma^2)}\n{(S_{xx}+\\lambda)^3}.\n\\]\nA small positive penalty can always reduce the MSE of the OLS slope estimator when \\(\\sigma^2&gt;0\\).\nFor \\(\\beta_1\\neq 0\\), the optimal penalty is \\(\\lambda_{\\text{opt}}=\\frac{\\sigma^2}{\\beta_1^2}.\\)"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#theoretical-mse-numerical-example",
+    "href": "lectures/19-lecture.html#theoretical-mse-numerical-example",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.19 Theoretical MSE: Numerical Example",
+    "text": "3.19 Theoretical MSE: Numerical Example\nSuppose the true model is \\(Y_i=3+x_i+\\epsilon_i,\n\\qquad \\epsilon_i\\overset{iid}{\\sim}N(0,4).\\)\nUsing the same predictor values,\\(x=(1,2,3,4,5)^\\top,\\) we have \\(S_{xx}=10\\), \\(\\beta_1=1\\), and \\(\\sigma^2=4\\).\n\\[\n\\begin{aligned}\n\\operatorname{MSE}(\\hat{\\beta}_{1,\\text{OLS}})\n=\\frac{4}{10}=0.4.\\\\\n\\operatorname{MSE}(\\hat{\\beta}_{1,\\text{ridge}})\n=\\frac{\\lambda^2+40}{(10+\\lambda)^2}.\n\\end{aligned}\n\\]\nThe optimal penalty is \\(\\lambda_{\\text{opt}}=4\\), at which\n\\[\n\\operatorname{MSE}(\\hat{\\beta}_{1,\\text{ridge}})\n=\\frac{56}{196}\\approx 0.286.\n\\]\nThis represents a reduction of approximately 28.6% in coefficient estimation MSE."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-bias-variance-trade-off",
+    "href": "lectures/19-lecture.html#visualize-the-bias-variance-trade-off",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.20 Visualize the Bias-Variance Trade-off",
+    "text": "3.20 Visualize the Bias-Variance Trade-off\n\n\n\n\n\n\n\n\n\n\nToo little regularization: relatively large variance.\nToo much regularization: relatively large squared bias.\nAn appropriate amount of regularization can achieve a smaller MSE."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#how-do-we-select-the-penalty-in-practice",
+    "href": "lectures/19-lecture.html#how-do-we-select-the-penalty-in-practice",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.21 How Do We Select the Penalty in Practice?",
+    "text": "3.21 How Do We Select the Penalty in Practice?\nIn the previous example, the optimal penalty is\n\\[\n\\lambda_{\\text{opt}}=\\frac{\\sigma^2}{\\beta_1^2}.\n\\]\nHowever, both \\(\\sigma^2\\) and \\(\\beta_1\\) are generally unknown.\nLeave-one-out cross-validation (LOOCV),\n\\[\n\\operatorname{CV}(\\lambda)\n=\\frac{1}{n}\\sum_{i=1}^n\n\\left[y_i-\\hat{y}_{(-i)}(x_i;\\lambda)\\right]^2,\n\\]\nwhere \\(\\hat{y}_{(-i)}(x_i;\\lambda)\\) is the predicted response for observation \\(i\\) from a model fitted without observation \\(i\\)."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#loocv-r-function",
+    "href": "lectures/19-lecture.html#loocv-r-function",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.22 LOOCV: R Function",
+    "text": "3.22 LOOCV: R Function\n\n\nCode\nloocv &lt;- function(x, y, lambda = 0,\n                  method = \"ridge\") {\n  n &lt;- length(y)\n  errors &lt;- numeric(n)\n  for (i in seq_len(n)) {\n    # Training data\n    xt &lt;- x[-i]\n    yt &lt;- y[-i]\n    # Summary statistics from training data\n    xb &lt;- mean(xt)\n    yb &lt;- mean(yt)\n    Sxx &lt;- sum((xt - xb)^2)\n    Sxy &lt;- sum((xt - xb) * (yt - yb))\n    # Estimate the slope\n    if (method == \"ridge\") {\n      b1 &lt;- Sxy / (Sxx + lambda)\n    } else if (method == \"lasso\") {\n      b1 &lt;- sign(Sxy) *\n        max(abs(Sxy) - lambda / 2, 0) / Sxx}\n\n    # Estimate the intercept\n    b0 &lt;- yb - b1 * xb\n\n    # Prediction for the left-out observation\n    yhat &lt;- b0 + b1 * x[i]\n    errors[i] &lt;- (y[i] - yhat)^2}\n  mean(errors)\n}"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#loocv-compare-ridge-and-lasso",
+    "href": "lectures/19-lecture.html#loocv-compare-ridge-and-lasso",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.23 LOOCV: Compare Ridge and Lasso",
+    "text": "3.23 LOOCV: Compare Ridge and Lasso\n\n\nCode\nknitr::kable(results, digits = 3)\n\n\n\n\n\nMethod\nLambda\nCV\n\n\n\n\nOLS\n0.00\n2.297\n\n\nRidge\n0.45\n2.243\n\n\nLasso\n1.25\n2.255"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-cross-validation-errors",
+    "href": "lectures/19-lecture.html#visualize-the-cross-validation-errors",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.24 Visualize the Cross-Validation Errors",
+    "text": "3.24 Visualize the Cross-Validation Errors"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#summary-regularization-with-one-predictor",
+    "href": "lectures/19-lecture.html#summary-regularization-with-one-predictor",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "3.25 Summary: Regularization with One Predictor",
+    "text": "3.25 Summary: Regularization with One Predictor\n\nBoth ridge and lasso shrink the OLS estimator toward zero.\nRidge uses multiplicative shrinkage.\nLasso uses soft thresholding and can produce an exactly zero coefficient.\nRegularization introduces bias but can reduce variance.\nRegularization can improve estimation and prediction even in the absence of multicollinearity.\nThe appropriate amount of regularization depends on the underlying signal and noise.\n\nThe one-predictor example provides the foundation for understanding regularization with multiple predictors.\nNext question: What happens when we have multiple predictors, particularly when they are highly correlated?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#introduction-1",
+    "href": "lectures/19-lecture.html#introduction-1",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.1 Introduction",
+    "text": "4.1 Introduction\n\nIn the previous example, we demonstrated that regularization can be beneficial even when there is only one predictor.\nIn the following example, we focus on a simple setting with two predictors. By gradually increasing the correlation between the predictors, we investigate how worsening multicollinearity affects the OLS estimates and how regularization can help."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#model-and-objective-functions",
+    "href": "lectures/19-lecture.html#model-and-objective-functions",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.2 Model and Objective Functions",
+    "text": "4.2 Model and Objective Functions\nConsider the multiple linear regression model\n\\[\nY_i=\\beta_0+\\beta_1x_{i1}+\\beta_2x_{i2}+\\epsilon_i,\n\\qquad i=1,\\ldots,n.\n\\]\nThe three objective functions are\n\\[\n\\begin{aligned}\nQ_{\\text{OLS}}\n&=\\text{RSS},\\\\\nQ_{\\text{ridge}}\n&=\\text{RSS}+\\lambda(\\beta_1^2+\\beta_2^2),\\\\\nQ_{\\text{lasso}}\n&=\\text{RSS}+\\lambda(|\\beta_1|+|\\beta_2|),\n\\end{aligned}\n\\]\nwhere \\(\\text{RSS} = \\sum_{i=1}^n\n(y_i-\\beta_0-\\beta_1x_{i1}-\\beta_2x_{i2})^2.\\)"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#minimizers-1",
+    "href": "lectures/19-lecture.html#minimizers-1",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.3 Minimizers",
+    "text": "4.3 Minimizers\nLet \\(\\mathbf X_c\\) and \\(\\mathbf y_c\\) denote the centered design matrix and response vector.\nThe OLS estimator is\n\\[\n\\boxed{\n\\hat{\\boldsymbol\\beta}_{\\text{OLS}}\n=(\\mathbf X_c^\\top\\mathbf X_c)^{-1}\n\\mathbf X_c^\\top\\mathbf y_c.\n}\n\\]\nThe ridge estimator is\n\\[\n\\boxed{\n\\hat{\\boldsymbol\\beta}_{\\text{ridge}}\n=(\\mathbf X_c^\\top\\mathbf X_c+\\lambda\\mathbf I_2)^{-1}\n\\mathbf X_c^\\top\\mathbf y_c.\n}\n\\]\nUnlike the one-predictor case, the lasso estimator generally does not have a closed-form solution when the predictors are correlated."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#numerical-example-simulation-settings",
+    "href": "lectures/19-lecture.html#numerical-example-simulation-settings",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.4 Numerical Example: Simulation Settings",
+    "text": "4.4 Numerical Example: Simulation Settings\nSuppose the true model is\n\\[\nY_i=3+x_{i1}+x_{i2}+\\epsilon_i,\n\\qquad\n\\epsilon_i\\overset{iid}{\\sim}N(0,4).\n\\]\nWe consider the following settings:\n\nSample size: \\(n=10\\).\nTrue intercept: \\(\\beta_0=3\\).\nTrue slopes: \\(\\beta_1=\\beta_2=1\\).\nError variance: \\(\\sigma^2=4\\).\nCorrelation between predictors: \\(\\rho\\in\\{0,0.5,0.9,0.99\\}.\\)\n\nWe vary the correlation between the predictors to examine the effect of multicollinearity and how regularization can help."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#constructing-the-predictors",
+    "href": "lectures/19-lecture.html#constructing-the-predictors",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.5 Constructing the Predictors",
+    "text": "4.5 Constructing the Predictors\n{ Let \\(\\mathbf u\\) and \\(\\mathbf v\\) be two centered, orthogonal vectors satisfying\n\\[\n\\mathbf u^\\top\\mathbf u\n=\\mathbf v^\\top\\mathbf v=n,\n\\qquad\n\\mathbf u^\\top\\mathbf v=0.\n\\]\nDefine\n\\[\n\\begin{aligned}\n\\mathbf x_1&=\\mathbf u, \\quad\n\\mathbf x_2=\\rho\\mathbf u+\\sqrt{1-\\rho^2}\\mathbf v.\n\\end{aligned}\n\\]\nThen\n\\[\n\\mathbf X^\\top\\mathbf X\n=n\n\\begin{pmatrix}\n1&\\rho\\\\\n\\rho&1\n\\end{pmatrix}.\n\\]\nThe sample correlation between the two predictors is exactly \\(\\rho\\). }"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#r-code-generate-the-predictors",
+    "href": "lectures/19-lecture.html#r-code-generate-the-predictors",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.6 R Code: Generate the Predictors",
+    "text": "4.6 R Code: Generate the Predictors\n\n\nCode\nn &lt;- 10\n\nu &lt;- c(-5:-1, 1:5)\nv &lt;- u^2 - mean(u^2)\n\n# Normalize to have sum of squares n\nu &lt;- u / sqrt(mean(u^2))\nv &lt;- v / sqrt(mean(v^2))\n\ngenerate_X &lt;- function(rho) {\n\n  x1 &lt;- u\n  x2 &lt;- rho * u + sqrt(1 - rho^2) * v\n\n  cbind(x1 = x1, x2 = x2)\n}\n\nrhos &lt;- c(0, 0.5, 0.9, 0.99)"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-predictors",
+    "href": "lectures/19-lecture.html#visualize-the-predictors",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.7 Visualize the Predictors",
+    "text": "4.7 Visualize the Predictors\n\n\n\n\n\n\n\n\n\nAs \\(\\rho\\) approaches 1, the two predictors become increasingly similar."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#generate-a-deterministic-response",
+    "href": "lectures/19-lecture.html#generate-a-deterministic-response",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.8 Generate a Deterministic Response",
+    "text": "4.8 Generate a Deterministic Response\nFor illustration, we construct a fixed error vector rather than randomly generating the errors.\nWe first construct another centered vector \\(\\mathbf w\\) that is orthogonal to both \\(\\mathbf u\\) and \\(\\mathbf v\\).\n\n\nCode\n# Construct a third orthogonal vector\nw &lt;- residuals(lm(I(u^3) ~ u + v))\nw &lt;- w / sqrt(mean(w^2))\n\n# Fixed error vector with mean zero\n# and mean squared magnitude equal to 4\nepsilon &lt;- sqrt(2) * (v + w)\ngenerate_data &lt;- function(rho) {\n  X &lt;- generate_X(rho)\n  y &lt;- 3 + X[, 1] + X[, 2] + epsilon\n  data.frame(x1 = X[, 1],\n             x2 = X[, 2],\n             y = y)}\n\n\nWe use the same error vector across all four correlation settings. This deterministic example is designed to illustrate the effect of multicollinearity. The theoretical MSE calculations later assume independent random errors."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#an-example-dataset",
+    "href": "lectures/19-lecture.html#an-example-dataset",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.9 An Example Dataset",
+    "text": "4.9 An Example Dataset\nConsider the case where \\(\\rho=0.9\\).\n\n\nCode\ndat &lt;- generate_data(0.9)\n\nknitr::kable(dat, digits = 3)\n\n\n\n\n\nx1\nx2\ny\n\n\n\n\n-1.508\n-0.651\n1.082\n\n\n-1.206\n-0.833\n2.188\n\n\n-0.905\n-0.915\n2.356\n\n\n-0.603\n-0.896\n1.927\n\n\n-0.302\n-0.775\n1.244\n\n\n0.302\n-0.233\n0.478\n\n\n0.603\n0.190\n1.078\n\n\n0.905\n0.713\n2.789\n\n\n1.206\n1.337\n5.951\n\n\n1.508\n2.062\n10.908\n\n\n\n\n\nCode\ncor(dat[, c(\"x1\", \"x2\")])\n\n\n    x1  x2\nx1 1.0 0.9\nx2 0.9 1.0"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#compare-ols-estimates",
+    "href": "lectures/19-lecture.html#compare-ols-estimates",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.10 Compare OLS Estimates",
+    "text": "4.10 Compare OLS Estimates\n\n\nCode\nB.ols &lt;- t(sapply(rhos, function(rho) {\n  dat &lt;- generate_data(rho)\n  coef(lm(y ~ x1 + x2, data = dat))}))\n\nresults &lt;- data.frame(\n  rho = rhos, B.ols)\nknitr::kable(results, digits = 3)\n\n\n\n\n\nrho\nX.Intercept.\nx1\nx2\n\n\n\n\n0.00\n3\n1.000\n2.414\n\n\n0.50\n3\n0.184\n2.633\n\n\n0.90\n3\n-1.920\n4.244\n\n\n0.99\n3\n-8.925\n11.025\n\n\n\n\n\nRecall that the true regression coefficients are\n\\[\n\\beta_0=3,\\qquad \\beta_1=\\beta_2=1.\n\\]\n\nHow do the estimated coefficients change as \\(\\rho\\) increases?\nWhy can the estimated coefficients become very large even though the true coefficients are small?\nWhy can an estimated coefficient have the opposite sign from its true value?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#why-does-multicollinearity-cause-instability",
+    "href": "lectures/19-lecture.html#why-does-multicollinearity-cause-instability",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.11 Why Does Multicollinearity Cause Instability?",
+    "text": "4.11 Why Does Multicollinearity Cause Instability?\nUnder the classical linear regression assumptions,\n\\[\n\\operatorname{Var}(\\hat{\\boldsymbol\\beta}_{\\text{OLS}})\n=\\sigma^2(\\mathbf X^\\top\\mathbf X)^{-1}.\n\\]\nFor our example, \\(\\mathbf X^\\top\\mathbf X=n\n\\begin{pmatrix}1&\\rho\\\\\\rho&1 \\end{pmatrix}.\\)\nTherefore, \\(\\operatorname{Var}(\\hat{\\boldsymbol\\beta}_{\\text{OLS}})\n=\\frac{\\sigma^2}{n(1-\\rho^2)}\n\\begin{pmatrix}\n1&-\\rho\\\\\n-\\rho&1\n\\end{pmatrix}.\\)\nIn particular, \\(\\operatorname{Var}(\\hat\\beta_{j,\\text{OLS}})\n=\\frac{\\sigma^2}{n(1-\\rho^2)},\n\\qquad j=1,2.\\)\nAs \\(|\\rho|\\to 1\\), the variance of each estimated coefficient approaches infinity."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-effect-of-correlation-on-variance",
+    "href": "lectures/19-lecture.html#visualize-the-effect-of-correlation-on-variance",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.12 Visualize the Effect of Correlation on Variance",
+    "text": "4.12 Visualize the Effect of Correlation on Variance\n\n\n\n\n\n\n\n\n\nCan regularization reduce this instability?"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#r-functions-ols-and-ridge-regression",
+    "href": "lectures/19-lecture.html#r-functions-ols-and-ridge-regression",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.13 R Functions: OLS and Ridge Regression",
+    "text": "4.13 R Functions: OLS and Ridge Regression\n\n\nCode\nfit_ols &lt;- function(X, y) {\n  X &lt;- as.matrix(X)\n  xbar &lt;- colMeans(X)\n  ybar &lt;- mean(y)\n  Xc &lt;- sweep(X, 2, xbar)\n  yc &lt;- y - ybar\n  b &lt;- drop(solve(crossprod(Xc),\n                  crossprod(Xc, yc)))\n  b0 &lt;- ybar - sum(xbar * b)\n  c(beta0 = b0, beta1 = b[1], beta2 = b[2])}\n\nfit_ridge &lt;- function(X, y, lambda) {\n  X &lt;- as.matrix(X)\n  xbar &lt;- colMeans(X)\n  ybar &lt;- mean(y)\n  Xc &lt;- sweep(X, 2, xbar)\n  yc &lt;- y - ybar\n  p &lt;- ncol(X)\n  b &lt;- drop(solve(\n    crossprod(Xc) + lambda * diag(p),\n    crossprod(Xc, yc)\n  ))\n  b0 &lt;- ybar - sum(xbar * b)\n  c(beta0 = b0, beta1 = b[1], beta2 = b[2])}"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#lasso-regression-coordinate-descent",
+    "href": "lectures/19-lecture.html#lasso-regression-coordinate-descent",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.14 Lasso Regression: Coordinate Descent",
+    "text": "4.14 Lasso Regression: Coordinate Descent\nRecall the soft-thresholding solution for the one-predictor example.\nDefine \\(S(z,t)=\\operatorname{sign}(z)(|z|-t)_+.\\)\nFor two predictors, we can update one coefficient at a time while holding the other coefficient fixed.\nUsing centered predictors and response,\n\\[\n\\begin{aligned}\n\\beta_1 &\\leftarrow\n\\frac{\nS\\left(\\mathbf x_1^\\top\n(\\mathbf y-\\mathbf x_2\\beta_2),\\lambda/2\\right)\n}{\n\\mathbf x_1^\\top\\mathbf x_1\n},\\quad\n\\beta_2 \\leftarrow\n\\frac{\nS\\left(\\mathbf x_2^\\top\n(\\mathbf y-\\mathbf x_1\\beta_1),\\lambda/2\\right)\n}{\n\\mathbf x_2^\\top\\mathbf x_2\n}.\n\\end{aligned}\n\\]\nWe repeat these updates until convergence.\nThis algorithm is known as coordinate descent."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#r-function-lasso-regression",
+    "href": "lectures/19-lecture.html#r-function-lasso-regression",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.15 R Function: Lasso Regression",
+    "text": "4.15 R Function: Lasso Regression\n\n\nCode\nsoft &lt;- function(z, t) {\n  sign(z) * pmax(abs(z) - t, 0)}\nfit_lasso &lt;- function(X, y, lambda,\n             tol = 1e-10, maxit = 10000) {\n  X &lt;- as.matrix(X)\n  xbar &lt;- colMeans(X)\n  ybar &lt;- mean(y)\n  Xc &lt;- sweep(X, 2, xbar)\n  yc &lt;- y - ybar\n  p &lt;- ncol(X)\n  S &lt;- crossprod(Xc)\n  z &lt;- drop(crossprod(Xc, yc))\n  b &lt;- rep(0, p)\n  converged &lt;- FALSE\n  for (iter in seq_len(maxit)) {\n    b.old &lt;- b\n    for (j in seq_len(p)) {\n      rj &lt;- z[j] - sum(S[j, -j] * b[-j])\n      b[j] &lt;- soft(rj, lambda / 2) / S[j, j]}\n    if (max(abs(b - b.old)) &lt; tol) {\n      converged &lt;- TRUE\n      break} }\n  if (!converged) {\n    warning(\"Coordinate descent did not converge.\")}\n  b0 &lt;- ybar - sum(xbar * b)\n  c(beta0 = b0, beta1 = b[1], beta2 = b[2])}"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#compare-the-three-methods",
+    "href": "lectures/19-lecture.html#compare-the-three-methods",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.16 Compare the Three Methods",
+    "text": "4.16 Compare the Three Methods\nFor illustration, we use \\(\\lambda=4\\) for both ridge and lasso regression.\n\n\nCode\nlambda &lt;- 4\nresults &lt;- do.call(rbind, lapply(rhos, function(rho) {\n  dat &lt;- generate_data(rho)\n  X &lt;- as.matrix(dat[, c(\"x1\", \"x2\")])\n  y &lt;- dat$y\n  B &lt;- rbind(\n    OLS   = fit_ols(X, y),\n    Ridge = fit_ridge(X, y, lambda),\n    Lasso = fit_lasso(X, y, lambda))\n  data.frame(\n    rho = rho,\n    Method = rownames(B),\n    B,\n    row.names = NULL)\n}))"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#section-2",
+    "href": "lectures/19-lecture.html#section-2",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.17 ",
+    "text": "4.17 \n\n\nCode\nknitr::kable(results, digits = 3)\n\n\n\n\n\nrho\nMethod\nbeta0\nbeta1.x1\nbeta2.x2\n\n\n\n\n0.00\nOLS\n3\n1.000\n2.414\n\n\n0.00\nRidge\n3\n0.714\n1.724\n\n\n0.00\nLasso\n3\n0.800\n2.214\n\n\n0.50\nOLS\n3\n0.184\n2.633\n\n\n0.50\nRidge\n3\n0.431\n1.792\n\n\n0.50\nLasso\n3\n0.050\n2.500\n\n\n0.90\nOLS\n3\n-1.920\n4.244\n\n\n0.90\nRidge\n3\n0.344\n1.577\n\n\n0.90\nLasso\n3\n0.000\n2.316\n\n\n0.99\nOLS\n3\n-8.925\n11.025\n\n\n0.99\nRidge\n3\n0.631\n1.118\n\n\n0.99\nLasso\n3\n0.000\n1.989\n\n\n\n\n\nThe same value of \\(\\lambda\\) is used here for illustration only. In practice, the penalty parameter should be selected separately for each method."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#visualize-the-estimated-coefficients",
+    "href": "lectures/19-lecture.html#visualize-the-estimated-coefficients",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.18 Visualize the Estimated Coefficients",
+    "text": "4.18 Visualize the Estimated Coefficients\n\n\n\n\n\n\n\n\n\nRidge regression stabilizes the estimated coefficients when the predictors are highly correlated.\nLasso may set one of the coefficients to zero, even though both predictors are important."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#coefficient-trajectories-1",
+    "href": "lectures/19-lecture.html#coefficient-trajectories-1",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.19 Coefficient Trajectories",
+    "text": "4.19 Coefficient Trajectories\nWe now investigate how the estimated coefficients change as \\(\\lambda\\) increases.\nFor lasso regression, all slope coefficients are exactly zero when\n\\[\n\\lambda\\geq\\lambda_{\\max},\n\\]\nwhere\n\\[\n\\lambda_{\\max}\n=2\\max_{j=1,2}|\\mathbf x_{cj}^\\top\\mathbf y_c|.\n\\]\nFor ridge regression, the coefficients approach zero as \\(\\lambda\\to\\infty\\)."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#section-3",
+    "href": "lectures/19-lecture.html#section-3",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.20 ",
+    "text": "4.20 \n\n\nCode\nlambda.max &lt;- sapply(rhos, function(rho) {\n\n  dat &lt;- generate_data(rho)\n\n  Xc &lt;- scale(dat[, c(\"x1\", \"x2\")],\n              center = TRUE, scale = FALSE)\n\n  yc &lt;- dat$y - mean(dat$y)\n\n  2 * max(abs(crossprod(Xc, yc)))\n})\n\nknitr::kable(\n  data.frame(rho = rhos, lambda.max),\n  digits = 3\n)\n\n\n\n\n\nrho\nlambda.max\n\n\n\n\n0.00\n48.284\n\n\n0.50\n54.495\n\n\n0.90\n50.329\n\n\n0.99\n43.790\n\n\n\n\n\nCode\nlambdas &lt;- seq(0, 100, length.out = 501)"
+  },
+  {
+    "objectID": "lectures/19-lecture.html#coefficient-trajectories-ridge-regression",
+    "href": "lectures/19-lecture.html#coefficient-trajectories-ridge-regression",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.21 Coefficient Trajectories: Ridge Regression",
+    "text": "4.21 Coefficient Trajectories: Ridge Regression\n\n\n\n\n\n\n\n\n\nUnlike the one-predictor example, the individual coefficient trajectories are not necessarily monotonic.\nHowever, the overall \\(L_2\\) norm of the estimated coefficient vector is nonincreasing as \\(\\lambda\\) increases."
+  },
+  {
+    "objectID": "lectures/19-lecture.html#coefficient-trajectories-lasso-regression",
+    "href": "lectures/19-lecture.html#coefficient-trajectories-lasso-regression",
+    "title": "Lec 19: Regularization Linear Regression",
+    "section": "4.22 Coefficient Trajectories: Lasso Regression",
+    "text": "4.22 Coefficient Trajectories: Lasso Regression\n\n\n\n\n\n\n\n\n\n\nLasso coefficient trajectories are piecewise linear.\nSome coefficients become exactly zero.\nAll coefficients become zero when \\(\\lambda\\geq\\lambda_{\\max}\\).\nWith correlated predictors, lasso may retain one predictor while excluding another."
   }
 ]
