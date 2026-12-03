@@ -437,8 +437,8 @@ Error in solve.default(XTX) :
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0192 0.01924  0.0129 0.9134
-Residuals  6 8.9764 1.49607               </code></pre>
+X1         1 0.0153  0.0153  0.0129 0.9133
+Residuals  6 7.1245  1.1874               </code></pre>
 </div>
 </div>
 </section>
@@ -457,8 +457,8 @@ Residuals  6 8.9764 1.49607               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.2747 0.27474   0.189 0.6789
-Residuals  6 8.7209 1.45349               </code></pre>
+X2         1 1.6602 1.66021  1.8179 0.2262
+Residuals  6 5.4796 0.91326               </code></pre>
 </div>
 </div>
 </section>
@@ -477,9 +477,9 @@ Residuals  6 8.7209 1.45349               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0192 0.01924  0.0111 0.9203
-X2         1 0.2747 0.27474  0.1579 0.7075
-Residuals  5 8.7017 1.74033               </code></pre>
+X1         1 0.0153  0.0153  0.0140 0.9104
+X2         1 1.6602  1.6602  1.5191 0.2725
+Residuals  5 5.4643  1.0929               </code></pre>
 </div>
 </div>
 </section>
@@ -498,9 +498,9 @@ Residuals  5 8.7017 1.74033               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.2747 0.27474  0.1579 0.7075
-X1         1 0.0192 0.01924  0.0111 0.9203
-Residuals  5 8.7017 1.74033               </code></pre>
+X2         1 1.6602  1.6602  1.5191 0.2725
+X1         1 0.0153  0.0153  0.0140 0.9104
+Residuals  5 5.4643  1.0929               </code></pre>
 </div>
 </div>
 </section>
@@ -515,9 +515,9 @@ Residuals  5 8.7017 1.74033               </code></pre>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> X1))<span class="sc">$</span>coefficients</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>               Estimate Std. Error     t value  Pr(&gt;|t|)
-(Intercept)  0.07503891  1.3675106  0.05487263 0.9580215
-X1          -0.09809009  0.8648897 -0.11341342 0.9134024</code></pre>
+<pre><code>              Estimate Std. Error   t value Pr(&gt;|t|)
+(Intercept) 0.02813580  1.2183061 0.0230942 0.982324
+X1          0.08746735  0.7705244 0.1135167 0.913324</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -525,8 +525,8 @@ X1          -0.09809009  0.8648897 -0.11341342 0.9134024</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>             Estimate Std. Error   t value  Pr(&gt;|t|)
-(Intercept) -2.110578  4.7080421 -0.448292 0.6696764
-X2           0.370633  0.8524922  0.434764 0.6789351</code></pre>
+(Intercept)  5.170393  3.7319272  1.385448 0.2152203
+X2          -0.911101  0.6757456 -1.348290 0.2262344</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -534,9 +534,9 @@ X2           0.370633  0.8524922  0.434764 0.6789351</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Estimate Std. Error    t value  Pr(&gt;|t|)
-(Intercept) -1.96344239  5.3383496 -0.3677995 0.7280789
-X1          -0.09809009  0.9328275 -0.1051535 0.9203421
-X2           0.37063296  0.9328275  0.3973221 0.7075241</code></pre>
+(Intercept)  5.03919150   4.230311  1.1912106 0.2870295
+X1           0.08746735   0.739208  0.1183258 0.9104162
+X2          -0.91110104   0.739208 -1.2325368 0.2725389</code></pre>
 </div>
 </div>
 <ul>

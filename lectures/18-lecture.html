@@ -238,6 +238,11 @@ window.Quarto = {
   <li><a href="#conclusion-1" id="toc-conclusion-1" class="nav-link" data-scroll-target="#conclusion-1"><span class="header-section-number">6.1</span> Conclusion</a></li>
   <li><a href="#conclusion-2" id="toc-conclusion-2" class="nav-link" data-scroll-target="#conclusion-2"><span class="header-section-number">6.2</span> Conclusion</a></li>
   </ul></li>
+  <li><a href="#iterative-reweighted-least-squares-irls" id="toc-iterative-reweighted-least-squares-irls" class="nav-link" data-scroll-target="#iterative-reweighted-least-squares-irls"><span class="header-section-number">7</span> Iterative Reweighted Least Squares (IRLS)</a>
+  <ul class="collapse">
+  <li><a href="#irls-and-glm" id="toc-irls-and-glm" class="nav-link" data-scroll-target="#irls-and-glm"><span class="header-section-number">7.1</span> IRLS and GLM</a></li>
+  <li><a href="#penalized-irls-pirls" id="toc-penalized-irls-pirls" class="nav-link" data-scroll-target="#penalized-irls-pirls"><span class="header-section-number">7.2</span> Penalized IRLS (PIRLS)</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -966,6 +971,33 @@ $wls_se
 </ul></li>
 <li><p>Statistical theory often assumes ideal conditions; good data analysis adapts to reality.</p></li>
 <li><p>Nothing is perfect but some are better than others.</p></li>
+</ul>
+</section>
+</section>
+<section id="iterative-reweighted-least-squares-irls" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Iterative Reweighted Least Squares (IRLS)</h1>
+<ul>
+<li><p>WLS has a closed form solution when the weights are known.</p></li>
+<li><p>In many situations, the weights are unknown and often depend on the mean of the response variable.</p></li>
+<li><p>For example, in GLMs, the variance of the response variable is a function of its mean.</p></li>
+<li><p>This requires an iterative approach to estimate the weights and the regression coefficients simultaneously - this is known as Iteratively Reweighted Least Squares (IRLS).</p></li>
+</ul>
+<section id="irls-and-glm" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="irls-and-glm"><span class="header-section-number">7.1</span> IRLS and GLM</h2>
+<ul>
+<li><p>WLS has a close connection to Generalized Linear Models (GLMs) through Iteratively Reweighted Least Squares (IRLS).</p></li>
+<li><p>In GLMs, the variance of the response variable is a function of its mean, and the weights are updated iteratively based on the current estimates of the mean.</p></li>
+<li><p>In many software, IRLS is the default algorithm used to fit GLMs.</p></li>
+<li><p>In R, the <code>glm()</code> function uses IRLS to fit GLMs.</p></li>
+<li><p>In Python, the <code>statsmodels</code> library uses IRLS to fit GLMs.</p></li>
+<li><p>In MATLAB, the <code>fitglm()</code> function uses IRLS to fit GLMs.</p></li>
+</ul>
+</section>
+<section id="penalized-irls-pirls" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="penalized-irls-pirls"><span class="header-section-number">7.2</span> Penalized IRLS (PIRLS)</h2>
+<ul>
+<li><p>An extension of IRLS, called penalized iteratively reweighted least squares (PIRLS), is commonly used for GLMMs.</p></li>
+<li><p>R: lme4::glmer() and MATLAB: fitglme() use PIRLS as an inner optimization procedure.</p></li>
 </ul>
 
 
