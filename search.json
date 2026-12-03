@@ -7,6 +7,279 @@
     "text": "Simple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nSep 24\n1 — Introduction\nPDF\n\n\nSep 29\n2 — Inference\nPDF\n\n\nOct 1\n3 — Inference\nPDF\n\n\nOct 6\n4 — ANOVA and Diagnostics\nPDF\n\n\nOct 8\n5 — Diagnostics\nPDF\n\n\nOct 13\n6 — Lack of Fit Test and Data Transformation\nPDF\n\n\n\n\n\nMultiple Linear Regression\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nOct 15\n7 — Introduction\nPDF\n\n\nOct 20\n8 — Inference\nPDF\n\n\nOct 22\n9 — Sums of Squares, ANOVA, F-tests\nPDF\n\n\nOct 27\n10 — Extra Sums of Squares, Partial F Tests\nPDF\n\n\nOct 29\n11 — Multicollinearity\nPDF\n\n\n\nNov 3: Midterm\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nNov 10\n12 — Categorical Variables\nPDF\n\n\nNov 12\n13 — Interactions\nPDF\n\n\nNov 17, 19\n14,15 — Model Selection\nPDF\n\n\nNov 24\n16 — Outliers\nPDF\n\n\nDec 1\n17 — Influential Points\nPDF\n\n\n\n\n\nAdditional Topics\n\n\n\nDate\nLecture\nPDF\n\n\n\n\nDec 3\n18 — Weighted Least Squares\nPDF"
   },
   {
+    "objectID": "lectures/18-lecture.html",
+    "href": "lectures/18-lecture.html",
+    "title": "Lec 18:",
+    "section": "",
+    "text": "Lectures 01-06: SLR: least squares estimate, inference (CI, prediction, t-test, F-test), diagnostics, transformations, ANOVA, lack of fit test.\nLectures 07-11: Multiple Linear Regression (MLR).\nLecture 11: multicollinearity\nLecture 12: categorical predictors\nLecture 13: Interactions\nLectures 14-15: Model Selection\nLectures 16-17: Outliers and influential Points\nLecture 18: weighted least squares"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#review-lecture-01-06",
+    "href": "lectures/18-lecture.html#review-lecture-01-06",
+    "title": "Lec 18:",
+    "section": "",
+    "text": "Lectures 01-06: SLR: least squares estimate, inference (CI, prediction, t-test, F-test), diagnostics, transformations, ANOVA, lack of fit test.\nLectures 07-11: Multiple Linear Regression (MLR).\nLecture 11: multicollinearity\nLecture 12: categorical predictors\nLecture 13: Interactions\nLectures 14-15: Model Selection\nLectures 16-17: Outliers and influential Points\nLecture 18: weighted least squares"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#review",
+    "href": "lectures/18-lecture.html#review",
+    "title": "Lec 18:",
+    "section": "1.1 Review",
+    "text": "1.1 Review\n\nMeasures of influence\n\nDFFITS\nDFBETAS\nCook’s Distance\n\nExample\nA case study"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#outline",
+    "href": "lectures/18-lecture.html#outline",
+    "title": "Lec 18:",
+    "section": "1.2 Outline",
+    "text": "1.2 Outline\n\nOrdinary Least Squares (OLS) is the method that we have been using to fit linear models. We have been calling it least squares.\nOne of the assumptions of OLS is that the errors have constant variance (homoscedasticity). What options do we have?\n\nData transformation (e.g., log, square root, Box-Cox)\nWhen this assumption is violated but we have some information about the form of the variance, we can use Weighted Least Squares (WLS) to fit the model.\nGeneralized linear models (GLM) are another option when the response variable is not continuous (e.g., binary, counts).\n\nWe focus on WLS in this lecture."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#example-california-test-score-data",
+    "href": "lectures/18-lecture.html#example-california-test-score-data",
+    "title": "Lec 18:",
+    "section": "2.1 Example: California Test Score Data",
+    "text": "2.1 Example: California Test Score Data\n\nThe data set CASchools in the AER package contains test score and other information for 420 schools in California.\n\n\n\nCode\n#install.packages(\"AER\")   # once\nlibrary(AER)\ndata(CASchools)\ndim(CASchools)\n\n\n[1] 420  14\n\n\nCode\nnames(CASchools)\n\n\n [1] \"district\"    \"school\"      \"county\"      \"grades\"      \"students\"   \n [6] \"teachers\"    \"calworks\"    \"lunch\"       \"computer\"    \"expenditure\"\n[11] \"income\"      \"english\"     \"read\"        \"math\"       \n\n\nCode\nca.school=CASchools[,c(\"read\",\"income\",\"students\",\"expenditure\",\"lunch\",\"teachers\")]\n#help(CASchools)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#example-california-test-score-data-1",
+    "href": "lectures/18-lecture.html#example-california-test-score-data-1",
+    "title": "Lec 18:",
+    "section": "2.2 Example: California Test Score Data",
+    "text": "2.2 Example: California Test Score Data\nFor illustration purposes, we consider a subset of variables from the data:\n\nresponse: read (average reading test score in school)\npredictors:\n\nincome (average income of parents),\nstudents (number of students),\nexpenditure (expenditure per student),\nlunch (proportion of students receiving free lunch),\nteachers (number of teachers)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#visualization",
+    "href": "lectures/18-lecture.html#visualization",
+    "title": "Lec 18:",
+    "section": "2.3 Visualization",
+    "text": "2.3 Visualization\n\nA quick way to visualize all the variables is to use the pairs() function.\nBased on the pairwise scatter plots in the next slide, what you would do before fitting a linear model?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#pairwise-scatter-plots",
+    "href": "lectures/18-lecture.html#pairwise-scatter-plots",
+    "title": "Lec 18:",
+    "section": "2.4 Pairwise Scatter Plots",
+    "text": "2.4 Pairwise Scatter Plots\n\n\nCode\npairs(ca.school)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#initial-check-of-the-data",
+    "href": "lectures/18-lecture.html#initial-check-of-the-data",
+    "title": "Lec 18:",
+    "section": "2.5 Initial Check of the Data",
+    "text": "2.5 Initial Check of the Data\n\nThe pairwise scatte plots suggest two immediate actions:\n\nlog-transform income\ndrop one variable from students and teachers due to multicollinearity. Let’s drop teachers."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#fit-an-initial-ordinary-least-squares-ols-model",
+    "href": "lectures/18-lecture.html#fit-an-initial-ordinary-least-squares-ols-model",
+    "title": "Lec 18:",
+    "section": "3.1 Fit an Initial Ordinary Least Squares (OLS) Model",
+    "text": "3.1 Fit an Initial Ordinary Least Squares (OLS) Model\n\n\nCode\nols &lt;- lm(read ~ log(income) + students + expenditure + lunch, data = ca.school)\nsummary(ols)\n\n\n\nCall:\nlm(formula = read ~ log(income) + students + expenditure + lunch, \n    data = ca.school)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-31.500  -5.291   0.138   5.219  34.890 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  6.393e+02  5.832e+00 109.633  &lt; 2e-16 ***\nlog(income)  7.748e+00  1.884e+00   4.113 4.71e-05 ***\nstudents    -4.553e-04  1.172e-04  -3.884  0.00012 ***\nexpenditure  3.952e-03  7.317e-04   5.400 1.12e-07 ***\nlunch       -5.518e-01  2.650e-02 -20.823  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 8.795 on 415 degrees of freedom\nMultiple R-squared:  0.8105,    Adjusted R-squared:  0.8087 \nF-statistic: 443.8 on 4 and 415 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#check-the-residuals",
+    "href": "lectures/18-lecture.html#check-the-residuals",
+    "title": "Lec 18:",
+    "section": "3.2 Check the Residuals",
+    "text": "3.2 Check the Residuals\n\n\nCode\n# residuals vs fitted values\nplot(ols, 1)\n\n\n\n\n\n\n\n\n\n\nDoes everything look good?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-leverage",
+    "href": "lectures/18-lecture.html#residuals-vs-leverage",
+    "title": "Lec 18:",
+    "section": "3.3 Residuals vs Leverage",
+    "text": "3.3 Residuals vs Leverage\n\n\nCode\nplot(hatvalues(ols), rstudent(ols), \n     xlab=\"Leverage\",\n     ylab=\"Studentized Residuals\",\n     main=\"Studentized Residuals vs Leverage\")\n\n\n\n\n\n\n\n\n\n\nAnything weird?\nWe will plot the residuals against each predictor to check for non-constant variance."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-logincom",
+    "href": "lectures/18-lecture.html#residuals-vs-logincom",
+    "title": "Lec 18:",
+    "section": "3.4 Residuals vs log(incom)",
+    "text": "3.4 Residuals vs log(incom)\n\n\nCode\nplot(log(ca.school$income), ols$residuals)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-expenditure",
+    "href": "lectures/18-lecture.html#residuals-vs-expenditure",
+    "title": "Lec 18:",
+    "section": "3.5 Residuals vs expenditure",
+    "text": "3.5 Residuals vs expenditure\n\n\nCode\nplot(ca.school$expenditure, ols$residuals)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-lunch",
+    "href": "lectures/18-lecture.html#residuals-vs-lunch",
+    "title": "Lec 18:",
+    "section": "3.6 Residuals vs lunch",
+    "text": "3.6 Residuals vs lunch\n\n\nCode\nplot(ca.school$lunch, ols$residuals)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-students",
+    "href": "lectures/18-lecture.html#residuals-vs-students",
+    "title": "Lec 18:",
+    "section": "3.7 Residuals vs students",
+    "text": "3.7 Residuals vs students\n\n\nCode\nplot(ca.school$students, ols$residuals)\n\n\n\n\n\n\n\n\n\n\nWhat does the plot suggest?\nWhy does this happen?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#variances-of-average-test-scores",
+    "href": "lectures/18-lecture.html#variances-of-average-test-scores",
+    "title": "Lec 18:",
+    "section": "3.8 Variances of Average Test Scores",
+    "text": "3.8 Variances of Average Test Scores\n\nThe response variable is the average reading test score in each school.\nWhat factors can affect the variance of the average test score?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#variance-of-a-sample-mean",
+    "href": "lectures/18-lecture.html#variance-of-a-sample-mean",
+    "title": "Lec 18:",
+    "section": "3.9 Variance of a Sample Mean",
+    "text": "3.9 Variance of a Sample Mean\n\nReview: variance of a sample mean\n\nSuppose (X_1, X_2, , X_n) are i.i.d. with mean () and variance (^2).\nThe sample mean is ({X} = _{i=1}^n X_i).\nThen, [ Var({X}) = Var( {i=1}^n X_i) = {i=1}^n Var(X_i) = . ]\n\nIn our example, the average test score in each school is like a sample mean. The number of students in each school is like the sample size."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#test-scores-vs-students",
+    "href": "lectures/18-lecture.html#test-scores-vs-students",
+    "title": "Lec 18:",
+    "section": "3.10 Test Scores vs students",
+    "text": "3.10 Test Scores vs students\n\n\nCode\nplot(ca.school$students, ca.school$read)\n\n\n\n\n\n\n\n\n\n\nWe talked about transformation, but here transformation may not be a good idea. Why?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#weighted-least-squares-wls",
+    "href": "lectures/18-lecture.html#weighted-least-squares-wls",
+    "title": "Lec 18:",
+    "section": "4.1 Weighted Least Squares (WLS)",
+    "text": "4.1 Weighted Least Squares (WLS)\n\nWhen the assumption of constant variance is violated but we have some information about the form of the variance, we can use Weighted Least Squares (WLS) to fit the model.\nBecause the test scores are averages, it is reasonable to assume that the variance of the average test score in each school is inversely proportional to the number of students in that school, i.e.,\n\n\\[Var(\\text{read}_i) = \\frac{\\sigma^2}{\\text{students}_i}.\\]\n\nHow to deal with the unequal variances in regression with known form like the above?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#wls-idea",
+    "href": "lectures/18-lecture.html#wls-idea",
+    "title": "Lec 18:",
+    "section": "4.2 WLS: Idea",
+    "text": "4.2 WLS: Idea\n\nThe idea of WLS is to give less weight to observations with larger variances and more weight to observations with smaller variances, i.e., \\[w_i \\propto \\frac{1}{Var(y_i)}\\]\nMathematically, we minimize the weighted sum of squared residuals:\n\n\\[\\text{WSS} = \\sum_{i=1}^n w_i (y_i - \\hat{y}_i)^2,\\]\nwhere (w_i = student_i) is the weight for observation (i)."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#wls-justification",
+    "href": "lectures/18-lecture.html#wls-justification",
+    "title": "Lec 18:",
+    "section": "4.3 WLS: Justification",
+    "text": "4.3 WLS: Justification\n\nIn terms of new variables \\(\\tilde y_i=\\sqrt{w_i} y_i\\), we can write\n\n\\[\\text{WSS} = \\sum_{i=1}^n (\\tilde y_i - \\hat {\\tilde{y}}_i)^2,\\]\nwhere \\(\\tilde {\\hat{y}}_i=\\sqrt{w_i} \\hat{y}_i\\).\n\nThe new variables \\(\\tilde y_i\\) have constant variance because: \\[Var(\\tilde y_i) = Var(\\sqrt{w_i} y_i) = w_i Var(y_i) = \\sigma^2.\\]"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#wls-implementation",
+    "href": "lectures/18-lecture.html#wls-implementation",
+    "title": "Lec 18:",
+    "section": "4.4 WLS: Implementation",
+    "text": "4.4 WLS: Implementation\n\nIn R, we can use the lm() function with the weights argument to fit a WLS model.\n\n\n\nCode\nwls &lt;- lm(read ~ log(income) + students + expenditure + lunch, \n          data = ca.school, weights = students)\nsummary(wls)\n\n\n\nCall:\nlm(formula = read ~ log(income) + students + expenditure + lunch, \n    data = ca.school, weights = students)\n\nWeighted Residuals:\n     Min       1Q   Median       3Q      Max \n-1626.26  -134.25    34.05   195.16  1606.42 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***\nlog(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***\nstudents    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***\nexpenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***\nlunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 331.9 on 415 degrees of freedom\nMultiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 \nF-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#check-the-residuals-of-wls-model",
+    "href": "lectures/18-lecture.html#check-the-residuals-of-wls-model",
+    "title": "Lec 18:",
+    "section": "4.5 Check the Residuals of WLS Model",
+    "text": "4.5 Check the Residuals of WLS Model\n\n\nCode\nplot(wls, 1)"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#residuals-vs-students-for-wls-model",
+    "href": "lectures/18-lecture.html#residuals-vs-students-for-wls-model",
+    "title": "Lec 18:",
+    "section": "4.6 Residuals vs students for WLS Model",
+    "text": "4.6 Residuals vs students for WLS Model\n\n\nCode\npar(mfrow=c(2,1))\nplot(ca.school$students, ols$residuals)\nplot(ca.school$students, wls$residuals)\n\n\n\n\n\n\n\n\n\nCode\npar(mfrow=c(1,1))\n\n\n\nNo change? For weighted data, it is helpful to incorporate weights in visualization."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#compare-ols-and-wls",
+    "href": "lectures/18-lecture.html#compare-ols-and-wls",
+    "title": "Lec 18:",
+    "section": "4.7 Compare OLS and WLS",
+    "text": "4.7 Compare OLS and WLS\n\nWhat differences do you see in the model summaries of OLS and WLS?\n\n\n\nCode\nsummary(ols)\n\n\n\nCall:\nlm(formula = read ~ log(income) + students + expenditure + lunch, \n    data = ca.school)\n\nResiduals:\n    Min      1Q  Median      3Q     Max \n-31.500  -5.291   0.138   5.219  34.890 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  6.393e+02  5.832e+00 109.633  &lt; 2e-16 ***\nlog(income)  7.748e+00  1.884e+00   4.113 4.71e-05 ***\nstudents    -4.553e-04  1.172e-04  -3.884  0.00012 ***\nexpenditure  3.952e-03  7.317e-04   5.400 1.12e-07 ***\nlunch       -5.518e-01  2.650e-02 -20.823  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 8.795 on 415 degrees of freedom\nMultiple R-squared:  0.8105,    Adjusted R-squared:  0.8087 \nF-statistic: 443.8 on 4 and 415 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#wls-vs-ols",
+    "href": "lectures/18-lecture.html#wls-vs-ols",
+    "title": "Lec 18:",
+    "section": "4.8 WLS vs OLS",
+    "text": "4.8 WLS vs OLS\n\n\nCode\nsummary(wls)\n\n\n\nCall:\nlm(formula = read ~ log(income) + students + expenditure + lunch, \n    data = ca.school, weights = students)\n\nWeighted Residuals:\n     Min       1Q   Median       3Q      Max \n-1626.26  -134.25    34.05   195.16  1606.42 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***\nlog(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***\nstudents    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***\nexpenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***\nlunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 331.9 on 415 degrees of freedom\nMultiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 \nF-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#weights-in-wls",
+    "href": "lectures/18-lecture.html#weights-in-wls",
+    "title": "Lec 18:",
+    "section": "4.9 Weights in WLS",
+    "text": "4.9 Weights in WLS\n\nNote that the “Residual standard error” between OLS and WLS is much different.\nThis is due to total weights in OLS and WLS are different.\nWe can rescale the weights in WLS so that the total weights equal to the number of observations.\n\n\n\nCode\nnew.weights=ca.school$students/sum(ca.school$students)*nrow(ca.school)\nnew.wls &lt;- lm(read ~ log(income) + students + expenditure + lunch, \n          data = ca.school, weights = new.weights)\nsummary(new.wls)\n\n\n\nCall:\nlm(formula = read ~ log(income) + students + expenditure + lunch, \n    data = ca.school, weights = new.weights)\n\nWeighted Residuals:\n    Min      1Q  Median      3Q     Max \n-31.719  -2.618   0.664   3.806  31.331 \n\nCoefficients:\n              Estimate Std. Error t value Pr(&gt;|t|)    \n(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***\nlog(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***\nstudents    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***\nexpenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***\nlunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 6.473 on 415 degrees of freedom\nMultiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 \nF-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#summary",
+    "href": "lectures/18-lecture.html#summary",
+    "title": "Lec 18:",
+    "section": "4.10 Summary",
+    "text": "4.10 Summary\n\nWhen the assumption of constant variance is violated but we have some information about the form of the variance, we can use Weighted Least Squares (WLS) to fit the model.\nWLS gives less weight to observations with larger variances and more weight to observations with smaller variances.\nWLS tends to be more efficient than OLS when the variance structure is correctly specified.\nIn R, we can use the lm() function with the weights argument to fit a WLS model."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#weighted-analysis",
+    "href": "lectures/18-lecture.html#weighted-analysis",
+    "title": "Lec 18:",
+    "section": "4.11 Weighted Analysis",
+    "text": "4.11 Weighted Analysis\n\nIn practice, weighted analysis is widely used in survey data analysis, meta-analysis, and other applications where observations have different levels of importance or reliability.\nWeights can be used to adjust for unequal probabilities of selection, non-response, or to reflect the precision of estimates from different studies.\nWeighted visualizations, such as weighted scatter plots or weighted histograms, can also be useful to better represent the underlying data structure."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#weighted-scatter-plot",
+    "href": "lectures/18-lecture.html#weighted-scatter-plot",
+    "title": "Lec 18:",
+    "section": "4.12 Weighted Scatter Plot",
+    "text": "4.12 Weighted Scatter Plot\n\n\nCode\nggplot(ca.school, aes(x=students, y=read, size=students)) +\n  geom_point(alpha=0.5) + labs(title=\"Weighted Scatter Plot of Read vs Students\", x=\"Number of Students\", y=\"Average Reading Test Score\") +\n  theme_minimal()"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols",
+    "href": "lectures/18-lecture.html#a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols",
+    "title": "Lec 18:",
+    "section": "5.1 A Simulation Study to Understand why WLS is more Efficient than OLS",
+    "text": "5.1 A Simulation Study to Understand why WLS is more Efficient than OLS\n\nFor simplicity, we will conduct a linear regression with any predictor.\nThat is, we will estimate a mean parameter.\nThe data are aggregated data with different group sizes, leading to different variances of the response variable."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#simulation-setup",
+    "href": "lectures/18-lecture.html#simulation-setup",
+    "title": "Lec 18:",
+    "section": "5.2 Simulation Setup",
+    "text": "5.2 Simulation Setup\n\nHere we show how to simulate a data set with heteroscedastic errors.\nIn the homework, we need to do this multiple times (preferrable using a loop) and characterize the variance of OLS and WLS parameters.\nSimulation parameters:\n\n\\(n=20\\) observations\neach observation is an average of \\(m_i\\) individual measurements\n\\(m_i\\) is a random variable following a discrete uniform distribution between 5 and 20."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#r-function-to-simulate-and-analyze-one-data-set",
+    "href": "lectures/18-lecture.html#r-function-to-simulate-and-analyze-one-data-set",
+    "title": "Lec 18:",
+    "section": "5.3 R function to simulate and analyze one data set",
+    "text": "5.3 R function to simulate and analyze one data set\n\n\nCode\nsimulate_data &lt;- function(n=20, mu=50, sigma=10) {\n  set.seed(123)  # for reproducibility\n  m &lt;- sample(5:20, n, replace=TRUE)  # group sizes\n  y &lt;- rnorm(n, mean=mu, sd=sigma/sqrt(m))  # heteroscedastic errors\n  data &lt;- data.frame(y=y, m=m)\n  \n  # OLS\n  ols_model &lt;- lm(y ~ 1, data=data)\n  ols_estimate &lt;- coef(ols_model)\n  ols_se &lt;- summary(ols_model)$coefficients[,\"Std. Error\"]\n  \n  # WLS\n  wls_model &lt;- lm(y ~ 1, data=data, weights=m)\n  wls_estimate &lt;- coef(wls_model)\n  wls_se &lt;- summary(wls_model)$coefficients[,\"Std. Error\"]\n  \n  return(list(ols_estimate=ols_estimate, ols_se=ols_se,\n              wls_estimate=wls_estimate, wls_se=wls_se))\n}"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#run-the-simulation-once",
+    "href": "lectures/18-lecture.html#run-the-simulation-once",
+    "title": "Lec 18:",
+    "section": "5.4 Run the Simulation Once",
+    "text": "5.4 Run the Simulation Once\n\n\nCode\n#set.seed(123)\nresult &lt;- simulate_data(n=20, mu=50, sigma=10)\nresult\n\n\n$ols_estimate\n(Intercept) \n    49.4936 \n\n$ols_se\n[1] 0.6594179\n\n$wls_estimate\n(Intercept) \n    49.8937 \n\n$wls_se\n[1] 0.640255"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#final-miniproject-1",
+    "href": "lectures/18-lecture.html#final-miniproject-1",
+    "title": "Lec 18:",
+    "section": "5.5 Final MiniProject 1",
+    "text": "5.5 Final MiniProject 1\nIn Final MiniProject 1, you need to run the above simulation \\(B\\) times. For each simulated data set, you will\n\nrecord the estimates from OLS and WLS.\ncalculate the empirical variances of the OLS and WLS estimates across the \\(B\\) simulations.\ncalculate the mean squared errors (MSE) of the estimates from OLS and WLS across the \\(B\\) simulations. MSE is defined as the average of the squared differences between the estimated values and the true parameter value."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#final-miniproject-1-1",
+    "href": "lectures/18-lecture.html#final-miniproject-1-1",
+    "title": "Lec 18:",
+    "section": "5.6 Final MiniProject 1",
+    "text": "5.6 Final MiniProject 1\n\nLet \\(\\hat{\\mu}_b\\) be the estimate from the \\(b\\)-th simulation and \\(\\mu\\) be the true parameter value. The MSE is calculated as: \\[MSE = \\frac{1}{B} \\sum_{b=1}^B (\\hat{\\mu}_b - \\mu)^2.\\]\nIn our simulation, the true mean is \\(\\mu=50\\).\nCompare OLS and WLS estimates by calculating their empirical variances and MSEs. What do you find?"
+  },
+  {
+    "objectID": "lectures/18-lecture.html#conclusion-1",
+    "href": "lectures/18-lecture.html#conclusion-1",
+    "title": "Lec 18:",
+    "section": "6.1 Conclusion",
+    "text": "6.1 Conclusion\n\nIn this course, we started from SLR, talked about least squares and inference.\nWe then moved to MLR.\nWe have learning how to address issues, such as\n\ncheck for assumptions, e.g., linearity, constant variance, normality,\nmulticollinearity,\ncategorical predictors,\ninteractions,\nmodel selection,\noutliers and influential points."
+  },
+  {
+    "objectID": "lectures/18-lecture.html#conclusion-2",
+    "href": "lectures/18-lecture.html#conclusion-2",
+    "title": "Lec 18:",
+    "section": "6.2 Conclusion",
+    "text": "6.2 Conclusion\n\nNot all data points are equally reliable.\nWLS lets us trust precise observations more and downweight noisy ones.\nWLS is not an “outlier” - it is a fundamental technique in statistics with wide applications, including:\n\nGeneralized Linear Models (GLMs) through Iteratively Reweighted Least Squares (IRLS),\nSurvey data analysis,\nMeta-analysis.\n\nStatistical theory often assumes ideal conditions; good data analysis adapts to reality.\nNothing is perfect but some are better than others."
+  },
+  {
     "objectID": "lectures/16-lecture.html",
     "href": "lectures/16-lecture.html",
     "title": "Lec 16: Outliers",
@@ -641,35 +914,35 @@
     "href": "lectures/11-lecture.html#orthogonal-predictors-1",
     "title": "Lec 11:",
     "section": "3.2 Orthogonal Predictors",
-    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0217 0.02167  0.0164 0.9024\nResiduals  6 7.9457 1.32428"
+    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0051  0.0051  0.0042 0.9502\nResiduals  6 7.2173  1.2029"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-2",
     "href": "lectures/11-lecture.html#orthogonal-predictors-2",
     "title": "Lec 11:",
     "section": "3.3 Orthogonal Predictors",
-    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0143 0.01427  0.0108 0.9207\nResiduals  6 7.9531 1.32552"
+    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0443 0.04426   0.037 0.8538\nResiduals  6 7.1781 1.19635"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-3",
     "href": "lectures/11-lecture.html#orthogonal-predictors-3",
     "title": "Lec 11:",
     "section": "3.4 Orthogonal Predictors",
-    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0217 0.02167  0.0137 0.9115\nX2         1 0.0143 0.01427  0.0090 0.9281\nResiduals  5 7.9314 1.58628"
+    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0051 0.00510  0.0036 0.9548\nX2         1 0.0443 0.04426  0.0309 0.8675\nResiduals  5 7.1730 1.43460"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-4",
     "href": "lectures/11-lecture.html#orthogonal-predictors-4",
     "title": "Lec 11:",
     "section": "3.5 Orthogonal Predictors",
-    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0143 0.01427  0.0090 0.9281\nX1         1 0.0217 0.02167  0.0137 0.9115\nResiduals  5 7.9314 1.58628"
+    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 0.0443 0.04426  0.0309 0.8675\nX1         1 0.0051 0.00510  0.0036 0.9548\nResiduals  5 7.1730 1.43460"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-5",
     "href": "lectures/11-lecture.html#orthogonal-predictors-5",
     "title": "Lec 11:",
     "section": "3.6 Orthogonal Predictors",
-    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  0.1506652  1.2866052  0.1171029 0.9106001\nX1          -0.1040936  0.8137206 -0.1279231 0.9023897\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  0.45914740  4.4960106  0.1021233 0.9219863\nX2          -0.08447685  0.8140994 -0.1037672 0.9207356\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept)  0.61528786  5.0966074  0.12072499 0.9086102\nX1          -0.10409364  0.8905853 -0.11688228 0.9115031\nX2          -0.08447685  0.8905853 -0.09485543 0.9281138\n\n\n\nAre the results expected? Questions?"
+    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept) -0.02984404   1.226214 -0.02433835 0.9813720\nX1          -0.05047954   0.775526 -0.06509070 0.9502163\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n              Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -0.9237953  4.2713449 -0.2162774 0.8359372\nX2           0.1487695  0.7734188  0.1923530 0.8538109\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error     t value  Pr(&gt;|t|)\n(Intercept) -0.84807601   4.846819 -0.17497581 0.8679635\nX1          -0.05047954   0.846937 -0.05960247 0.9547811\nX2           0.14876945   0.846937  0.17565586 0.8674566\n\n\n\nAre the results expected? Questions?"
   },
   {
     "objectID": "lectures/11-lecture.html#motivating-example-cdi-1",

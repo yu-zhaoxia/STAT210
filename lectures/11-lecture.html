@@ -437,8 +437,8 @@ Error in solve.default(XTX) :
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0217 0.02167  0.0164 0.9024
-Residuals  6 7.9457 1.32428               </code></pre>
+X1         1 0.0051  0.0051  0.0042 0.9502
+Residuals  6 7.2173  1.2029               </code></pre>
 </div>
 </div>
 </section>
@@ -457,8 +457,8 @@ Residuals  6 7.9457 1.32428               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.0143 0.01427  0.0108 0.9207
-Residuals  6 7.9531 1.32552               </code></pre>
+X2         1 0.0443 0.04426   0.037 0.8538
+Residuals  6 7.1781 1.19635               </code></pre>
 </div>
 </div>
 </section>
@@ -477,9 +477,9 @@ Residuals  6 7.9531 1.32552               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X1         1 0.0217 0.02167  0.0137 0.9115
-X2         1 0.0143 0.01427  0.0090 0.9281
-Residuals  5 7.9314 1.58628               </code></pre>
+X1         1 0.0051 0.00510  0.0036 0.9548
+X2         1 0.0443 0.04426  0.0309 0.8675
+Residuals  5 7.1730 1.43460               </code></pre>
 </div>
 </div>
 </section>
@@ -498,9 +498,9 @@ Residuals  5 7.9314 1.58628               </code></pre>
 
 Response: y
           Df Sum Sq Mean Sq F value Pr(&gt;F)
-X2         1 0.0143 0.01427  0.0090 0.9281
-X1         1 0.0217 0.02167  0.0137 0.9115
-Residuals  5 7.9314 1.58628               </code></pre>
+X2         1 0.0443 0.04426  0.0309 0.8675
+X1         1 0.0051 0.00510  0.0036 0.9548
+Residuals  5 7.1730 1.43460               </code></pre>
 </div>
 </div>
 </section>
@@ -515,18 +515,18 @@ Residuals  5 7.9314 1.58628               </code></pre>
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> X1))<span class="sc">$</span>coefficients</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>              Estimate Std. Error    t value  Pr(&gt;|t|)
-(Intercept)  0.1506652  1.2866052  0.1171029 0.9106001
-X1          -0.1040936  0.8137206 -0.1279231 0.9023897</code></pre>
+<pre><code>               Estimate Std. Error     t value  Pr(&gt;|t|)
+(Intercept) -0.02984404   1.226214 -0.02433835 0.9813720
+X1          -0.05047954   0.775526 -0.06509070 0.9502163</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="fu">summary</span>(<span class="fu">lm</span>(y <span class="sc">~</span> X2))<span class="sc">$</span>coefficients</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>               Estimate Std. Error    t value  Pr(&gt;|t|)
-(Intercept)  0.45914740  4.4960106  0.1021233 0.9219863
-X2          -0.08447685  0.8140994 -0.1037672 0.9207356</code></pre>
+<pre><code>              Estimate Std. Error    t value  Pr(&gt;|t|)
+(Intercept) -0.9237953  4.2713449 -0.2162774 0.8359372
+X2           0.1487695  0.7734188  0.1923530 0.8538109</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -534,9 +534,9 @@ X2          -0.08447685  0.8140994 -0.1037672 0.9207356</code></pre>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               Estimate Std. Error     t value  Pr(&gt;|t|)
-(Intercept)  0.61528786  5.0966074  0.12072499 0.9086102
-X1          -0.10409364  0.8905853 -0.11688228 0.9115031
-X2          -0.08447685  0.8905853 -0.09485543 0.9281138</code></pre>
+(Intercept) -0.84807601   4.846819 -0.17497581 0.8679635
+X1          -0.05047954   0.846937 -0.05960247 0.9547811
+X2           0.14876945   0.846937  0.17565586 0.8674566</code></pre>
 </div>
 </div>
 <ul>

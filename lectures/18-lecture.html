@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -67,6 +101,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -114,8 +177,69 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#review-lecture-01-06" id="toc-review-lecture-01-06" class="nav-link active" data-scroll-target="#review-lecture-01-06"><span class="header-section-number">0.1</span> Review: Lecture 01-06</a></li>
+  <li><a href="#review-outline" id="toc-review-outline" class="nav-link" data-scroll-target="#review-outline"><span class="header-section-number">1</span> Review &amp; Outline</a>
+  <ul class="collapse">
+  <li><a href="#review" id="toc-review" class="nav-link" data-scroll-target="#review"><span class="header-section-number">1.1</span> Review</a></li>
+  <li><a href="#outline" id="toc-outline" class="nav-link" data-scroll-target="#outline"><span class="header-section-number">1.2</span> Outline</a></li>
+  </ul></li>
+  <li><a href="#a-motivating-example" id="toc-a-motivating-example" class="nav-link" data-scroll-target="#a-motivating-example"><span class="header-section-number">2</span> A Motivating Example</a>
+  <ul class="collapse">
+  <li><a href="#example-california-test-score-data" id="toc-example-california-test-score-data" class="nav-link" data-scroll-target="#example-california-test-score-data"><span class="header-section-number">2.1</span> Example: California Test Score Data</a></li>
+  <li><a href="#example-california-test-score-data-1" id="toc-example-california-test-score-data-1" class="nav-link" data-scroll-target="#example-california-test-score-data-1"><span class="header-section-number">2.2</span> Example: California Test Score Data</a></li>
+  <li><a href="#visualization" id="toc-visualization" class="nav-link" data-scroll-target="#visualization"><span class="header-section-number">2.3</span> Visualization</a></li>
+  <li><a href="#pairwise-scatter-plots" id="toc-pairwise-scatter-plots" class="nav-link" data-scroll-target="#pairwise-scatter-plots"><span class="header-section-number">2.4</span> Pairwise Scatter Plots</a></li>
+  <li><a href="#initial-check-of-the-data" id="toc-initial-check-of-the-data" class="nav-link" data-scroll-target="#initial-check-of-the-data"><span class="header-section-number">2.5</span> Initial Check of the Data</a></li>
+  </ul></li>
+  <li><a href="#ols" id="toc-ols" class="nav-link" data-scroll-target="#ols"><span class="header-section-number">3</span> OLS</a>
+  <ul class="collapse">
+  <li><a href="#fit-an-initial-ordinary-least-squares-ols-model" id="toc-fit-an-initial-ordinary-least-squares-ols-model" class="nav-link" data-scroll-target="#fit-an-initial-ordinary-least-squares-ols-model"><span class="header-section-number">3.1</span> Fit an Initial Ordinary Least Squares (OLS) Model</a></li>
+  <li><a href="#check-the-residuals" id="toc-check-the-residuals" class="nav-link" data-scroll-target="#check-the-residuals"><span class="header-section-number">3.2</span> Check the Residuals</a></li>
+  <li><a href="#residuals-vs-leverage" id="toc-residuals-vs-leverage" class="nav-link" data-scroll-target="#residuals-vs-leverage"><span class="header-section-number">3.3</span> Residuals vs Leverage</a></li>
+  <li><a href="#residuals-vs-logincom" id="toc-residuals-vs-logincom" class="nav-link" data-scroll-target="#residuals-vs-logincom"><span class="header-section-number">3.4</span> Residuals vs log(incom)</a></li>
+  <li><a href="#residuals-vs-expenditure" id="toc-residuals-vs-expenditure" class="nav-link" data-scroll-target="#residuals-vs-expenditure"><span class="header-section-number">3.5</span> Residuals vs expenditure</a></li>
+  <li><a href="#residuals-vs-lunch" id="toc-residuals-vs-lunch" class="nav-link" data-scroll-target="#residuals-vs-lunch"><span class="header-section-number">3.6</span> Residuals vs lunch</a></li>
+  <li><a href="#residuals-vs-students" id="toc-residuals-vs-students" class="nav-link" data-scroll-target="#residuals-vs-students"><span class="header-section-number">3.7</span> Residuals vs students</a></li>
+  <li><a href="#variances-of-average-test-scores" id="toc-variances-of-average-test-scores" class="nav-link" data-scroll-target="#variances-of-average-test-scores"><span class="header-section-number">3.8</span> Variances of Average Test Scores</a></li>
+  <li><a href="#variance-of-a-sample-mean" id="toc-variance-of-a-sample-mean" class="nav-link" data-scroll-target="#variance-of-a-sample-mean"><span class="header-section-number">3.9</span> Variance of a Sample Mean</a></li>
+  <li><a href="#test-scores-vs-students" id="toc-test-scores-vs-students" class="nav-link" data-scroll-target="#test-scores-vs-students"><span class="header-section-number">3.10</span> Test Scores vs students</a></li>
+  </ul></li>
+  <li><a href="#wls" id="toc-wls" class="nav-link" data-scroll-target="#wls"><span class="header-section-number">4</span> WLS</a>
+  <ul class="collapse">
+  <li><a href="#weighted-least-squares-wls" id="toc-weighted-least-squares-wls" class="nav-link" data-scroll-target="#weighted-least-squares-wls"><span class="header-section-number">4.1</span> Weighted Least Squares (WLS)</a></li>
+  <li><a href="#wls-idea" id="toc-wls-idea" class="nav-link" data-scroll-target="#wls-idea"><span class="header-section-number">4.2</span> WLS: Idea</a></li>
+  <li><a href="#wls-justification" id="toc-wls-justification" class="nav-link" data-scroll-target="#wls-justification"><span class="header-section-number">4.3</span> WLS: Justification</a></li>
+  <li><a href="#wls-implementation" id="toc-wls-implementation" class="nav-link" data-scroll-target="#wls-implementation"><span class="header-section-number">4.4</span> WLS: Implementation</a></li>
+  <li><a href="#check-the-residuals-of-wls-model" id="toc-check-the-residuals-of-wls-model" class="nav-link" data-scroll-target="#check-the-residuals-of-wls-model"><span class="header-section-number">4.5</span> Check the Residuals of WLS Model</a></li>
+  <li><a href="#residuals-vs-students-for-wls-model" id="toc-residuals-vs-students-for-wls-model" class="nav-link" data-scroll-target="#residuals-vs-students-for-wls-model"><span class="header-section-number">4.6</span> Residuals vs students for WLS Model</a></li>
+  <li><a href="#compare-ols-and-wls" id="toc-compare-ols-and-wls" class="nav-link" data-scroll-target="#compare-ols-and-wls"><span class="header-section-number">4.7</span> Compare OLS and WLS</a></li>
+  <li><a href="#wls-vs-ols" id="toc-wls-vs-ols" class="nav-link" data-scroll-target="#wls-vs-ols"><span class="header-section-number">4.8</span> WLS vs OLS</a></li>
+  <li><a href="#weights-in-wls" id="toc-weights-in-wls" class="nav-link" data-scroll-target="#weights-in-wls"><span class="header-section-number">4.9</span> Weights in WLS</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.10</span> Summary</a></li>
+  <li><a href="#weighted-analysis" id="toc-weighted-analysis" class="nav-link" data-scroll-target="#weighted-analysis"><span class="header-section-number">4.11</span> Weighted Analysis</a></li>
+  <li><a href="#weighted-scatter-plot" id="toc-weighted-scatter-plot" class="nav-link" data-scroll-target="#weighted-scatter-plot"><span class="header-section-number">4.12</span> Weighted Scatter Plot</a></li>
+  </ul></li>
+  <li><a href="#simulation" id="toc-simulation" class="nav-link" data-scroll-target="#simulation"><span class="header-section-number">5</span> Simulation</a>
+  <ul class="collapse">
+  <li><a href="#a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols" id="toc-a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols" class="nav-link" data-scroll-target="#a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols"><span class="header-section-number">5.1</span> A Simulation Study to Understand why WLS is more Efficient than OLS</a></li>
+  <li><a href="#simulation-setup" id="toc-simulation-setup" class="nav-link" data-scroll-target="#simulation-setup"><span class="header-section-number">5.2</span> Simulation Setup</a></li>
+  <li><a href="#r-function-to-simulate-and-analyze-one-data-set" id="toc-r-function-to-simulate-and-analyze-one-data-set" class="nav-link" data-scroll-target="#r-function-to-simulate-and-analyze-one-data-set"><span class="header-section-number">5.3</span> R function to simulate and analyze one data set</a></li>
+  <li><a href="#run-the-simulation-once" id="toc-run-the-simulation-once" class="nav-link" data-scroll-target="#run-the-simulation-once"><span class="header-section-number">5.4</span> Run the Simulation Once</a></li>
+  <li><a href="#final-miniproject-1" id="toc-final-miniproject-1" class="nav-link" data-scroll-target="#final-miniproject-1"><span class="header-section-number">5.5</span> Final MiniProject 1</a></li>
+  <li><a href="#final-miniproject-1-1" id="toc-final-miniproject-1-1" class="nav-link" data-scroll-target="#final-miniproject-1-1"><span class="header-section-number">5.6</span> Final MiniProject 1</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">6</span> Conclusion</a>
+  <ul class="collapse">
+  <li><a href="#conclusion-1" id="toc-conclusion-1" class="nav-link" data-scroll-target="#conclusion-1"><span class="header-section-number">6.1</span> Conclusion</a></li>
+  <li><a href="#conclusion-2" id="toc-conclusion-2" class="nav-link" data-scroll-target="#conclusion-2"><span class="header-section-number">6.2</span> Conclusion</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -139,8 +263,714 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="review-lecture-01-06" class="level2" data-number="0.1">
+<h2 data-number="0.1" class="anchored" data-anchor-id="review-lecture-01-06"><span class="header-section-number">0.1</span> Review: Lecture 01-06</h2>
+<ul>
+<li>Lectures 01-06: SLR: least squares estimate, inference (CI, prediction, t-test, F-test), diagnostics, transformations, ANOVA, lack of fit test.</li>
+<li>Lectures 07-11: Multiple Linear Regression (MLR).</li>
+<li>Lecture 11: multicollinearity</li>
+<li>Lecture 12: categorical predictors</li>
+<li>Lecture 13: Interactions</li>
+<li>Lectures 14-15: Model Selection</li>
+<li>Lectures 16-17: Outliers and influential Points</li>
+<li>Lecture 18: weighted least squares</li>
+</ul>
+</section>
+<section id="review-outline" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Review &amp; Outline</h1>
+<section id="review" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="review"><span class="header-section-number">1.1</span> Review</h2>
+<ul>
+<li>Measures of influence
+<ul>
+<li>DFFITS</li>
+<li>DFBETAS</li>
+<li>Cook’s Distance</li>
+</ul></li>
+<li>Example</li>
+<li>A case study</li>
+</ul>
+</section>
+<section id="outline" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="outline"><span class="header-section-number">1.2</span> Outline</h2>
+<ul>
+<li><p>Ordinary Least Squares (<strong><em>OLS</em></strong>) is the method that we have been using to fit linear models. We have been calling it least squares.</p></li>
+<li><p>One of the assumptions of OLS is that the errors have constant variance (homoscedasticity). What options do we have?</p>
+<ul>
+<li>Data transformation (e.g., log, square root, Box-Cox)</li>
+<li>When this assumption is violated but we have some information about the form of the variance, we can use Weighted Least Squares (<strong><em>WLS</em></strong>) to fit the model.</li>
+<li>Generalized linear models (GLM) are another option when the response variable is not continuous (e.g., binary, counts).</li>
+</ul></li>
+<li><p>We focus on WLS in this lecture.</p></li>
+</ul>
+</section>
+</section>
+<section id="a-motivating-example" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> A Motivating Example</h1>
+<section id="example-california-test-score-data" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="example-california-test-score-data"><span class="header-section-number">2.1</span> Example: California Test Score Data</h2>
+<ul>
+<li>The data set <code>CASchools</code> in the <code>AER</code> package contains test score and other information for 420 schools in California.</li>
+</ul>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">#install.packages("AER")   # once</span></span>
+<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(AER)</span>
+<span id="cb1-3"><a href="#cb1-3"></a><span class="fu">data</span>(CASchools)</span>
+<span id="cb1-4"><a href="#cb1-4"></a><span class="fu">dim</span>(CASchools)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 420  14</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="fu">names</span>(CASchools)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "district"    "school"      "county"      "grades"      "students"   
+ [6] "teachers"    "calworks"    "lunch"       "computer"    "expenditure"
+[11] "income"      "english"     "read"        "math"       </code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>ca.school<span class="ot">=</span>CASchools[,<span class="fu">c</span>(<span class="st">"read"</span>,<span class="st">"income"</span>,<span class="st">"students"</span>,<span class="st">"expenditure"</span>,<span class="st">"lunch"</span>,<span class="st">"teachers"</span>)]</span>
+<span id="cb5-2"><a href="#cb5-2"></a><span class="co">#help(CASchools)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="example-california-test-score-data-1" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="example-california-test-score-data-1"><span class="header-section-number">2.2</span> Example: California Test Score Data</h2>
+<p>For illustration purposes, we consider a subset of variables from the data:</p>
+<ul>
+<li><p>response: read (average reading test score in school)</p></li>
+<li><p>predictors:</p>
+<ul>
+<li>income (average income of parents),</li>
+<li>students (number of students),</li>
+<li>expenditure (expenditure per student),</li>
+<li>lunch (proportion of students receiving free lunch),</li>
+<li>teachers (number of teachers)</li>
+</ul></li>
+</ul>
+</section>
+<section id="visualization" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="visualization"><span class="header-section-number">2.3</span> Visualization</h2>
+<ul>
+<li><p>A quick way to visualize all the variables is to use the pairs() function.</p></li>
+<li><p>Based on the pairwise scatter plots in the next slide, what you would do before fitting a linear model?</p></li>
+</ul>
+</section>
+<section id="pairwise-scatter-plots" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="pairwise-scatter-plots"><span class="header-section-number">2.4</span> Pairwise Scatter Plots</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a><span class="fu">pairs</span>(ca.school)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="initial-check-of-the-data" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="initial-check-of-the-data"><span class="header-section-number">2.5</span> Initial Check of the Data</h2>
+<ul>
+<li>The pairwise scatte plots suggest two immediate actions:
+<ul>
+<li>log-transform income</li>
+<li>drop one variable from <code>students</code> and <code>teachers</code> due to multicollinearity. Let’s drop <code>teachers</code>.</li>
+</ul></li>
+</ul>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="ols" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> OLS</h1>
+<section id="fit-an-initial-ordinary-least-squares-ols-model" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="fit-an-initial-ordinary-least-squares-ols-model"><span class="header-section-number">3.1</span> Fit an Initial Ordinary Least Squares (OLS) Model</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>ols <span class="ot">&lt;-</span> <span class="fu">lm</span>(read <span class="sc">~</span> <span class="fu">log</span>(income) <span class="sc">+</span> students <span class="sc">+</span> expenditure <span class="sc">+</span> lunch, <span class="at">data =</span> ca.school)</span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="fu">summary</span>(ols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = read ~ log(income) + students + expenditure + lunch, 
+    data = ca.school)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-31.500  -5.291   0.138   5.219  34.890 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.393e+02  5.832e+00 109.633  &lt; 2e-16 ***
+log(income)  7.748e+00  1.884e+00   4.113 4.71e-05 ***
+students    -4.553e-04  1.172e-04  -3.884  0.00012 ***
+expenditure  3.952e-03  7.317e-04   5.400 1.12e-07 ***
+lunch       -5.518e-01  2.650e-02 -20.823  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.795 on 415 degrees of freedom
+Multiple R-squared:  0.8105,    Adjusted R-squared:  0.8087 
+F-statistic: 443.8 on 4 and 415 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="check-the-residuals" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="check-the-residuals"><span class="header-section-number">3.2</span> Check the Residuals</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># residuals vs fitted values</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="fu">plot</span>(ols, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Does everything look good?</li>
+</ul>
+</section>
+<section id="residuals-vs-leverage" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="residuals-vs-leverage"><span class="header-section-number">3.3</span> Residuals vs Leverage</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="fu">plot</span>(<span class="fu">hatvalues</span>(ols), <span class="fu">rstudent</span>(ols), </span>
+<span id="cb10-2"><a href="#cb10-2"></a>     <span class="at">xlab=</span><span class="st">"Leverage"</span>,</span>
+<span id="cb10-3"><a href="#cb10-3"></a>     <span class="at">ylab=</span><span class="st">"Studentized Residuals"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4"></a>     <span class="at">main=</span><span class="st">"Studentized Residuals vs Leverage"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Anything weird?</li>
+<li>We will plot the residuals against each predictor to check for non-constant variance.</li>
+</ul>
+</section>
+<section id="residuals-vs-logincom" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="residuals-vs-logincom"><span class="header-section-number">3.4</span> Residuals vs log(incom)</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="fu">plot</span>(<span class="fu">log</span>(ca.school<span class="sc">$</span>income), ols<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="residuals-vs-expenditure" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="residuals-vs-expenditure"><span class="header-section-number">3.5</span> Residuals vs expenditure</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>expenditure, ols<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="residuals-vs-lunch" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="residuals-vs-lunch"><span class="header-section-number">3.6</span> Residuals vs lunch</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>lunch, ols<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="residuals-vs-students" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="residuals-vs-students"><span class="header-section-number">3.7</span> Residuals vs students</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>students, ols<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>What does the plot suggest?</li>
+<li>Why does this happen?</li>
+</ul>
+</section>
+<section id="variances-of-average-test-scores" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="variances-of-average-test-scores"><span class="header-section-number">3.8</span> Variances of Average Test Scores</h2>
+<ul>
+<li>The response variable is the average reading test score in each school.</li>
+<li>What factors can affect the variance of the average test score?</li>
+</ul>
+</section>
+<section id="variance-of-a-sample-mean" class="level2" data-number="3.9">
+<h2 data-number="3.9" class="anchored" data-anchor-id="variance-of-a-sample-mean"><span class="header-section-number">3.9</span> Variance of a Sample Mean</h2>
+<ul>
+<li>Review: variance of a sample mean
+<ul>
+<li>Suppose (X_1, X_2, , X_n) are i.i.d. with mean () and variance (^2).</li>
+<li>The sample mean is ({X} = _{i=1}^n X_i).</li>
+<li>Then, [ Var({X}) = Var( <em>{i=1}^n X_i) = </em>{i=1}^n Var(X_i) = . ]</li>
+</ul></li>
+<li>In our example, the average test score in each school is like a sample mean. The number of students in each school is like the sample size.</li>
+</ul>
+</section>
+<section id="test-scores-vs-students" class="level2" data-number="3.10">
+<h2 data-number="3.10" class="anchored" data-anchor-id="test-scores-vs-students"><span class="header-section-number">3.10</span> Test Scores vs students</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>students, ca.school<span class="sc">$</span>read)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>We talked about transformation, but here transformation may not be a good idea. Why?</li>
+</ul>
+</section>
+</section>
+<section id="wls" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> WLS</h1>
+<section id="weighted-least-squares-wls" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="weighted-least-squares-wls"><span class="header-section-number">4.1</span> Weighted Least Squares (WLS)</h2>
+<ul>
+<li><p>When the assumption of constant variance is violated but we have some information about the form of the variance, we can use Weighted Least Squares (WLS) to fit the model.</p></li>
+<li><p>Because the test scores are averages, it is reasonable to assume that the variance of the average test score in each school is inversely proportional to the number of students in that school, i.e.,</p></li>
+</ul>
+<p><span class="math display">\[Var(\text{read}_i) = \frac{\sigma^2}{\text{students}_i}.\]</span></p>
+<ul>
+<li>How to deal with the unequal variances in regression with known form like the above?</li>
+</ul>
+</section>
+<section id="wls-idea" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="wls-idea"><span class="header-section-number">4.2</span> WLS: Idea</h2>
+<ul>
+<li><p>The idea of WLS is to give less weight to observations with larger variances and more weight to observations with smaller variances, i.e., <span class="math display">\[w_i \propto \frac{1}{Var(y_i)}\]</span></p></li>
+<li><p>Mathematically, we minimize the weighted sum of squared residuals:</p></li>
+</ul>
+<p><span class="math display">\[\text{WSS} = \sum_{i=1}^n w_i (y_i - \hat{y}_i)^2,\]</span></p>
+<p>where (w_i = student_i) is the weight for observation (i).</p>
+</section>
+<section id="wls-justification" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="wls-justification"><span class="header-section-number">4.3</span> WLS: Justification</h2>
+<ul>
+<li>In terms of new variables <span class="math inline">\(\tilde y_i=\sqrt{w_i} y_i\)</span>, we can write</li>
+</ul>
+<p><span class="math display">\[\text{WSS} = \sum_{i=1}^n (\tilde y_i - \hat {\tilde{y}}_i)^2,\]</span></p>
+<p>where <span class="math inline">\(\tilde {\hat{y}}_i=\sqrt{w_i} \hat{y}_i\)</span>.</p>
+<ul>
+<li>The new variables <span class="math inline">\(\tilde y_i\)</span> have constant variance because: <span class="math display">\[Var(\tilde y_i) = Var(\sqrt{w_i} y_i) = w_i Var(y_i) = \sigma^2.\]</span></li>
+</ul>
+</section>
+<section id="wls-implementation" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="wls-implementation"><span class="header-section-number">4.4</span> WLS: Implementation</h2>
+<ul>
+<li>In R, we can use the <code>lm()</code> function with the <code>weights</code> argument to fit a WLS model.</li>
+</ul>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1"></a>wls <span class="ot">&lt;-</span> <span class="fu">lm</span>(read <span class="sc">~</span> <span class="fu">log</span>(income) <span class="sc">+</span> students <span class="sc">+</span> expenditure <span class="sc">+</span> lunch, </span>
+<span id="cb16-2"><a href="#cb16-2"></a>          <span class="at">data =</span> ca.school, <span class="at">weights =</span> students)</span>
+<span id="cb16-3"><a href="#cb16-3"></a><span class="fu">summary</span>(wls)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = read ~ log(income) + students + expenditure + lunch, 
+    data = ca.school, weights = students)
+
+Weighted Residuals:
+     Min       1Q   Median       3Q      Max 
+-1626.26  -134.25    34.05   195.16  1606.42 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***
+log(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***
+students    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***
+expenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***
+lunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 331.9 on 415 degrees of freedom
+Multiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 
+F-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="check-the-residuals-of-wls-model" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="check-the-residuals-of-wls-model"><span class="header-section-number">4.5</span> Check the Residuals of WLS Model</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1"></a><span class="fu">plot</span>(wls, <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="residuals-vs-students-for-wls-model" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="residuals-vs-students-for-wls-model"><span class="header-section-number">4.6</span> Residuals vs students for WLS Model</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">1</span>))</span>
+<span id="cb19-2"><a href="#cb19-2"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>students, ols<span class="sc">$</span>residuals)</span>
+<span id="cb19-3"><a href="#cb19-3"></a><span class="fu">plot</span>(ca.school<span class="sc">$</span>students, wls<span class="sc">$</span>residuals)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+<ul>
+<li>No change? For weighted data, it is helpful to incorporate weights in visualization.</li>
+</ul>
+</section>
+<section id="compare-ols-and-wls" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="compare-ols-and-wls"><span class="header-section-number">4.7</span> Compare OLS and WLS</h2>
+<ul>
+<li>What differences do you see in the model summaries of OLS and WLS?</li>
+</ul>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1"></a><span class="fu">summary</span>(ols)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = read ~ log(income) + students + expenditure + lunch, 
+    data = ca.school)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-31.500  -5.291   0.138   5.219  34.890 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.393e+02  5.832e+00 109.633  &lt; 2e-16 ***
+log(income)  7.748e+00  1.884e+00   4.113 4.71e-05 ***
+students    -4.553e-04  1.172e-04  -3.884  0.00012 ***
+expenditure  3.952e-03  7.317e-04   5.400 1.12e-07 ***
+lunch       -5.518e-01  2.650e-02 -20.823  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 8.795 on 415 degrees of freedom
+Multiple R-squared:  0.8105,    Adjusted R-squared:  0.8087 
+F-statistic: 443.8 on 4 and 415 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="wls-vs-ols" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="wls-vs-ols"><span class="header-section-number">4.8</span> WLS vs OLS</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1"></a><span class="fu">summary</span>(wls)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = read ~ log(income) + students + expenditure + lunch, 
+    data = ca.school, weights = students)
+
+Weighted Residuals:
+     Min       1Q   Median       3Q      Max 
+-1626.26  -134.25    34.05   195.16  1606.42 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***
+log(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***
+students    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***
+expenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***
+lunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 331.9 on 415 degrees of freedom
+Multiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 
+F-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="weights-in-wls" class="level2" data-number="4.9">
+<h2 data-number="4.9" class="anchored" data-anchor-id="weights-in-wls"><span class="header-section-number">4.9</span> Weights in WLS</h2>
+<ul>
+<li><p>Note that the “Residual standard error” between OLS and WLS is much different.</p></li>
+<li><p>This is due to total weights in OLS and WLS are different.</p></li>
+<li><p>We can rescale the weights in WLS so that the total weights equal to the number of observations.</p></li>
+</ul>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1"></a>new.weights<span class="ot">=</span>ca.school<span class="sc">$</span>students<span class="sc">/</span><span class="fu">sum</span>(ca.school<span class="sc">$</span>students)<span class="sc">*</span><span class="fu">nrow</span>(ca.school)</span>
+<span id="cb25-2"><a href="#cb25-2"></a>new.wls <span class="ot">&lt;-</span> <span class="fu">lm</span>(read <span class="sc">~</span> <span class="fu">log</span>(income) <span class="sc">+</span> students <span class="sc">+</span> expenditure <span class="sc">+</span> lunch, </span>
+<span id="cb25-3"><a href="#cb25-3"></a>          <span class="at">data =</span> ca.school, <span class="at">weights =</span> new.weights)</span>
+<span id="cb25-4"><a href="#cb25-4"></a><span class="fu">summary</span>(new.wls)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = read ~ log(income) + students + expenditure + lunch, 
+    data = ca.school, weights = new.weights)
+
+Weighted Residuals:
+    Min      1Q  Median      3Q     Max 
+-31.719  -2.618   0.664   3.806  31.331 
+
+Coefficients:
+              Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)  6.236e+02  5.712e+00 109.176  &lt; 2e-16 ***
+log(income)  1.050e+01  1.646e+00   6.375 4.88e-10 ***
+students    -2.309e-04  5.071e-05  -4.554 6.93e-06 ***
+expenditure  4.879e-03  7.969e-04   6.122 2.14e-09 ***
+lunch       -5.188e-01  2.258e-02 -22.978  &lt; 2e-16 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 6.473 on 415 degrees of freedom
+Multiple R-squared:  0.8781,    Adjusted R-squared:  0.8769 
+F-statistic: 747.1 on 4 and 415 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+</section>
+<section id="summary" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.10</span> Summary</h2>
+<ul>
+<li><p>When the assumption of constant variance is violated but we have some information about the form of the variance, we can use Weighted Least Squares (WLS) to fit the model.</p></li>
+<li><p>WLS gives less weight to observations with larger variances and more weight to observations with smaller variances.</p></li>
+<li><p>WLS tends to be more efficient than OLS when the variance structure is correctly specified.</p></li>
+<li><p>In R, we can use the <code>lm()</code> function with the <code>weights</code> argument to fit a WLS model.</p></li>
+</ul>
+</section>
+<section id="weighted-analysis" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="weighted-analysis"><span class="header-section-number">4.11</span> Weighted Analysis</h2>
+<ul>
+<li><p>In practice, weighted analysis is widely used in survey data analysis, meta-analysis, and other applications where observations have different levels of importance or reliability.</p></li>
+<li><p>Weights can be used to adjust for unequal probabilities of selection, non-response, or to reflect the precision of estimates from different studies.</p></li>
+<li><p>Weighted visualizations, such as weighted scatter plots or weighted histograms, can also be useful to better represent the underlying data structure.</p></li>
+</ul>
+</section>
+<section id="weighted-scatter-plot" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="weighted-scatter-plot"><span class="header-section-number">4.12</span> Weighted Scatter Plot</h2>
+<div class="cell" data-layout-align="center" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1"></a><span class="fu">ggplot</span>(ca.school, <span class="fu">aes</span>(<span class="at">x=</span>students, <span class="at">y=</span>read, <span class="at">size=</span>students)) <span class="sc">+</span></span>
+<span id="cb27-2"><a href="#cb27-2"></a>  <span class="fu">geom_point</span>(<span class="at">alpha=</span><span class="fl">0.5</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">title=</span><span class="st">"Weighted Scatter Plot of Read vs Students"</span>, <span class="at">x=</span><span class="st">"Number of Students"</span>, <span class="at">y=</span><span class="st">"Average Reading Test Score"</span>) <span class="sc">+</span></span>
+<span id="cb27-3"><a href="#cb27-3"></a>  <span class="fu">theme_minimal</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="18-lecture_files/figure-html/unnamed-chunk-19-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:65.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="simulation" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Simulation</h1>
+<section id="a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols"><span class="header-section-number">5.1</span> A Simulation Study to Understand why WLS is more Efficient than OLS</h2>
+<ul>
+<li>For simplicity, we will conduct a linear regression with any predictor.</li>
+<li>That is, we will estimate a mean parameter.</li>
+<li>The data are aggregated data with different group sizes, leading to different variances of the response variable.</li>
+</ul>
+</section>
+<section id="simulation-setup" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="simulation-setup"><span class="header-section-number">5.2</span> Simulation Setup</h2>
+<ul>
+<li>Here we show how to simulate a data set with heteroscedastic errors.</li>
+<li>In the homework, we need to do this multiple times (preferrable using a loop) and characterize the variance of OLS and WLS parameters.</li>
+<li>Simulation parameters:
+<ul>
+<li><span class="math inline">\(n=20\)</span> observations</li>
+<li>each observation is an average of <span class="math inline">\(m_i\)</span> individual measurements</li>
+<li><span class="math inline">\(m_i\)</span> is a random variable following a discrete uniform distribution between 5 and 20.</li>
+</ul></li>
+</ul>
+</section>
+<section id="r-function-to-simulate-and-analyze-one-data-set" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="r-function-to-simulate-and-analyze-one-data-set"><span class="header-section-number">5.3</span> R function to simulate and analyze one data set</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1"></a>simulate_data <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">n=</span><span class="dv">20</span>, <span class="at">mu=</span><span class="dv">50</span>, <span class="at">sigma=</span><span class="dv">10</span>) {</span>
+<span id="cb28-2"><a href="#cb28-2"></a>  <span class="fu">set.seed</span>(<span class="dv">123</span>)  <span class="co"># for reproducibility</span></span>
+<span id="cb28-3"><a href="#cb28-3"></a>  m <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">5</span><span class="sc">:</span><span class="dv">20</span>, n, <span class="at">replace=</span><span class="cn">TRUE</span>)  <span class="co"># group sizes</span></span>
+<span id="cb28-4"><a href="#cb28-4"></a>  y <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n, <span class="at">mean=</span>mu, <span class="at">sd=</span>sigma<span class="sc">/</span><span class="fu">sqrt</span>(m))  <span class="co"># heteroscedastic errors</span></span>
+<span id="cb28-5"><a href="#cb28-5"></a>  data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">y=</span>y, <span class="at">m=</span>m)</span>
+<span id="cb28-6"><a href="#cb28-6"></a>  </span>
+<span id="cb28-7"><a href="#cb28-7"></a>  <span class="co"># OLS</span></span>
+<span id="cb28-8"><a href="#cb28-8"></a>  ols_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data=</span>data)</span>
+<span id="cb28-9"><a href="#cb28-9"></a>  ols_estimate <span class="ot">&lt;-</span> <span class="fu">coef</span>(ols_model)</span>
+<span id="cb28-10"><a href="#cb28-10"></a>  ols_se <span class="ot">&lt;-</span> <span class="fu">summary</span>(ols_model)<span class="sc">$</span>coefficients[,<span class="st">"Std. Error"</span>]</span>
+<span id="cb28-11"><a href="#cb28-11"></a>  </span>
+<span id="cb28-12"><a href="#cb28-12"></a>  <span class="co"># WLS</span></span>
+<span id="cb28-13"><a href="#cb28-13"></a>  wls_model <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data=</span>data, <span class="at">weights=</span>m)</span>
+<span id="cb28-14"><a href="#cb28-14"></a>  wls_estimate <span class="ot">&lt;-</span> <span class="fu">coef</span>(wls_model)</span>
+<span id="cb28-15"><a href="#cb28-15"></a>  wls_se <span class="ot">&lt;-</span> <span class="fu">summary</span>(wls_model)<span class="sc">$</span>coefficients[,<span class="st">"Std. Error"</span>]</span>
+<span id="cb28-16"><a href="#cb28-16"></a>  </span>
+<span id="cb28-17"><a href="#cb28-17"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">ols_estimate=</span>ols_estimate, <span class="at">ols_se=</span>ols_se,</span>
+<span id="cb28-18"><a href="#cb28-18"></a>              <span class="at">wls_estimate=</span>wls_estimate, <span class="at">wls_se=</span>wls_se))</span>
+<span id="cb28-19"><a href="#cb28-19"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+</div>
+</section>
+<section id="run-the-simulation-once" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="run-the-simulation-once"><span class="header-section-number">5.4</span> Run the Simulation Once</h2>
+<div class="cell" data-fontsize="tiny">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1"></a><span class="co">#set.seed(123)</span></span>
+<span id="cb29-2"><a href="#cb29-2"></a>result <span class="ot">&lt;-</span> <span class="fu">simulate_data</span>(<span class="at">n=</span><span class="dv">20</span>, <span class="at">mu=</span><span class="dv">50</span>, <span class="at">sigma=</span><span class="dv">10</span>)</span>
+<span id="cb29-3"><a href="#cb29-3"></a>result</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>$ols_estimate
+(Intercept) 
+    49.4936 
+
+$ols_se
+[1] 0.6594179
+
+$wls_estimate
+(Intercept) 
+    49.8937 
+
+$wls_se
+[1] 0.640255</code></pre>
+</div>
+</div>
+</section>
+<section id="final-miniproject-1" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="final-miniproject-1"><span class="header-section-number">5.5</span> Final MiniProject 1</h2>
+<p>In Final MiniProject 1, you need to run the above simulation <span class="math inline">\(B\)</span> times. For each simulated data set, you will</p>
+<ul>
+<li><p>record the estimates from OLS and WLS.</p></li>
+<li><p>calculate the empirical variances of the OLS and WLS estimates across the <span class="math inline">\(B\)</span> simulations.</p></li>
+<li><p>calculate the mean squared errors (MSE) of the estimates from OLS and WLS across the <span class="math inline">\(B\)</span> simulations. MSE is defined as the average of the squared differences between the estimated values and the true parameter value.</p></li>
+</ul>
+</section>
+<section id="final-miniproject-1-1" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="final-miniproject-1-1"><span class="header-section-number">5.6</span> Final MiniProject 1</h2>
+<ul>
+<li><p>Let <span class="math inline">\(\hat{\mu}_b\)</span> be the estimate from the <span class="math inline">\(b\)</span>-th simulation and <span class="math inline">\(\mu\)</span> be the true parameter value. The MSE is calculated as: <span class="math display">\[MSE = \frac{1}{B} \sum_{b=1}^B (\hat{\mu}_b - \mu)^2.\]</span></p></li>
+<li><p>In our simulation, the true mean is <span class="math inline">\(\mu=50\)</span>.</p></li>
+<li><p>Compare OLS and WLS estimates by calculating their empirical variances and MSEs. What do you find?</p></li>
+</ul>
+</section>
+</section>
+<section id="conclusion" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Conclusion</h1>
+<section id="conclusion-1" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="conclusion-1"><span class="header-section-number">6.1</span> Conclusion</h2>
+<ul>
+<li>In this course, we started from SLR, talked about least squares and inference.</li>
+<li>We then moved to MLR.</li>
+<li>We have learning how to address issues, such as
+<ul>
+<li>check for assumptions, e.g., linearity, constant variance, normality,</li>
+<li>multicollinearity,</li>
+<li>categorical predictors,</li>
+<li>interactions,</li>
+<li>model selection,</li>
+<li>outliers and influential points.</li>
+</ul></li>
+</ul>
+</section>
+<section id="conclusion-2" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="conclusion-2"><span class="header-section-number">6.2</span> Conclusion</h2>
+<ul>
+<li><p>Not all data points are equally reliable.</p></li>
+<li><p>WLS lets us trust precise observations more and downweight noisy ones.</p></li>
+<li><p>WLS is not an “outlier” - it is a fundamental technique in statistics with wide applications, including:</p>
+<ul>
+<li><p>Generalized Linear Models (GLMs) through Iteratively Reweighted Least Squares (IRLS),</p></li>
+<li><p>Survey data analysis,</p></li>
+<li><p>Meta-analysis.</p></li>
+</ul></li>
+<li><p>Statistical theory often assumes ideal conditions; good data analysis adapts to reality.</p></li>
+<li><p>Nothing is perfect but some are better than others.</p></li>
+</ul>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
