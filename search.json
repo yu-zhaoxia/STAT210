@@ -228,7 +228,7 @@
     "href": "lectures/18-lecture.html#a-simulation-study-to-understand-why-wls-is-more-efficient-than-ols",
     "title": "Lec 18:",
     "section": "5.1 A Simulation Study to Understand why WLS is more Efficient than OLS",
-    "text": "5.1 A Simulation Study to Understand why WLS is more Efficient than OLS\n\nFor simplicity, we will conduct a linear regression with any predictor.\nThat is, we will estimate a mean parameter.\nThe data are aggregated data with different group sizes, leading to different variances of the response variable."
+    "text": "5.1 A Simulation Study to Understand why WLS is more Efficient than OLS\n\nFor simplicity, we will conduct a linear regression without any predictor.\nThat is, we will estimate a mean parameter.\nThe data are aggregated data with different group sizes, leading to different variances of the response variable."
   },
   {
     "objectID": "lectures/18-lecture.html#simulation-setup",
@@ -928,35 +928,35 @@
     "href": "lectures/11-lecture.html#orthogonal-predictors-1",
     "title": "Lec 11:",
     "section": "3.2 Orthogonal Predictors",
-    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0153  0.0153  0.0129 0.9133\nResiduals  6 7.1245  1.1874"
+    "text": "3.2 Orthogonal Predictors\n\ny on X1 only\n\n\n\nCode\nanova(lm(y ~ X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0085 0.00853  0.0126 0.9144\nResiduals  6 4.0688 0.67813"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-2",
     "href": "lectures/11-lecture.html#orthogonal-predictors-2",
     "title": "Lec 11:",
     "section": "3.3 Orthogonal Predictors",
-    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.6602 1.66021  1.8179 0.2262\nResiduals  6 5.4796 0.91326"
+    "text": "3.3 Orthogonal Predictors\n\ny on X2 only\n\n\n\nCode\nanova(lm(y ~ X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.1360 1.13595  2.3172 0.1788\nResiduals  6 2.9413 0.49022"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-3",
     "href": "lectures/11-lecture.html#orthogonal-predictors-3",
     "title": "Lec 11:",
     "section": "3.4 Orthogonal Predictors",
-    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.0153  0.0153  0.0140 0.9104\nX2         1 1.6602  1.6602  1.5191 0.2725\nResiduals  5 5.4643  1.0929"
+    "text": "3.4 Orthogonal Predictors\n\ny on X1 and X2. We noticed that \\[SS(\\beta_2|\\beta_1)=SS(\\beta_2)\\]\n\n\n\nCode\nanova(lm(y ~ X1 + X2))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df  Sum Sq Mean Sq F value Pr(&gt;F)\nX1         1 0.00853 0.00853  0.0145 0.9087\nX2         1 1.13595 1.13595  1.9366 0.2228\nResiduals  5 2.93282 0.58656"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-4",
     "href": "lectures/11-lecture.html#orthogonal-predictors-4",
     "title": "Lec 11:",
     "section": "3.5 Orthogonal Predictors",
-    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.6602  1.6602  1.5191 0.2725\nX1         1 0.0153  0.0153  0.0140 0.9104\nResiduals  5 5.4643  1.0929"
+    "text": "3.5 Orthogonal Predictors\n\ny on X2 and X1. We noticed that \\[SS(\\beta_1|\\beta_2)=SS(\\beta_1)\\]\n\n\n\nCode\nanova(lm(y ~ X2 + X1))\n\n\nAnalysis of Variance Table\n\nResponse: y\n          Df  Sum Sq Mean Sq F value Pr(&gt;F)\nX2         1 1.13595 1.13595  1.9366 0.2228\nX1         1 0.00853 0.00853  0.0145 0.9087\nResiduals  5 2.93282 0.58656"
   },
   {
     "objectID": "lectures/11-lecture.html#orthogonal-predictors-5",
     "href": "lectures/11-lecture.html#orthogonal-predictors-5",
     "title": "Lec 11:",
     "section": "3.6 Orthogonal Predictors",
-    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n              Estimate Std. Error   t value Pr(&gt;|t|)\n(Intercept) 0.02813580  1.2183061 0.0230942 0.982324\nX1          0.08746735  0.7705244 0.1135167 0.913324\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n             Estimate Std. Error   t value  Pr(&gt;|t|)\n(Intercept)  5.170393  3.7319272  1.385448 0.2152203\nX2          -0.911101  0.6757456 -1.348290 0.2262344\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept)  5.03919150   4.230311  1.1912106 0.2870295\nX1           0.08746735   0.739208  0.1183258 0.9104162\nX2          -0.91110104   0.739208 -1.2325368 0.2725389\n\n\n\nAre the results expected? Questions?"
+    "text": "3.6 Orthogonal Predictors\n\nEstimated coefficients\n\n\n\nCode\nsummary(lm(y ~ X1))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -0.26927517  0.9206844 -0.2924728 0.7797755\nX1           0.06528885  0.5822920  0.1121239 0.9143822\n\n\nCode\nsummary(lm(y ~ X2))$coefficients\n\n\n              Estimate Std. Error   t value  Pr(&gt;|t|)\n(Intercept) -4.3163615   2.734213 -1.578649 0.1654945\nX2           0.7536399   0.495088  1.522234 0.1787759\n\n\nCode\nsummary(lm(y ~ X1 + X2))$coefficients\n\n\n               Estimate Std. Error    t value  Pr(&gt;|t|)\n(Intercept) -4.41429477  3.0991915 -1.4243375 0.2136532\nX1           0.06528885  0.5415552  0.1205581 0.9087358\nX2           0.75363993  0.5415552  1.3916215 0.2227742\n\n\n\nAre the results expected? Questions?"
   },
   {
     "objectID": "lectures/11-lecture.html#motivating-example-cdi-1",
